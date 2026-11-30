@@ -1,0 +1,42 @@
+title:
+  ja: "フィード情報"
+  en: "Feed info"
+description:
+  ja: "GTFS-JP のデータセット（フィード）全体の情報です。feed_info.txt の 1 行で、提供する組織、言語、有効期間、版を表します。フィードを区別する feedKey は、このフィードのすべてのエンティティの id に入ります。"
+  en: "The GTFS-JP dataset (feed) as a whole: the one row of feed_info.txt, with the publisher, the language, the days the data is valid for and the version. Its feedKey tells feeds apart and is part of the id of every entity of the feed."
+status: draft
+tags:
+  - transit
+  - gtfs
+  - gtfs-jp
+attributes:
+  feedKey:
+    ja: "フィードを区別するキー。提供する組織の法人番号（13 桁）、ハイフン、フィードの名前（英数字）の形を勧めます（8000020131016-kazaguruma など）。このフィードのエンティティの id は urn:ngsi-ld:<型>:<feedKey>:<GTFS の ID> です。GTFS の項目ではありません。"
+    en: "Key that tells this feed apart from others: preferably the publisher's 13-digit corporate number (法人番号), a hyphen and a feed name in ASCII letters and digits (such as 8000020131016-kazaguruma). Entity ids of the feed are urn:ngsi-ld:<Type>:<feedKey>:<GTFS id>. Not a GTFS field"
+  feedPublisherName:
+    ja: "データを提供する組織の名前（feed_publisher_name）、言語ごと。ja は必須で、読み（ja-Hrkt）と英語（en）は translations.txt から入ります。"
+    en: "Name of the organisation that publishes the data (feed_publisher_name), per language; ja is required, the reading (ja-Hrkt) and English (en) come from translations.txt"
+  feedPublisherUrl:
+    ja: "データを提供する組織のウェブサイトの URL（feed_publisher_url）"
+    en: "URL of the publishing organisation's website (feed_publisher_url)"
+  feedLang:
+    ja: "フィードの文字列の言語（feed_lang、BCP 47 の言語タグ）。GTFS-JP では ja です。"
+    en: "Language of the texts in the feed (feed_lang, a BCP 47 language tag); ja in GTFS-JP"
+  defaultLang:
+    ja: "利用者の言語が分からないときに使う言語（default_lang）。GTFS-JP では不要です。"
+    en: "Language to use when the rider's language is unknown (default_lang); not needed in GTFS-JP"
+  feedStartDate:
+    ja: "データの有効期間の初日（feed_start_date）。GTFS の YYYYMMDD を YYYY-MM-DD にしたものです。"
+    en: "First day the data is valid for (feed_start_date); the GTFS YYYYMMDD written as YYYY-MM-DD"
+  feedEndDate:
+    ja: "データの有効期間の最終日（feed_end_date、その日を含む）"
+    en: "Last day the data is valid for, included (feed_end_date)"
+  feedVersion:
+    ja: "データの版（feed_version）"
+    en: "Version of the data (feed_version)"
+  feedContactEmail:
+    ja: "データとその公開について問い合わせるメールアドレス（feed_contact_email）。乗客向けの問い合わせ先ではありません。"
+    en: "Email address for questions about the data and how it is published (feed_contact_email); not a contact for riders"
+  feedContactUrl:
+    ja: "データとその公開について問い合わせる URL（feed_contact_url）。問い合わせフォームなどです。"
+    en: "URL for questions about the data and how it is published, such as a contact form (feed_contact_url)"

@@ -1,0 +1,55 @@
+title:
+  ja: "停留所・駅"
+  en: "Stop"
+description:
+  ja: "GTFS-JP の停留所・駅（stops.txt の 1 行）です。乗客が乗る乗り場や標柱（locationType 0）、駅や、道路上の停留所の乗り場をまとめた代表点（1）、出入口（2）、駅の中の通路の地点（3）、乗車エリア（4）を、locationType で区別します。名前には translations.txt の読み（ja-Hrkt）と英語名が入ります。"
+  en: "One row of stops.txt of a GTFS-JP feed: a platform or pole where riders board (locationType 0), a station or the point that groups the poles of a road-side stop (1), an entrance (2), a node inside a station (3) or a boarding area (4). Names carry the kana reading (ja-Hrkt) and the English name from translations.txt."
+status: draft
+tags:
+  - transit
+  - gtfs
+  - gtfs-jp
+  - bus-stop
+attributes:
+  stopId:
+    ja: "GTFS の停留所 ID（stop_id）。フィードの中で一意です。"
+    en: "GTFS stop id (stop_id), unique within the feed"
+  stopCode:
+    ja: "乗客向けの駅ナンバリングや停留所の番号（stop_code、S5 など）。乗り場番号は platformCode です。"
+    en: "Station or stop number shown to riders (stop_code, such as S5); platform numbers go in platformCode"
+  label:
+    ja: "駅・停留所・港の名前（stop_name）、言語ごと。ja と読み（ja-Hrkt）は必須で、読みと英語（en）は translations.txt から入ります。locationType が 0、1、2 なら必須です。"
+    en: "Name of the stop, station or port (stop_name), per language; ja and the kana reading (ja-Hrkt) are required, the reading and English (en) come from translations.txt. Required for locationType 0, 1 and 2"
+  ttsStopName:
+    ja: "読み上げ用の名前（tts_stop_name）。GTFS-JP では不要で、読みは label の ja-Hrkt に入ります。"
+    en: "Name for text-to-speech (tts_stop_name); not needed in GTFS-JP, where the reading is the ja-Hrkt of label"
+  stopDesc:
+    ja: "停留所の補足情報（stop_desc）、言語ごと。近くの施設などで、名前と同じにはしません。"
+    en: "More about the stop (stop_desc), per language, such as facilities next to it; not the same as the name"
+  location:
+    ja: "位置（点、stop_lon と stop_lat）。乗り場なら乗客が乗る位置で、道路や線路の上ではありません。locationType が 0、1、2 なら必須です。"
+    en: "Position (a point, stop_lon and stop_lat): for a platform, where riders board, not the road or track. Required for locationType 0, 1 and 2"
+  zoneId:
+    ja: "運賃エリアの ID（zone_id）。ゾーン制や対キロ制の運賃で、乗り場（locationType 0）にだけ付けます。fare_rules.txt から参照されます。"
+    en: "Fare zone id (zone_id): for zone or distance-based fares, on platforms (locationType 0) only; fare_rules.txt refers to it"
+  url:
+    ja: "この停留所についてのウェブページの URL（stop_url）"
+    en: "URL of a web page about this stop (stop_url)"
+  locationType:
+    ja: "区分（location_type）：0 乗り場、1 駅・ターミナル、または道路上の乗り場をまとめた代表点（親 station）、2 出入口、3 汎用ノード、4 乗車エリア。GTFS-JP では必須です（GTFS の空は 0）。"
+    en: "Kind of location (location_type): 0 platform or pole, 1 station or terminal, or the point that groups road-side poles (parent station), 2 entrance or exit, 3 generic node, 4 boarding area. Required in GTFS-JP (an empty GTFS value is 0)"
+  parentStation:
+    ja: "属する親 station（parent_station）。乗り場（0）は親があればその駅、2、3 は必須、4 はその乗り場です。駅（1）には付けません。"
+    en: "The parent station (parent_station): for a platform (0) the station it belongs to, if any; required for 2 and 3, and for 4 the platform; never on a station (1)"
+  stopTimezone:
+    ja: "停留所のタイムゾーン（stop_timezone）。GTFS-JP では不要です。"
+    en: "Time zone of the stop (stop_timezone); not needed in GTFS-JP"
+  wheelchairBoarding:
+    ja: "車いすで乗れるか（wheelchair_boarding）：0 情報なし（親から引き継ぐ）、1 乗れる・経路がある、2 乗れない・経路がない"
+    en: "Wheelchair boarding (wheelchair_boarding): 0 no information (inherited from the parent), 1 possible or an accessible path exists, 2 not possible or no accessible path"
+  platformCode:
+    ja: "乗り場の番号や記号（platform_code）。「番線」「のりば」は付けず、現地に表示が無ければ設定しません。"
+    en: "Platform number or letter (platform_code), without words such as 番線 or のりば; not set when nothing is signposted"
+  stopAccess:
+    ja: "乗り場に道路から直接行けるか（stop_access）：0 駅などの出入口から、1 道路から直接。親 station のある乗り場（0）だけに付けます。"
+    en: "Whether the platform is reached directly from the street (stop_access): 0 through the station's entrances, 1 directly. Only on platforms (0) with a parent station"

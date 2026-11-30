@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://datamodels.jp/context/common/v1.0.0.jsonld",
+    {
+      "transit": "https://datamodels.jp/ns/transit/",
+      "FeedInfo": "transit:FeedInfo",
+      "Stop": "transit:Stop",
+      "defaultLang": "transit:defaultLang",
+      "feedContactEmail": "transit:feedContactEmail",
+      "feedContactUrl": "transit:feedContactUrl",
+      "feedEndDate": "transit:feedEndDate",
+      "feedKey": "transit:feedKey",
+      "feedLang": "transit:feedLang",
+      "feedPublisherName": "transit:feedPublisherName",
+      "feedPublisherUrl": "transit:feedPublisherUrl",
+      "feedStartDate": "transit:feedStartDate",
+      "feedVersion": "transit:feedVersion",
+      "label": "http://www.w3.org/2000/01/rdf-schema#label",
+      "locationType": "transit:locationType",
+      "parentStation": {
+        "@id": "transit:parentStation",
+        "@type": "@id"
+      },
+      "platformCode": "transit:platformCode",
+      "stopAccess": "transit:stopAccess",
+      "stopCode": "transit:stopCode",
+      "stopDesc": "transit:stopDesc",
+      "stopId": "transit:stopId",
+      "stopTimezone": "transit:stopTimezone",
+      "ttsStopName": "transit:ttsStopName",
+      "wheelchairBoarding": "transit:wheelchairBoarding",
+      "zoneId": "transit:zoneId"
+    }
+  ]
+}

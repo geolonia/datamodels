@@ -1,0 +1,18 @@
+{
+  "id": "urn:ngsi-ld:FeedInfo:8000020131016-kazaguruma",
+  "type": "FeedInfo",
+  "feedKey": "8000020131016-kazaguruma",
+  "feedPublisherName": {
+    "languageMap": {
+      "ja": "千代田区",
+      "ja-Hrkt": "ちよだく",
+      "en": "Chiyoda City"
+    }
+  },
+  "feedPublisherUrl": "https://www.city.chiyoda.lg.jp/",
+  "feedLang": "ja",
+  "feedStartDate": "2026-04-01",
+  "feedEndDate": "2027-03-31",
+  "feedVersion": "20260401_0001",
+  "feedContactUrl": "https://www.city.chiyoda.lg.jp/koho/kenko/koresha/gaishutsu/shin-kazaguruma/routemap.html"
+}

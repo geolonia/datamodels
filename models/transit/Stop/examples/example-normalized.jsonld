@@ -1,0 +1,42 @@
+{
+  "@context": [
+    "https://datamodels.jp/context/transit/v1.jsonld",
+    "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context-v1.8.jsonld"
+  ],
+  "id": "urn:ngsi-ld:Stop:8000020131016-kazaguruma:12_1",
+  "type": "Stop",
+  "stopId": {
+    "type": "Property",
+    "value": "12_1"
+  },
+  "label": {
+    "type": "LanguageProperty",
+    "languageMap": {
+      "ja": "千代田保健所",
+      "ja-Hrkt": "ちよだほけんじょ",
+      "en": "Chiyoda Hokenjo"
+    }
+  },
+  "location": {
+    "type": "GeoProperty",
+    "value": {
+      "type": "Point",
+      "coordinates": [
+        139.75224,
+        35.69608
+      ]
+    }
+  },
+  "locationType": {
+    "type": "Property",
+    "value": 0
+  },
+  "parentStation": {
+    "type": "Relationship",
+    "object": "urn:ngsi-ld:Stop:8000020131016-kazaguruma:12"
+  },
+  "stopAccess": {
+    "type": "Property",
+    "value": 1
+  }
+}
