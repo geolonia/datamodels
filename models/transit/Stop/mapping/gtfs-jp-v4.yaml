@@ -13,7 +13,7 @@ standard:
     en: "The specification this model was designed from. The file is required (conditionally required internationally); its primary key is stop_id. The Pathways field level_id is left out until a type for levels.txt (phase 2) exists. Levels are the spec's 区分 column. Source: 公共交通運行情報標準データ仕様（GTFS-JP）第4.0版 (MLIT), edited."
 fields:
   stopId: { to: stop_id, note: { ja: 必須, en: required } }
-  stopCode: { to: stop_code, note: { ja: "任意。駅ナンバリングなど。乗り場番号ではない", en: "optional; station numbering, not platform numbers" } }
+  stopCode: { to: stop_code, note: { ja: "任意", en: "optional" } }
   label: { to: stop_name, note: { ja: "必須（国際仕様では条件付必須）。location_type 3、4 では任意。読み（ja-Hrkt）は必須、英語名は推奨で、translations.txt（table_name stops）から", en: "required (conditionally required internationally); optional for location_type 3 and 4. The reading (ja-Hrkt) is required and the English name recommended, from translations.txt (table_name stops)" } }
   ttsStopName: { to: tts_stop_name, note: { ja: "不要（国際仕様では任意）。読みは translations.txt", en: "not needed (optional internationally); readings go in translations.txt" } }
   stopDesc: { to: stop_desc, note: { ja: 任意, en: optional } }
@@ -21,8 +21,8 @@ fields:
   zoneId: { to: zone_id, note: { ja: "条件付必須（国際仕様では任意）：対キロ制やゾーン制の運賃で、乗り場（location_type 0）に必須。ほかの location_type では空", en: "conditionally required (optional internationally): on platforms (location_type 0) for distance or zone fares; empty for other location types" } }
   url: { to: stop_url, note: { ja: 任意, en: optional } }
   locationType: { to: location_type, note: { ja: "必須（国際仕様では任意、空は 0）", en: "required (optional internationally, where empty is 0)" } }
-  parentStation: { to: parent_station, note: { ja: "条件付必須：location_type 2、3、4 で必須、1 では禁止。Stop の id にする", en: "conditionally required: required for location_type 2, 3 and 4, forbidden for 1. Becomes the id of a Stop" } }
+  parentStation: { to: parent_station, note: { ja: "条件付必須：location_type 2、3、4 と、親 station のある乗り場で必須、1 では禁止。Stop の id にする", en: "conditionally required: required for location_type 2, 3 and 4 and for platforms that have a parent station, forbidden for 1. Becomes the id of a Stop" } }
   stopTimezone: { to: stop_timezone, note: { ja: "不要（国際仕様では任意）", en: "not needed (optional internationally)" } }
   wheelchairBoarding: { to: wheelchair_boarding, note: { ja: "任意。空は 0", en: "optional; empty is 0" } }
-  platformCode: { to: platform_code, note: { ja: "推奨（国際仕様では任意）。現地に表示が無ければ設定しない", en: "recommended (optional internationally); not set when nothing is signposted" } }
-  stopAccess: { to: stop_access, note: { ja: "条件付禁止：location_type 1〜4 と、parent_station の無い乗り場では禁止。親 station が屋外のバスターミナルや道路上の停留所の代表点なら 1 が必須", en: "conditionally forbidden: forbidden for location_type 1 to 4 and for platforms without parent_station. Required (1) when the parent is an outdoor bus terminal or the grouping point of a road-side stop" } }
+  platformCode: { to: platform_code, note: { ja: "推奨（国際仕様では任意）", en: "recommended (optional internationally)" } }
+  stopAccess: { to: stop_access, note: { ja: "条件付禁止：location_type 1〜4 と、parent_station の無い乗り場では禁止。親 station が屋外のバスターミナルや道路上の停留所の代表点なら必須、駅や屋内のターミナルなら推奨", en: "conditionally forbidden: forbidden for location_type 1 to 4 and for platforms without parent_station. Required when the parent is an outdoor bus terminal or the grouping point of a road-side stop, recommended when it is a station or an indoor terminal" } }

@@ -48,7 +48,7 @@
     "stopCode": {
       "type": "string",
       "minLength": 1,
-      "description": "Station or stop number shown to riders (stop_code, such as S5); platform numbers go in platformCode",
+      "description": "Station or stop number shown to riders (stop_code, such as S5)",
       "x-ngsi": {
         "type": "Property"
       },
@@ -93,7 +93,7 @@
         "type": "string",
         "minLength": 1
       },
-      "description": "More about the stop (stop_desc), per language, such as facilities next to it; not the same as the name",
+      "description": "More about the stop (stop_desc), per language",
       "x-ngsi": {
         "type": "LanguageProperty"
       },
@@ -106,7 +106,7 @@
           "const": "Point"
         }
       },
-      "description": "Position (a point, stop_lon and stop_lat): for a platform, where riders board, not the road or track. Required for locationType 0, 1 and 2",
+      "description": "Position (a point, stop_lon and stop_lat); required for locationType 0, 1 and 2",
       "x-ngsi": {
         "type": "GeoProperty",
         "model": "https://datamodels.jp/ns/common/Geometry"
@@ -116,7 +116,7 @@
     "zoneId": {
       "type": "string",
       "minLength": 1,
-      "description": "Fare zone id (zone_id): for zone or distance-based fares, on platforms (locationType 0) only; fare_rules.txt refers to it",
+      "description": "Fare zone id (zone_id), on platforms (locationType 0) only; originId, destinationId and containsId of FareRule refer to it",
       "x-ngsi": {
         "type": "Property"
       },
@@ -181,7 +181,7 @@
     "platformCode": {
       "type": "string",
       "minLength": 1,
-      "description": "Platform number or letter (platform_code), without words such as 番線 or のりば; not set when nothing is signposted",
+      "description": "Platform number or letter (platform_code)",
       "x-ngsi": {
         "type": "Property"
       },

@@ -29,6 +29,7 @@
 - **現在、上流から内容を写したモデルはありません。** 上流の標準は写さずに対応付けています。対応は `mapping/*.yaml` に記録し、IRI を再利用しています。再利用した IRI は名前であり、写した内容ではありません。
 - **GIF**: リポジトリ（https://github.com/digital-go-jp/GIF）は CC0 1.0 で、コアデータモデルのスキーマ `GIF_Core_DataModel.xsd` は CC BY 4.0 と宣言しています。対応表は、対応を記録するために GIF の項目名を挙げています。どちらのライセンスが適用されるかは [#65](https://github.com/geolonia/datamodels/issues/65) でデジタル庁に問い合わせています。
 - **自治体標準オープンデータセット**: デジタル庁の自治体標準オープンデータセット（公共データ利用規約（第1.0版）、PDL1.0、CC BY 4.0 と互換）に由来する部分は、モデルの対応表に出典を書いています。
+- **GTFS-JP**: 国土交通省の公共交通運行情報標準データ仕様（GTFS-JP）第 4.0 版（PDL1.0）に由来する部分のうち、機械が読むファイルには項目名、コード、値の型、必須・推奨などの区分（事実）と、このカタログが書いた短い説明だけを入れています。値の決め方を要約・翻訳した文章は、transit 分野の各モデルの `notes.yaml`（CC BY 4.0）にあり、出典と、加工したことを書いています。GTFS-JP の規則のうち [国際] のものは、GTFS Schedule Reference（Apache-2.0）に基づいています。
 
 ## 変更
 
@@ -71,6 +72,7 @@ The reason for the split: attribution works where people read, and it does not s
 - **Today no model contains copied upstream content.** Upstream standards are mapped, not copied: the `mapping/*.yaml` files record the correspondence, and IRIs are reused. A reused IRI is a name, not copied content.
 - **GIF**: the repository (https://github.com/digital-go-jp/GIF) is CC0 1.0, and its core data model schema `GIF_Core_DataModel.xsd` declares CC BY 4.0. The mapping files name GIF fields to record the correspondence. [#65](https://github.com/geolonia/datamodels/issues/65) asks the Digital Agency which licence applies.
 - **自治体標準オープンデータセット**: material from the Digital Agency's municipal standard open datasets (公共データ利用規約（第1.0版）, PDL1.0, compatible with CC BY 4.0) is credited to its source in the model's mapping files.
+- **GTFS-JP**: of the material from MLIT's public transport data standard GTFS-JP version 4.0 (PDL1.0), the machine-readable files hold only facts (field names, codes, value types and requirement levels) and short descriptions written for this catalog. The summarised and translated rules for setting the values are in the `notes.yaml` of each model of the transit subject (CC BY 4.0), with the source and a statement that they were edited. The GTFS-JP rules marked [国際] come from the GTFS Schedule Reference (Apache-2.0).
 
 ## Change
 

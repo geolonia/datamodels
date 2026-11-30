@@ -88,8 +88,8 @@
         "en": "feedContactEmail"
       },
       "comment": {
-        "ja": "データとその公開について問い合わせるメールアドレス（feed_contact_email）。乗客向けの問い合わせ先ではありません。",
-        "en": "Email address for questions about the data and how it is published (feed_contact_email); not a contact for riders"
+        "ja": "データとその公開について問い合わせるメールアドレス（feed_contact_email）",
+        "en": "Email address for questions about the data and how it is published (feed_contact_email)"
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
       "seeAlso": "https://datamodels.jp/models/transit/FeedInfo/#feedContactEmail"
@@ -231,8 +231,8 @@
         "en": "platformCode"
       },
       "comment": {
-        "ja": "乗り場の番号や記号（platform_code）。「番線」「のりば」は付けず、現地に表示が無ければ設定しません。",
-        "en": "Platform number or letter (platform_code), without words such as 番線 or のりば; not set when nothing is signposted"
+        "ja": "乗り場の番号や記号（platform_code）",
+        "en": "Platform number or letter (platform_code)"
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
       "seeAlso": "https://datamodels.jp/models/transit/Stop/#platformCode"
@@ -257,8 +257,8 @@
         "en": "stopCode"
       },
       "comment": {
-        "ja": "乗客向けの駅ナンバリングや停留所の番号（stop_code、S5 など）。乗り場番号は platformCode です。",
-        "en": "Station or stop number shown to riders (stop_code, such as S5); platform numbers go in platformCode"
+        "ja": "乗客向けの駅ナンバリングや停留所の番号（stop_code、S5 など）",
+        "en": "Station or stop number shown to riders (stop_code, such as S5)"
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
       "seeAlso": "https://datamodels.jp/models/transit/Stop/#stopCode"
@@ -270,8 +270,8 @@
         "en": "stopDesc"
       },
       "comment": {
-        "ja": "停留所の補足情報（stop_desc）、言語ごと。近くの施設などで、名前と同じにはしません。",
-        "en": "More about the stop (stop_desc), per language, such as facilities next to it; not the same as the name"
+        "ja": "停留所の補足情報（stop_desc）、言語ごと",
+        "en": "More about the stop (stop_desc), per language"
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
       "seeAlso": "https://datamodels.jp/models/transit/Stop/#stopDesc"
@@ -335,8 +335,8 @@
         "en": "zoneId"
       },
       "comment": {
-        "ja": "運賃エリアの ID（zone_id）。ゾーン制や対キロ制の運賃で、乗り場（locationType 0）にだけ付けます。fare_rules.txt から参照されます。",
-        "en": "Fare zone id (zone_id): for zone or distance-based fares, on platforms (locationType 0) only; fare_rules.txt refers to it"
+        "ja": "運賃エリアの ID（zone_id）。乗り場（locationType 0）にだけ付けます。FareRule の originId、destinationId、containsId がこの値を指します。",
+        "en": "Fare zone id (zone_id), on platforms (locationType 0) only; originId, destinationId and containsId of FareRule refer to it"
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
       "seeAlso": "https://datamodels.jp/models/transit/Stop/#zoneId"

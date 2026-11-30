@@ -35,8 +35,8 @@ attributes:
     ja: "データの版（feed_version）"
     en: "Version of the data (feed_version)"
   feedContactEmail:
-    ja: "データとその公開について問い合わせるメールアドレス（feed_contact_email）。乗客向けの問い合わせ先ではありません。"
-    en: "Email address for questions about the data and how it is published (feed_contact_email); not a contact for riders"
+    ja: "データとその公開について問い合わせるメールアドレス（feed_contact_email）"
+    en: "Email address for questions about the data and how it is published (feed_contact_email)"
   feedContactUrl:
     ja: "データとその公開について問い合わせる URL（feed_contact_url）。問い合わせフォームなどです。"
     en: "URL for questions about the data and how it is published, such as a contact form (feed_contact_url)"

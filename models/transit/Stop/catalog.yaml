@@ -15,8 +15,8 @@ attributes:
     ja: "GTFS の停留所 ID（stop_id）。フィードの中で一意です。"
     en: "GTFS stop id (stop_id), unique within the feed"
   stopCode:
-    ja: "乗客向けの駅ナンバリングや停留所の番号（stop_code、S5 など）。乗り場番号は platformCode です。"
-    en: "Station or stop number shown to riders (stop_code, such as S5); platform numbers go in platformCode"
+    ja: "乗客向けの駅ナンバリングや停留所の番号（stop_code、S5 など）"
+    en: "Station or stop number shown to riders (stop_code, such as S5)"
   label:
     ja: "駅・停留所・港の名前（stop_name）、言語ごと。ja と読み（ja-Hrkt）は必須で、読みと英語（en）は translations.txt から入ります。locationType が 0、1、2 なら必須です。"
     en: "Name of the stop, station or port (stop_name), per language; ja and the kana reading (ja-Hrkt) are required, the reading and English (en) come from translations.txt. Required for locationType 0, 1 and 2"
@@ -24,14 +24,14 @@ attributes:
     ja: "読み上げ用の名前（tts_stop_name）。GTFS-JP では不要で、読みは label の ja-Hrkt に入ります。"
     en: "Name for text-to-speech (tts_stop_name); not needed in GTFS-JP, where the reading is the ja-Hrkt of label"
   stopDesc:
-    ja: "停留所の補足情報（stop_desc）、言語ごと。近くの施設などで、名前と同じにはしません。"
-    en: "More about the stop (stop_desc), per language, such as facilities next to it; not the same as the name"
+    ja: "停留所の補足情報（stop_desc）、言語ごと"
+    en: "More about the stop (stop_desc), per language"
   location:
-    ja: "位置（点、stop_lon と stop_lat）。乗り場なら乗客が乗る位置で、道路や線路の上ではありません。locationType が 0、1、2 なら必須です。"
-    en: "Position (a point, stop_lon and stop_lat): for a platform, where riders board, not the road or track. Required for locationType 0, 1 and 2"
+    ja: "位置（点、stop_lon と stop_lat）。locationType が 0、1、2 なら必須です。"
+    en: "Position (a point, stop_lon and stop_lat); required for locationType 0, 1 and 2"
   zoneId:
-    ja: "運賃エリアの ID（zone_id）。ゾーン制や対キロ制の運賃で、乗り場（locationType 0）にだけ付けます。fare_rules.txt から参照されます。"
-    en: "Fare zone id (zone_id): for zone or distance-based fares, on platforms (locationType 0) only; fare_rules.txt refers to it"
+    ja: "運賃エリアの ID（zone_id）。乗り場（locationType 0）にだけ付けます。FareRule の originId、destinationId、containsId がこの値を指します。"
+    en: "Fare zone id (zone_id), on platforms (locationType 0) only; originId, destinationId and containsId of FareRule refer to it"
   url:
     ja: "この停留所についてのウェブページの URL（stop_url）"
     en: "URL of a web page about this stop (stop_url)"
@@ -48,8 +48,8 @@ attributes:
     ja: "車いすで乗れるか（wheelchair_boarding）：0 情報なし（親から引き継ぐ）、1 乗れる・経路がある、2 乗れない・経路がない"
     en: "Wheelchair boarding (wheelchair_boarding): 0 no information (inherited from the parent), 1 possible or an accessible path exists, 2 not possible or no accessible path"
   platformCode:
-    ja: "乗り場の番号や記号（platform_code）。「番線」「のりば」は付けず、現地に表示が無ければ設定しません。"
-    en: "Platform number or letter (platform_code), without words such as 番線 or のりば; not set when nothing is signposted"
+    ja: "乗り場の番号や記号（platform_code）"
+    en: "Platform number or letter (platform_code)"
   stopAccess:
     ja: "乗り場に道路から直接行けるか（stop_access）：0 駅などの出入口から、1 道路から直接。親 station のある乗り場（0）だけに付けます。"
     en: "Whether the platform is reached directly from the street (stop_access): 0 through the station's entrances, 1 directly. Only on platforms (0) with a parent station"
