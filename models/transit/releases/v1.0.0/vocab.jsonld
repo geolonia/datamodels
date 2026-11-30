@@ -41,6 +41,20 @@
       "seeAlso": "https://datamodels.jp/context/transit/v1.0.0.jsonld"
     },
     {
+      "@id": "https://datamodels.jp/ns/transit/Agency",
+      "@type": "rdfs:Class",
+      "label": {
+        "ja": "事業者",
+        "en": "Agency"
+      },
+      "comment": {
+        "ja": "GTFS-JP の事業者（agency.txt の 1 行）です。乗客から見て交通サービスを運行している組織で、バス会社や、コミュニティバスなら運行を委託する自治体です。",
+        "en": "One agency of a GTFS-JP feed (one row of agency.txt): the organisation riders see as running the service, such as a bus company or, for a community bus, the municipality that contracts it out."
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Agency/"
+    },
+    {
       "@id": "https://datamodels.jp/ns/transit/FeedInfo",
       "@type": "rdfs:Class",
       "label": {
@@ -67,6 +81,71 @@
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
       "seeAlso": "https://datamodels.jp/models/transit/Stop/"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/agencyFareUrl",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "agencyFareUrl"
+      },
+      "comment": {
+        "ja": "乗車券を買える、または運賃を案内するウェブページの URL（agency_fare_url）",
+        "en": "URL of a web page that sells tickets or explains the fares (agency_fare_url)"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Agency/#agencyFareUrl"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/agencyId",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "agencyId"
+      },
+      "comment": {
+        "ja": "GTFS の事業者 ID（agency_id）",
+        "en": "GTFS agency id (agency_id)"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Agency/#agencyId"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/agencyLang",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "agencyLang"
+      },
+      "comment": {
+        "ja": "事業者の言語（agency_lang、BCP 47 の言語タグ）。国内は ja です。",
+        "en": "Language of the agency (agency_lang, a BCP 47 language tag); ja in Japan"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Agency/#agencyLang"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/agencyTimezone",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "agencyTimezone"
+      },
+      "comment": {
+        "ja": "事業者のタイムゾーン（agency_timezone、IANA の名前）。国内は Asia/Tokyo です。",
+        "en": "Time zone of the agency (agency_timezone, an IANA name); Asia/Tokyo in Japan"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Agency/#agencyTimezone"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/cemvSupport",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "cemvSupport"
+      },
+      "comment": {
+        "ja": "非接触型の EMV カードやモバイル端末で運賃を払えるか（cemv_support）：0 は情報なし、1 は使える、2 は使えない",
+        "en": "Whether fares can be paid with contactless EMV cards or mobile devices (cemv_support): 0 no information, 1 accepted, 2 not accepted"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Agency/#cemvSupport"
     },
     {
       "@id": "https://datamodels.jp/ns/transit/defaultLang",
