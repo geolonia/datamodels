@@ -1,0 +1,345 @@
+{
+  "@context": {
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "label": {
+      "@id": "rdfs:label",
+      "@container": "@language"
+    },
+    "comment": {
+      "@id": "rdfs:comment",
+      "@container": "@language"
+    },
+    "subClassOf": {
+      "@id": "rdfs:subClassOf",
+      "@type": "@id"
+    },
+    "isDefinedBy": {
+      "@id": "rdfs:isDefinedBy",
+      "@type": "@id"
+    },
+    "seeAlso": {
+      "@id": "rdfs:seeAlso",
+      "@type": "@id"
+    },
+    "versionInfo": "owl:versionInfo"
+  },
+  "@graph": [
+    {
+      "@id": "https://datamodels.jp/ns/transit/",
+      "@type": "owl:Ontology",
+      "label": {
+        "ja": "公共交通",
+        "en": "Public transport"
+      },
+      "comment": {
+        "ja": "バス、鉄道、旅客船などの公共交通の時刻表のデータです。国土交通省の「公共交通運行情報標準データ仕様（GTFS-JP）」第 4.0 版（2026 年 3 月）に基づき、GTFS のファイル 1 つを 1 つの型にしています（stops.txt は Stop、stop_times.txt は StopTime など）。ファイルの 1 行が 1 つのエンティティで、属性は GTFS の項目名を camelCase にしたものです。停留所名などの読み（ja-Hrkt）と英語名は、translations.txt から言語ごとの値（LanguageProperty）にまとめます。運行中の情報（GTFS Realtime）は、まだ扱いません。",
+        "en": "Timetable data of public transport: buses, railways, passenger ships and others. Built on MLIT's 公共交通運行情報標準データ仕様（GTFS-JP）, version 4.0 (March 2026), with one type per GTFS file (stops.txt is Stop, stop_times.txt is StopTime, and so on). One row of a file is one entity, and the attributes are the GTFS field names in camelCase. Kana readings (ja-Hrkt) and English names of stops and other names come from translations.txt as values per language (LanguageProperty). Real-time information (GTFS Realtime) is not covered yet."
+      },
+      "versionInfo": "1.0.0",
+      "seeAlso": "https://datamodels.jp/context/transit/v1.0.0.jsonld"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/FeedInfo",
+      "@type": "rdfs:Class",
+      "label": {
+        "ja": "フィード情報",
+        "en": "Feed info"
+      },
+      "comment": {
+        "ja": "GTFS-JP のデータセット（フィード）全体の情報です。feed_info.txt の 1 行で、提供する組織、言語、有効期間、版を表します。フィードを区別する feedKey は、このフィードのすべてのエンティティの id に入ります。",
+        "en": "The GTFS-JP dataset (feed) as a whole: the one row of feed_info.txt, with the publisher, the language, the days the data is valid for and the version. Its feedKey tells feeds apart and is part of the id of every entity of the feed."
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/FeedInfo/"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/Stop",
+      "@type": "rdfs:Class",
+      "label": {
+        "ja": "停留所・駅",
+        "en": "Stop"
+      },
+      "comment": {
+        "ja": "GTFS-JP の停留所・駅（stops.txt の 1 行）です。乗客が乗る乗り場や標柱（locationType 0）、駅や、道路上の停留所の乗り場をまとめた代表点（1）、出入口（2）、駅の中の通路の地点（3）、乗車エリア（4）を、locationType で区別します。名前には translations.txt の読み（ja-Hrkt）と英語名が入ります。",
+        "en": "One row of stops.txt of a GTFS-JP feed: a platform or pole where riders board (locationType 0), a station or the point that groups the poles of a road-side stop (1), an entrance (2), a node inside a station (3) or a boarding area (4). Names carry the kana reading (ja-Hrkt) and the English name from translations.txt."
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Stop/"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/defaultLang",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "defaultLang"
+      },
+      "comment": {
+        "ja": "利用者の言語が分からないときに使う言語（default_lang）。GTFS-JP では不要です。",
+        "en": "Language to use when the rider's language is unknown (default_lang); not needed in GTFS-JP"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/FeedInfo/#defaultLang"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/feedContactEmail",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "feedContactEmail"
+      },
+      "comment": {
+        "ja": "データとその公開について問い合わせるメールアドレス（feed_contact_email）",
+        "en": "Email address for questions about the data and how it is published (feed_contact_email)"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/FeedInfo/#feedContactEmail"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/feedContactUrl",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "feedContactUrl"
+      },
+      "comment": {
+        "ja": "データとその公開について問い合わせる URL（feed_contact_url）。問い合わせフォームなどです。",
+        "en": "URL for questions about the data and how it is published, such as a contact form (feed_contact_url)"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/FeedInfo/#feedContactUrl"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/feedEndDate",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "feedEndDate"
+      },
+      "comment": {
+        "ja": "データの有効期間の最終日（feed_end_date、その日を含む）",
+        "en": "Last day the data is valid for, included (feed_end_date)"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/FeedInfo/#feedEndDate"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/feedKey",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "feedKey"
+      },
+      "comment": {
+        "ja": "フィードを区別するキー。提供する組織の法人番号（13 桁）、ハイフン、フィードの名前（英数字）の形を勧めます（8000020131016-kazaguruma など）。このフィードのエンティティの id は urn:ngsi-ld:<型>:<feedKey>:<GTFS の ID> です。GTFS の項目ではありません。",
+        "en": "Key that tells this feed apart from others: preferably the publisher's 13-digit corporate number (法人番号), a hyphen and a feed name in ASCII letters and digits (such as 8000020131016-kazaguruma). Entity ids of the feed are urn:ngsi-ld:<Type>:<feedKey>:<GTFS id>. Not a GTFS field"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/FeedInfo/#feedKey"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/feedLang",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "feedLang"
+      },
+      "comment": {
+        "ja": "フィードの文字列の言語（feed_lang、BCP 47 の言語タグ）。GTFS-JP では ja です。",
+        "en": "Language of the texts in the feed (feed_lang, a BCP 47 language tag); ja in GTFS-JP"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/FeedInfo/#feedLang"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/feedPublisherName",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "feedPublisherName"
+      },
+      "comment": {
+        "ja": "データを提供する組織の名前（feed_publisher_name）、言語ごと。ja は必須で、読み（ja-Hrkt）と英語（en）は translations.txt から入ります。",
+        "en": "Name of the organisation that publishes the data (feed_publisher_name), per language; ja is required, the reading (ja-Hrkt) and English (en) come from translations.txt"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/FeedInfo/#feedPublisherName"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/feedPublisherUrl",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "feedPublisherUrl"
+      },
+      "comment": {
+        "ja": "データを提供する組織のウェブサイトの URL（feed_publisher_url）",
+        "en": "URL of the publishing organisation's website (feed_publisher_url)"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/FeedInfo/#feedPublisherUrl"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/feedStartDate",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "feedStartDate"
+      },
+      "comment": {
+        "ja": "データの有効期間の初日（feed_start_date）。GTFS の YYYYMMDD を YYYY-MM-DD にしたものです。",
+        "en": "First day the data is valid for (feed_start_date); the GTFS YYYYMMDD written as YYYY-MM-DD"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/FeedInfo/#feedStartDate"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/feedVersion",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "feedVersion"
+      },
+      "comment": {
+        "ja": "データの版（feed_version）",
+        "en": "Version of the data (feed_version)"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/FeedInfo/#feedVersion"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/locationType",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "locationType"
+      },
+      "comment": {
+        "ja": "区分（location_type）：0 乗り場、1 駅・ターミナル、または道路上の乗り場をまとめた代表点（親 station）、2 出入口、3 汎用ノード、4 乗車エリア。GTFS-JP では必須です（GTFS の空は 0）。",
+        "en": "Kind of location (location_type): 0 platform or pole, 1 station or terminal, or the point that groups road-side poles (parent station), 2 entrance or exit, 3 generic node, 4 boarding area. Required in GTFS-JP (an empty GTFS value is 0)"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Stop/#locationType"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/parentStation",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "parentStation"
+      },
+      "comment": {
+        "ja": "属する親 station（parent_station）。乗り場（0）は親があればその駅、2、3 は必須、4 はその乗り場です。駅（1）には付けません。",
+        "en": "The parent station (parent_station): for a platform (0) the station it belongs to, if any; required for 2 and 3, and for 4 the platform; never on a station (1)"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Stop/#parentStation"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/platformCode",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "platformCode"
+      },
+      "comment": {
+        "ja": "乗り場の番号や記号（platform_code）",
+        "en": "Platform number or letter (platform_code)"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Stop/#platformCode"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/stopAccess",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "stopAccess"
+      },
+      "comment": {
+        "ja": "乗り場に道路から直接行けるか（stop_access）：0 駅などの出入口から、1 道路から直接。親 station のある乗り場（0）だけに付けます。",
+        "en": "Whether the platform is reached directly from the street (stop_access): 0 through the station's entrances, 1 directly. Only on platforms (0) with a parent station"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Stop/#stopAccess"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/stopCode",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "stopCode"
+      },
+      "comment": {
+        "ja": "乗客向けの駅ナンバリングや停留所の番号（stop_code、S5 など）",
+        "en": "Station or stop number shown to riders (stop_code, such as S5)"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Stop/#stopCode"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/stopDesc",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "stopDesc"
+      },
+      "comment": {
+        "ja": "停留所の補足情報（stop_desc）、言語ごと",
+        "en": "More about the stop (stop_desc), per language"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Stop/#stopDesc"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/stopId",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "stopId"
+      },
+      "comment": {
+        "ja": "GTFS の停留所 ID（stop_id）。フィードの中で一意です。",
+        "en": "GTFS stop id (stop_id), unique within the feed"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Stop/#stopId"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/stopTimezone",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "stopTimezone"
+      },
+      "comment": {
+        "ja": "停留所のタイムゾーン（stop_timezone）。GTFS-JP では不要です。",
+        "en": "Time zone of the stop (stop_timezone); not needed in GTFS-JP"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Stop/#stopTimezone"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/ttsStopName",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "ttsStopName"
+      },
+      "comment": {
+        "ja": "読み上げ用の名前（tts_stop_name）。GTFS-JP では不要で、読みは label の ja-Hrkt に入ります。",
+        "en": "Name for text-to-speech (tts_stop_name); not needed in GTFS-JP, where the reading is the ja-Hrkt of label"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Stop/#ttsStopName"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/wheelchairBoarding",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "wheelchairBoarding"
+      },
+      "comment": {
+        "ja": "車いすで乗れるか（wheelchair_boarding）：0 情報なし（親から引き継ぐ）、1 乗れる・経路がある、2 乗れない・経路がない",
+        "en": "Wheelchair boarding (wheelchair_boarding): 0 no information (inherited from the parent), 1 possible or an accessible path exists, 2 not possible or no accessible path"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Stop/#wheelchairBoarding"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/zoneId",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "zoneId"
+      },
+      "comment": {
+        "ja": "運賃エリアの ID（zone_id）。乗り場（locationType 0）にだけ付けます。FareRule の originId、destinationId、containsId がこの値を指します。",
+        "en": "Fare zone id (zone_id), on platforms (locationType 0) only; originId, destinationId and containsId of FareRule refer to it"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Stop/#zoneId"
+    }
+  ]
+}

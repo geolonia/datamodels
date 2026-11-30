@@ -1,0 +1,28 @@
+# Correspondence between Stop and stops.txt of GTFS-JP version 4.0
+# (MLIT, 2026-03-19). `to` names the GTFS field; each note gives the GTFS-JP level.
+standard:
+  name:
+    ja: 公共交通運行情報標準データ仕様（GTFS-JP）第4.0版（国土交通省、2026年3月）stops.txt
+    en: "GTFS-JP, the public transport data standard, version 4.0 (MLIT, March 2026): stops.txt"
+  url: https://www.mlit.go.jp/commmmons/document/007/
+  license:
+    ja: "公共データ利用規約（第1.0版）（PDL1.0、CC BY 4.0 と互換）。国土交通省ウェブサイトの利用規約による"
+    en: "Public Data License 1.0 (PDL1.0, compatible with CC BY 4.0), under the terms of use of the MLIT website"
+  note:
+    ja: "このモデルの元になった仕様。ファイルは必須（国際仕様では条件付必須）。主キーは stop_id。Pathways の level_id は、levels.txt の型（第 2 段階）ができるまで入れていない。区分は仕様書の「区分」欄。出典：公共交通運行情報標準データ仕様（GTFS-JP）第4.0版（国土交通省）を加工して作成。"
+    en: "The specification this model was designed from. The file is required (conditionally required internationally); its primary key is stop_id. The Pathways field level_id is left out until a type for levels.txt (phase 2) exists. Levels are the spec's 区分 column. Source: 公共交通運行情報標準データ仕様（GTFS-JP）第4.0版 (MLIT), edited."
+fields:
+  stopId: { to: stop_id, note: { ja: 必須, en: required } }
+  stopCode: { to: stop_code, note: { ja: "任意", en: "optional" } }
+  label: { to: stop_name, note: { ja: "必須（国際仕様では条件付必須）。location_type 3、4 では任意。読み（ja-Hrkt）は必須、英語名は推奨で、translations.txt（table_name stops）から", en: "required (conditionally required internationally); optional for location_type 3 and 4. The reading (ja-Hrkt) is required and the English name recommended, from translations.txt (table_name stops)" } }
+  ttsStopName: { to: tts_stop_name, note: { ja: "不要（国際仕様では任意）。読みは translations.txt", en: "not needed (optional internationally); readings go in translations.txt" } }
+  stopDesc: { to: stop_desc, note: { ja: 任意, en: optional } }
+  location: { to: "stop_lon, stop_lat", note: { ja: "必須（国際仕様では条件付必須）。location_type 3、4 では任意。小数点以下 5 桁以上", en: "required (conditionally required internationally); optional for location_type 3 and 4. At least 5 decimal places" } }
+  zoneId: { to: zone_id, note: { ja: "条件付必須（国際仕様では任意）：対キロ制やゾーン制の運賃で、乗り場（location_type 0）に必須。ほかの location_type では空", en: "conditionally required (optional internationally): on platforms (location_type 0) for distance or zone fares; empty for other location types" } }
+  url: { to: stop_url, note: { ja: 任意, en: optional } }
+  locationType: { to: location_type, note: { ja: "必須（国際仕様では任意、空は 0）", en: "required (optional internationally, where empty is 0)" } }
+  parentStation: { to: parent_station, note: { ja: "条件付必須：location_type 2、3、4 と、親 station のある乗り場で必須、1 では禁止。Stop の id にする", en: "conditionally required: required for location_type 2, 3 and 4 and for platforms that have a parent station, forbidden for 1. Becomes the id of a Stop" } }
+  stopTimezone: { to: stop_timezone, note: { ja: "不要（国際仕様では任意）", en: "not needed (optional internationally)" } }
+  wheelchairBoarding: { to: wheelchair_boarding, note: { ja: "任意。空は 0", en: "optional; empty is 0" } }
+  platformCode: { to: platform_code, note: { ja: "推奨（国際仕様では任意）", en: "recommended (optional internationally)" } }
+  stopAccess: { to: stop_access, note: { ja: "条件付禁止：location_type 1〜4 と、parent_station の無い乗り場では禁止。親 station が屋外のバスターミナルや道路上の停留所の代表点なら必須、駅や屋内のターミナルなら推奨", en: "conditionally forbidden: forbidden for location_type 1 to 4 and for platforms without parent_station. Required when the parent is an outdoor bus terminal or the grouping point of a road-side stop, recommended when it is a station or an indoor terminal" } }

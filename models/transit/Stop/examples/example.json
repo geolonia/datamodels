@@ -1,0 +1,22 @@
+{
+  "id": "urn:ngsi-ld:Stop:8000020131016-kazaguruma:12_1",
+  "type": "Stop",
+  "stopId": "12_1",
+  "label": {
+    "languageMap": {
+      "ja": "千代田保健所",
+      "ja-Hrkt": "ちよだほけんじょ",
+      "en": "Chiyoda Hokenjo"
+    }
+  },
+  "location": {
+    "type": "Point",
+    "coordinates": [
+      139.75224,
+      35.69608
+    ]
+  },
+  "locationType": 0,
+  "parentStation": "urn:ngsi-ld:Stop:8000020131016-kazaguruma:12",
+  "stopAccess": 1
+}
