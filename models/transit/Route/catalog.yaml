@@ -1,0 +1,54 @@
+title:
+  ja: "ルート（路線）"
+  en: "Route"
+description:
+  ja: "GTFS-JP のルート（routes.txt の 1 行）です。乗客が 1 つの運行単位として知っているもので、多くは路線名で区別します。同じ路線名なら、往路・復路、経由違い、途中止まりの便も 1 つのルートです。"
+  en: "One row of routes.txt of a GTFS-JP feed: a route as riders know it, usually by its route name. Both directions, variants via other stops and short workings of the same route name are one route."
+status: draft
+tags:
+  - transit
+  - gtfs
+  - gtfs-jp
+attributes:
+  routeId:
+    ja: "GTFS のルート ID（route_id）。フィードの中で一意です。"
+    en: "GTFS route id (route_id), unique within the feed"
+  agency:
+    ja: "このルートを運行する事業者（agency_id）。GTFS-JP では必須です。"
+    en: "The agency that runs the route (agency_id); required in GTFS-JP"
+  routeShortName:
+    ja: "ルートの略称や系統番号（route_short_name、東16 など）、言語ごと。routeLongName とどちらかは必須です。"
+    en: "Short name or route number of the route (route_short_name, such as 東16), per language. This or routeLongName is required"
+  routeLongName:
+    ja: "路線名（route_long_name）、言語ごと。routeShortName とどちらかは必須です。"
+    en: "Name of the route (route_long_name), per language. This or routeShortName is required"
+  routeDesc:
+    ja: "ルートについての注記（route_desc）、言語ごと"
+    en: "Note about the route (route_desc), per language"
+  routeType:
+    ja: "交通機関の種類（route_type）：0 路面電車・ライトレール、1 地下鉄、2 鉄道、3 バス・デマンド型交通、4 フェリー・船舶、5 ケーブルトラム、6 ロープウェイ、7 ケーブルカー、11 トロリーバス、12 モノレール"
+    en: "Kind of transport (route_type): 0 tram or light rail, 1 subway, 2 rail, 3 bus or demand-responsive transport, 4 ferry, 5 cable tram, 6 aerial lift, 7 funicular, 11 trolleybus, 12 monorail"
+  url:
+    ja: "このルートを案内するウェブページの URL（route_url）"
+    en: "URL of a web page about this route (route_url)"
+  routeColor:
+    ja: "ルートの色（route_color、# の無い 16 進 6 桁）。routeTextColor と一緒に設定します。"
+    en: "Colour of the route (route_color, 6 hex digits without #); set together with routeTextColor"
+  routeTextColor:
+    ja: "ルートの色の上に書く文字の色（route_text_color、16 進 6 桁）。routeColor と一緒に設定します。"
+    en: "Colour of text drawn on the route colour (route_text_color, 6 hex digits); set together with routeColor"
+  routeSortOrder:
+    ja: "ルートを並べる順（route_sort_order）。小さいものが先です。"
+    en: "Order in which to list the routes (route_sort_order); smaller first"
+  continuousPickup:
+    ja: "経路上のどこでも乗れるか（フリー乗車、continuous_pickup）：0 できる、1 できない、2 事業者への電話予約が必要、3 運転手への連絡が必要"
+    en: "Whether riders can board anywhere along the path (continuous_pickup): 0 yes, 1 no, 2 phone the agency first, 3 tell the driver"
+  continuousDropOff:
+    ja: "経路上のどこでも降りられるか（フリー降車、continuous_drop_off）：0 できる、1 できない、2 事業者への電話予約が必要、3 運転手への連絡が必要"
+    en: "Whether riders can alight anywhere along the path (continuous_drop_off): 0 yes, 1 no, 2 phone the agency first, 3 tell the driver"
+  cemvSupport:
+    ja: "非接触型の EMV カードやモバイル端末で運賃を払えるか（cemv_support）：0 は情報なし、1 は使える、2 は使えない"
+    en: "Whether fares can be paid with contactless EMV cards or mobile devices (cemv_support): 0 no information, 1 accepted, 2 not accepted"
+  jpParentRouteId:
+    ja: "ルートを束ねた方面の ID または方面名（jp_parent_route_id、GTFS-JP の拡張）"
+    en: "Id or name of the direction group (方面) that groups routes (jp_parent_route_id, a GTFS-JP extension)"
