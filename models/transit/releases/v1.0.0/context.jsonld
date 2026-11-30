@@ -4,7 +4,13 @@
     {
       "transit": "https://datamodels.jp/ns/transit/",
       "FeedInfo": "transit:FeedInfo",
+      "Agency": "transit:Agency",
       "Stop": "transit:Stop",
+      "agencyFareUrl": "transit:agencyFareUrl",
+      "agencyId": "transit:agencyId",
+      "agencyLang": "transit:agencyLang",
+      "agencyTimezone": "transit:agencyTimezone",
+      "cemvSupport": "transit:cemvSupport",
       "defaultLang": "transit:defaultLang",
       "feedContactEmail": "transit:feedContactEmail",
       "feedContactUrl": "transit:feedContactUrl",

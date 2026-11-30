@@ -97,6 +97,11 @@ export const STANDARDS = [
     'FeedInfo/gtfs-jp-v4': { ja: 'feed_info.txt', en: 'feed_info.txt' },
     'Stop/gtfs-jp-v4': { ja: 'stops.txt', en: 'stops.txt' },
   } },
+  { id: 'gtfs-jp-v4', name: { ja: '公共交通運行情報標準データ仕様（GTFS-JP）第4.0版（国土交通省）', en: 'GTFS-JP, the public transport data standard, version 4.0 (MLIT)' }, parts: {
+    'FeedInfo/gtfs-jp-v4': { ja: 'feed_info.txt', en: 'feed_info.txt' },
+    'Agency/gtfs-jp-v4': { ja: 'agency.txt', en: 'agency.txt' },
+    'Stop/gtfs-jp-v4': { ja: 'stops.txt', en: 'stops.txt' },
+  } },
   { id: 'smart-data-models', name: { ja: 'Smart Data Models', en: 'Smart Data Models' }, parts: {
     'Task/iudx-issuereporting': { ja: 'IssueReporting（IUDX 由来）', en: 'IssueReporting (from IUDX)' },
     'Task/open311': { ja: 'Open311 GeoReport v2 service_requests', en: 'Open311 GeoReport v2 service_requests' },

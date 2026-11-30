@@ -1,0 +1,39 @@
+title:
+  ja: "事業者"
+  en: "Agency"
+description:
+  ja: "GTFS-JP の事業者（agency.txt の 1 行）です。乗客から見て交通サービスを運行している組織で、バス会社や自治体などです。"
+  en: "One agency of a GTFS-JP feed (one row of agency.txt): the organisation riders see as running the service, such as a bus company or a municipality."
+status: draft
+tags:
+  - transit
+  - gtfs
+  - gtfs-jp
+attributes:
+  agencyId:
+    ja: "GTFS の事業者 ID（agency_id）"
+    en: "GTFS agency id (agency_id)"
+  label:
+    ja: "事業者の名前（agency_name）、言語ごと。ja は必須で、読み（ja-Hrkt）と英語（en）は translations.txt から入ります。"
+    en: "Name of the agency (agency_name), per language; ja is required, the reading (ja-Hrkt) and English (en) come from translations.txt"
+  url:
+    ja: "事業者のウェブページの URL（agency_url）"
+    en: "URL of the agency's web page (agency_url)"
+  agencyTimezone:
+    ja: "事業者のタイムゾーン（agency_timezone、IANA のタイムゾーンの名前）"
+    en: "Time zone of the agency (agency_timezone, an IANA time zone name)"
+  agencyLang:
+    ja: "事業者の言語（agency_lang、BCP 47 の言語タグ）"
+    en: "Language of the agency (agency_lang, a BCP 47 language tag)"
+  telephone:
+    ja: "問い合わせの電話番号（agency_phone）。市外局番から書き、ハイフンで区切る形です（03-1234-5678 など）。"
+    en: "Phone number for questions (agency_phone): the domestic number from the area code, with hyphens (such as 03-1234-5678)"
+  agencyFareUrl:
+    ja: "乗車券を買える、または運賃を案内するウェブページの URL（agency_fare_url）"
+    en: "URL of a web page that sells tickets or explains the fares (agency_fare_url)"
+  email:
+    ja: "乗客からの問い合わせを受けるメールアドレス（agency_email）"
+    en: "Email address for questions from riders (agency_email)"
+  cemvSupport:
+    ja: "非接触型の EMV カードやモバイル端末で運賃を払えるか（cemv_support）：0 は情報なし、1 は使える、2 は使えない"
+    en: "Whether fares can be paid with contactless EMV cards or mobile devices (cemv_support): 0 no information, 1 accepted, 2 not accepted"

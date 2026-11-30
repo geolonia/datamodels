@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "https://datamodels.jp/context/transit/v1.jsonld",
+    "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context-v1.8.jsonld"
+  ],
+  "id": "urn:ngsi-ld:Agency:8000020131016-kazaguruma:8000020131016",
+  "type": "Agency",
+  "agencyId": {
+    "type": "Property",
+    "value": "8000020131016"
+  },
+  "label": {
+    "type": "LanguageProperty",
+    "languageMap": {
+      "ja": "千代田区",
+      "ja-Hrkt": "ちよだく",
+      "en": "Chiyoda City"
+    }
+  },
+  "url": {
+    "type": "Property",
+    "value": "https://www.city.chiyoda.lg.jp/koho/kenko/koresha/gaishutsu/shin-kazaguruma/routemap.html"
+  },
+  "agencyTimezone": {
+    "type": "Property",
+    "value": "Asia/Tokyo"
+  },
+  "agencyLang": {
+    "type": "Property",
+    "value": "ja"
+  },
+  "telephone": {
+    "type": "Property",
+    "value": "03-5211-4209"
+  },
+  "agencyFareUrl": {
+    "type": "Property",
+    "value": "https://www.city.chiyoda.lg.jp/koho/kenko/koresha/gaishutsu/shin-kazaguruma/ryokin.html"
+  }
+}
