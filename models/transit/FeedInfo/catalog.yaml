@@ -20,8 +20,8 @@ attributes:
     ja: "データを提供する組織のウェブサイトの URL（feed_publisher_url）"
     en: "URL of the publishing organisation's website (feed_publisher_url)"
   feedLang:
-    ja: "フィードの文字列の言語（feed_lang、BCP 47 の言語タグ）。GTFS-JP では ja です。"
-    en: "Language of the texts in the feed (feed_lang, a BCP 47 language tag); ja in GTFS-JP"
+    ja: "フィードの文字列の言語（feed_lang、BCP 47 の言語タグ）"
+    en: "Language of the texts in the feed (feed_lang, a BCP 47 language tag)"
   defaultLang:
     ja: "利用者の言語が分からないときに使う言語（default_lang）。GTFS-JP では不要です。"
     en: "Language to use when the rider's language is unknown (default_lang); not needed in GTFS-JP"

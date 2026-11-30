@@ -76,7 +76,7 @@
     "feedLang": {
       "type": "string",
       "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*$",
-      "description": "Language of the texts in the feed (feed_lang, a BCP 47 language tag); ja in GTFS-JP",
+      "description": "Language of the texts in the feed (feed_lang, a BCP 47 language tag)",
       "x-ngsi": {
         "type": "Property"
       },

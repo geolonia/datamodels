@@ -15,7 +15,7 @@ fields:
   feedKey: { to: null, note: { ja: "GTFS の項目ではない。フィードを提供する組織が決める（法人番号とフィードの名前を勧める）", en: "not a GTFS field; the publisher chooses it (its corporate number and a feed name are recommended)" } }
   feedPublisherName: { to: feed_publisher_name, note: { ja: "必須。読み（ja-Hrkt）や英語名は translations.txt（table_name feed_info）から", en: "required. Readings (ja-Hrkt) and English names from translations.txt (table_name feed_info)" } }
   feedPublisherUrl: { to: feed_publisher_url, note: { ja: 必須, en: required } }
-  feedLang: { to: feed_lang, note: { ja: "必須。ja", en: "required; ja" } }
+  feedLang: { to: feed_lang, note: { ja: 必須, en: required } }
   defaultLang: { to: default_lang, note: { ja: "不要（国際仕様では任意）", en: "not needed (optional internationally)" } }
   feedStartDate: { to: feed_start_date, note: { ja: "必須（国際仕様では推奨）。YYYYMMDD を YYYY-MM-DD にする", en: "required (recommended internationally); YYYYMMDD becomes YYYY-MM-DD" } }
   feedEndDate: { to: feed_end_date, note: { ja: "必須（国際仕様では推奨）。YYYYMMDD を YYYY-MM-DD にする", en: "required (recommended internationally); YYYYMMDD becomes YYYY-MM-DD" } }
