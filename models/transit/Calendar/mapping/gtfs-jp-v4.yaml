@@ -1,0 +1,24 @@
+# Correspondence between Calendar and calendar.txt of GTFS-JP version 4.0
+# (MLIT, 2026-03-19). `to` names the GTFS field; each note gives the GTFS-JP level.
+standard:
+  name:
+    ja: 公共交通運行情報標準データ仕様（GTFS-JP）第4.0版（国土交通省、2026年3月）calendar.txt
+    en: "GTFS-JP, the public transport data standard, version 4.0 (MLIT, March 2026): calendar.txt"
+  url: https://www.mlit.go.jp/commmmons/document/007/
+  license:
+    ja: "公共データ利用規約（第1.0版）（PDL1.0、CC BY 4.0 と互換）。国土交通省ウェブサイトの利用規約による"
+    en: "Public Data License 1.0 (PDL1.0, compatible with CC BY 4.0), under the terms of use of the MLIT website"
+  note:
+    ja: "このモデルの元になった仕様。ファイルは条件付必須（すべての運行日を calendar_dates.txt で表すときのほか）。主キーは service_id。区分は仕様書の「区分」欄。出典：公共交通運行情報標準データ仕様（GTFS-JP）第4.0版（国土交通省）を加工して作成。"
+    en: "The specification this model was designed from. The file is conditionally required (unless calendar_dates.txt gives every service day); its primary key is service_id. Levels are the spec's 区分 column. Source: 公共交通運行情報標準データ仕様（GTFS-JP）第4.0版 (MLIT), edited."
+fields:
+  serviceId: { to: "service_id", note: { ja: "必須。日本語の ID も多い", en: "required; often a Japanese id" } }
+  monday: { to: "monday", note: { ja: "必須。1 は true、0 は false", en: "required; 1 is true, 0 is false" } }
+  tuesday: { to: "tuesday", note: { ja: "必須。1 は true、0 は false", en: "required; 1 is true, 0 is false" } }
+  wednesday: { to: "wednesday", note: { ja: "必須。1 は true、0 は false", en: "required; 1 is true, 0 is false" } }
+  thursday: { to: "thursday", note: { ja: "必須。1 は true、0 は false", en: "required; 1 is true, 0 is false" } }
+  friday: { to: "friday", note: { ja: "必須。1 は true、0 は false", en: "required; 1 is true, 0 is false" } }
+  saturday: { to: "saturday", note: { ja: "必須。1 は true、0 は false", en: "required; 1 is true, 0 is false" } }
+  sunday: { to: "sunday", note: { ja: "必須。1 は true、0 は false", en: "required; 1 is true, 0 is false" } }
+  startDate: { to: "start_date", note: { ja: "必須。YYYYMMDD を YYYY-MM-DD にする", en: "required; YYYYMMDD becomes YYYY-MM-DD" } }
+  endDate: { to: "end_date", note: { ja: "必須。その日を含む。YYYYMMDD を YYYY-MM-DD にする", en: "required, included; YYYYMMDD becomes YYYY-MM-DD" } }

@@ -98,6 +98,7 @@ export const STANDARDS = [
     'Agency/gtfs-jp-v4': { ja: 'agency.txt', en: 'agency.txt' },
     'Stop/gtfs-jp-v4': { ja: 'stops.txt', en: 'stops.txt' },
     'Route/gtfs-jp-v4': { ja: 'routes.txt', en: 'routes.txt' },
+    'Calendar/gtfs-jp-v4': { ja: 'calendar.txt', en: 'calendar.txt' },
   } },
   { id: 'smart-data-models', name: { ja: 'Smart Data Models', en: 'Smart Data Models' }, parts: {
     'Task/iudx-issuereporting': { ja: 'IssueReporting（IUDX 由来）', en: 'IssueReporting (from IUDX)' },
