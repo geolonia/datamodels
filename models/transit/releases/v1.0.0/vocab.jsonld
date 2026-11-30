@@ -69,6 +69,20 @@
       "seeAlso": "https://datamodels.jp/models/transit/FeedInfo/"
     },
     {
+      "@id": "https://datamodels.jp/ns/transit/Route",
+      "@type": "rdfs:Class",
+      "label": {
+        "ja": "ルート（路線）",
+        "en": "Route"
+      },
+      "comment": {
+        "ja": "GTFS-JP のルート（routes.txt の 1 行）です。乗客が 1 つの運行単位として知っているもので、多くは路線名で区別します。",
+        "en": "One row of routes.txt of a GTFS-JP feed: a route as riders know it, usually by its route name."
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Route/"
+    },
+    {
       "@id": "https://datamodels.jp/ns/transit/Stop",
       "@type": "rdfs:Class",
       "label": {
@@ -81,6 +95,19 @@
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
       "seeAlso": "https://datamodels.jp/models/transit/Stop/"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/agency",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "agency"
+      },
+      "comment": {
+        "ja": "このルートを運行する事業者（agency_id）。GTFS-JP では必須です。",
+        "en": "The agency that runs the route (agency_id); required in GTFS-JP"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Route/#agency"
     },
     {
       "@id": "https://datamodels.jp/ns/transit/agencyFareUrl",
@@ -146,6 +173,32 @@
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
       "seeAlso": "https://datamodels.jp/models/transit/Agency/#cemvSupport"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/continuousDropOff",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "continuousDropOff"
+      },
+      "comment": {
+        "ja": "経路上のどこでも降りられるか（フリー降車、continuous_drop_off）：0 できる、1 できない、2 事業者への電話予約が必要、3 運転手への連絡が必要",
+        "en": "Whether riders can alight anywhere along the path (continuous_drop_off): 0 yes, 1 no, 2 phone the agency first, 3 tell the driver"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Route/#continuousDropOff"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/continuousPickup",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "continuousPickup"
+      },
+      "comment": {
+        "ja": "経路上のどこでも乗れるか（フリー乗車、continuous_pickup）：0 できる、1 できない、2 事業者への電話予約が必要、3 運転手への連絡が必要",
+        "en": "Whether riders can board anywhere along the path (continuous_pickup): 0 yes, 1 no, 2 phone the agency first, 3 tell the driver"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Route/#continuousPickup"
     },
     {
       "@id": "https://datamodels.jp/ns/transit/defaultLang",
@@ -278,6 +331,19 @@
       "seeAlso": "https://datamodels.jp/models/transit/FeedInfo/#feedVersion"
     },
     {
+      "@id": "https://datamodels.jp/ns/transit/jpParentRouteId",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "jpParentRouteId"
+      },
+      "comment": {
+        "ja": "ルートを束ねた方面の ID または方面名（jp_parent_route_id、GTFS-JP の拡張）",
+        "en": "Id or name of the direction group (方面) that groups routes (jp_parent_route_id, a GTFS-JP extension)"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Route/#jpParentRouteId"
+    },
+    {
       "@id": "https://datamodels.jp/ns/transit/locationType",
       "@type": "rdf:Property",
       "label": {
@@ -315,6 +381,110 @@
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
       "seeAlso": "https://datamodels.jp/models/transit/Stop/#platformCode"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/routeColor",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "routeColor"
+      },
+      "comment": {
+        "ja": "ルートの色（route_color、# の無い 16 進 6 桁）。routeTextColor と組で使い、片方だけは認めません。",
+        "en": "Colour of the route (route_color, 6 hex digits without #); comes with routeTextColor, one without the other is not allowed"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Route/#routeColor"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/routeDesc",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "routeDesc"
+      },
+      "comment": {
+        "ja": "ルートについての注記（route_desc）、言語ごと",
+        "en": "Note about the route (route_desc), per language"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Route/#routeDesc"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/routeId",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "routeId"
+      },
+      "comment": {
+        "ja": "GTFS のルート ID（route_id）。フィードの中で一意です。",
+        "en": "GTFS route id (route_id), unique within the feed"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Route/#routeId"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/routeLongName",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "routeLongName"
+      },
+      "comment": {
+        "ja": "路線名（route_long_name）、言語ごと。routeShortName とどちらかは必須です。",
+        "en": "Name of the route (route_long_name), per language. This or routeShortName is required"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Route/#routeLongName"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/routeShortName",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "routeShortName"
+      },
+      "comment": {
+        "ja": "ルートの略称や系統番号（route_short_name、東16 など）、言語ごと。routeLongName とどちらかは必須です。",
+        "en": "Short name or route number of the route (route_short_name, such as 東16), per language. This or routeLongName is required"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Route/#routeShortName"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/routeSortOrder",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "routeSortOrder"
+      },
+      "comment": {
+        "ja": "ルートを並べる順（route_sort_order）。小さいものが先です。",
+        "en": "Order in which to list the routes (route_sort_order); smaller first"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Route/#routeSortOrder"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/routeTextColor",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "routeTextColor"
+      },
+      "comment": {
+        "ja": "ルートの色の上に書く文字の色（route_text_color、16 進 6 桁）。routeColor と組で使い、片方だけは認めません。",
+        "en": "Colour of text drawn on the route colour (route_text_color, 6 hex digits); comes with routeColor, one without the other is not allowed"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Route/#routeTextColor"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/routeType",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "routeType"
+      },
+      "comment": {
+        "ja": "交通機関の種類（route_type）：0 路面電車・ライトレール、1 地下鉄、2 鉄道（ほかの種類に当たるものを除く）、3 バス・デマンド型交通（トロリーバスを除く）、4 フェリー・船舶、5 ケーブルトラム、6 ロープウェイ、7 ケーブルカー、11 トロリーバス、12 モノレール",
+        "en": "Kind of transport (route_type): 0 tram or light rail, 1 subway, 2 rail (other than the other kinds), 3 bus or demand-responsive transport (not trolleybus), 4 ferry, 5 cable tram, 6 aerial lift, 7 funicular, 11 trolleybus, 12 monorail"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Route/#routeType"
     },
     {
       "@id": "https://datamodels.jp/ns/transit/stopAccess",
