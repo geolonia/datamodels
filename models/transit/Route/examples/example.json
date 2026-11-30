@@ -1,0 +1,14 @@
+{
+  "id": "urn:ngsi-ld:Route:8000020131016-kazaguruma:2",
+  "type": "Route",
+  "routeId": "2",
+  "agency": "urn:ngsi-ld:Agency:8000020131016-kazaguruma:8000020131016",
+  "routeLongName": {
+    "languageMap": {
+      "ja": "風ぐるま 富士見・神保町ルート",
+      "ja-Hrkt": "かざぐるま ふじみ・じんぼうちょうるーと",
+      "en": "Kazaguruma Fujimi-Jimbocho Route"
+    }
+  },
+  "routeType": 3
+}

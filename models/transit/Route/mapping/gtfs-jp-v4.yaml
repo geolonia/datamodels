@@ -1,0 +1,28 @@
+# Correspondence between Route and routes.txt of GTFS-JP version 4.0
+# (MLIT, 2026-03-19). `to` names the GTFS field; each note gives the GTFS-JP level.
+standard:
+  name:
+    ja: 公共交通運行情報標準データ仕様（GTFS-JP）第4.0版（国土交通省、2026年3月）routes.txt
+    en: "GTFS-JP, the public transport data standard, version 4.0 (MLIT, March 2026): routes.txt"
+  url: https://www.mlit.go.jp/commmmons/document/007/
+  license:
+    ja: "公共データ利用規約（第1.0版）（PDL1.0、CC BY 4.0 と互換）。国土交通省ウェブサイトの利用規約による"
+    en: "Public Data License 1.0 (PDL1.0, compatible with CC BY 4.0), under the terms of use of the MLIT website"
+  note:
+    ja: "このモデルの元になった仕様。ファイルは必須。主キーは route_id。Fares V2 の network_id は、Fares V2 の型（第 2 段階）ができるまで入れていない。区分は仕様書の「区分」欄。出典：公共交通運行情報標準データ仕様（GTFS-JP）第4.0版（国土交通省）を加工して作成。"
+    en: "The specification this model was designed from. The file is required; its primary key is route_id. The Fares V2 field network_id is left out until types for Fares V2 (phase 2) exist. Levels are the spec's 区分 column. Source: 公共交通運行情報標準データ仕様（GTFS-JP）第4.0版 (MLIT), edited."
+fields:
+  routeId: { to: route_id, note: { ja: 必須, en: required } }
+  agency: { to: agency_id, note: { ja: "必須（国際仕様では条件付必須）。Agency の id にする", en: "required (conditionally required internationally); becomes the id of an Agency" } }
+  routeShortName: { to: route_short_name, note: { ja: "条件付必須：route_long_name とどちらかは必須。読みや英語名は translations.txt（table_name routes）から", en: "conditionally required: this or route_long_name. Readings and English names from translations.txt (table_name routes)" } }
+  routeLongName: { to: route_long_name, note: { ja: "条件付必須：route_short_name とどちらかは必須。読みや英語名は translations.txt から", en: "conditionally required: this or route_short_name. Readings and English names from translations.txt" } }
+  routeDesc: { to: route_desc, note: { ja: 任意, en: optional } }
+  routeType: { to: route_type, note: { ja: "必須。0〜7、11、12", en: "required; 0 to 7, 11, 12" } }
+  url: { to: route_url, note: { ja: 任意, en: optional } }
+  routeColor: { to: route_color, note: { ja: "推奨（国際仕様では任意）", en: "recommended (optional internationally)" } }
+  routeTextColor: { to: route_text_color, note: { ja: "推奨（国際仕様では任意）。route_color と組で、片方だけは認めない", en: "recommended (optional internationally); comes with route_color, one without the other is not allowed" } }
+  routeSortOrder: { to: route_sort_order, note: { ja: 任意, en: optional } }
+  continuousPickup: { to: continuous_pickup, note: { ja: "条件付禁止：Flex の乗降の時間帯を使う便があれば 1 か空のみ。空は 1", en: "conditionally forbidden: only 1 or empty when a trip uses Flex pickup and drop-off windows. Empty is 1" } }
+  continuousDropOff: { to: continuous_drop_off, note: { ja: "条件付禁止：continuous_pickup と同じ。空は 1", en: "conditionally forbidden: as continuous_pickup. Empty is 1" } }
+  cemvSupport: { to: cemv_support, note: { ja: "任意。空は 0", en: "optional; empty is 0" } }
+  jpParentRouteId: { to: jp_parent_route_id, note: { ja: "任意。GTFS-JP の拡張", en: "optional; a GTFS-JP extension" } }
