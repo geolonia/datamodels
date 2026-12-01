@@ -1,0 +1,14 @@
+{
+  "id": "urn:ngsi-ld:Calendar:8000020131016-kazaguruma:weekday",
+  "type": "Calendar",
+  "serviceId": "weekday",
+  "monday": true,
+  "tuesday": true,
+  "wednesday": true,
+  "thursday": true,
+  "friday": true,
+  "saturday": false,
+  "sunday": false,
+  "startDate": "2026-04-01",
+  "endDate": "2027-03-31"
+}
