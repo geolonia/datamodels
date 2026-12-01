@@ -1,0 +1,28 @@
+title:
+  ja: "運賃の適用"
+  en: "Fare rule"
+description:
+  ja: "GTFS-JP の運賃の適用（fare_rules.txt の 1 行、Fares V1）です。どの運賃（FareAttribute）が、どのルート、どの運賃エリアからどの運賃エリアまで、どの運賃エリアを通る乗車に当てはまるかを表します。全線が同じ均一運賃なら、このファイルは要りません。"
+  en: "One row of fare_rules.txt of a GTFS-JP feed (Fares V1): which fare (FareAttribute) applies to which route, from which fare zone to which, or through which zone. A network with one flat fare does not need the file."
+status: draft
+tags:
+  - transit
+  - gtfs
+  - gtfs-jp
+  - fare
+attributes:
+  fare:
+    ja: "当てはまる運賃（fare_id）"
+    en: "The fare that applies (fare_id)"
+  route:
+    ja: "この運賃が当てはまるルート（route_id）"
+    en: "The route the fare applies to (route_id)"
+  originId:
+    ja: "乗る停留所の運賃エリア（origin_id、Stop の zoneId）"
+    en: "Fare zone of the boarding stop (origin_id, a zoneId of Stop)"
+  destinationId:
+    ja: "降りる停留所の運賃エリア（destination_id、Stop の zoneId）"
+    en: "Fare zone of the alighting stop (destination_id, a zoneId of Stop)"
+  containsId:
+    ja: "乗車で通る運賃エリア（contains_id、Stop の zoneId）"
+    en: "Fare zone the ride passes through (contains_id, a zoneId of Stop)"

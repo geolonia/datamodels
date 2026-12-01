@@ -1,0 +1,16 @@
+{
+  "@context": [
+    "https://datamodels.jp/context/transit/v1.jsonld",
+    "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context-v1.8.jsonld"
+  ],
+  "id": "urn:ngsi-ld:FareRule:8000020131016-kazaguruma:4799a3c8c58afdd0",
+  "type": "FareRule",
+  "fare": {
+    "type": "Relationship",
+    "object": "urn:ngsi-ld:FareAttribute:8000020131016-kazaguruma:F100"
+  },
+  "route": {
+    "type": "Relationship",
+    "object": "urn:ngsi-ld:Route:8000020131016-kazaguruma:2"
+  }
+}

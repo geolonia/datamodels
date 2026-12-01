@@ -15,6 +15,7 @@
       "Frequency": "transit:Frequency",
       "Transfer": "transit:Transfer",
       "FareAttribute": "transit:FareAttribute",
+      "FareRule": "transit:FareRule",
       "agency": {
         "@id": "transit:agency",
         "@type": "@id"
@@ -28,18 +29,24 @@
       "blockId": "transit:blockId",
       "carsAllowed": "transit:carsAllowed",
       "cemvSupport": "transit:cemvSupport",
+      "containsId": "transit:containsId",
       "continuousDropOff": "transit:continuousDropOff",
       "continuousPickup": "transit:continuousPickup",
       "currencyType": "transit:currencyType",
       "date": "transit:date",
       "defaultLang": "transit:defaultLang",
       "departureTime": "transit:departureTime",
+      "destinationId": "transit:destinationId",
       "directionId": "transit:directionId",
       "dropOffType": "transit:dropOffType",
       "endDate": "transit:endDate",
       "endTime": "transit:endTime",
       "exactTimes": "transit:exactTimes",
       "exceptionType": "transit:exceptionType",
+      "fare": {
+        "@id": "transit:fare",
+        "@type": "@id"
+      },
       "fareId": "transit:fareId",
       "feedContactEmail": "transit:feedContactEmail",
       "feedContactUrl": "transit:feedContactUrl",
@@ -73,6 +80,7 @@
       "locationType": "transit:locationType",
       "minTransferTime": "transit:minTransferTime",
       "monday": "transit:monday",
+      "originId": "transit:originId",
       "parentStation": {
         "@id": "transit:parentStation",
         "@type": "@id"

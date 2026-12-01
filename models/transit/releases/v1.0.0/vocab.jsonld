@@ -97,6 +97,20 @@
       "seeAlso": "https://datamodels.jp/models/transit/FareAttribute/"
     },
     {
+      "@id": "https://datamodels.jp/ns/transit/FareRule",
+      "@type": "rdfs:Class",
+      "label": {
+        "ja": "運賃の適用",
+        "en": "Fare rule"
+      },
+      "comment": {
+        "ja": "GTFS-JP の運賃の適用（fare_rules.txt の 1 行、Fares V1）です。どの運賃（FareAttribute）が、どのルート、どの運賃エリアからどの運賃エリアまで、どの運賃エリアを通る乗車に当てはまるかを表します。全線が同じ均一運賃なら、このファイルは要りません。",
+        "en": "One row of fare_rules.txt of a GTFS-JP feed (Fares V1): which fare (FareAttribute) applies to which route, from which fare zone to which, or through which zone. A network with one flat fare does not need the file."
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/FareRule/"
+    },
+    {
       "@id": "https://datamodels.jp/ns/transit/FeedInfo",
       "@type": "rdfs:Class",
       "label": {
@@ -339,6 +353,19 @@
       "seeAlso": "https://datamodels.jp/models/transit/Agency/#cemvSupport"
     },
     {
+      "@id": "https://datamodels.jp/ns/transit/containsId",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "containsId"
+      },
+      "comment": {
+        "ja": "乗車で通る運賃エリア（contains_id、Stop の zoneId）",
+        "en": "Fare zone the ride passes through (contains_id, a zoneId of Stop)"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/FareRule/#containsId"
+    },
+    {
       "@id": "https://datamodels.jp/ns/transit/continuousDropOff",
       "@type": "rdf:Property",
       "label": {
@@ -417,6 +444,19 @@
       "seeAlso": "https://datamodels.jp/models/transit/StopTime/#departureTime"
     },
     {
+      "@id": "https://datamodels.jp/ns/transit/destinationId",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "destinationId"
+      },
+      "comment": {
+        "ja": "降りる停留所の運賃エリア（destination_id、Stop の zoneId）",
+        "en": "Fare zone of the alighting stop (destination_id, a zoneId of Stop)"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/FareRule/#destinationId"
+    },
+    {
       "@id": "https://datamodels.jp/ns/transit/directionId",
       "@type": "rdf:Property",
       "label": {
@@ -493,6 +533,19 @@
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
       "seeAlso": "https://datamodels.jp/models/transit/CalendarDate/#exceptionType"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/fare",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "fare"
+      },
+      "comment": {
+        "ja": "当てはまる運賃（fare_id）",
+        "en": "The fare that applies (fare_id)"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/FareRule/#fare"
     },
     {
       "@id": "https://datamodels.jp/ns/transit/fareId",
@@ -794,6 +847,19 @@
       "seeAlso": "https://datamodels.jp/models/transit/Calendar/#monday"
     },
     {
+      "@id": "https://datamodels.jp/ns/transit/originId",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "originId"
+      },
+      "comment": {
+        "ja": "乗る停留所の運賃エリア（origin_id、Stop の zoneId）",
+        "en": "Fare zone of the boarding stop (origin_id, a zoneId of Stop)"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/FareRule/#originId"
+    },
+    {
       "@id": "https://datamodels.jp/ns/transit/parentStation",
       "@type": "rdf:Property",
       "label": {
@@ -852,11 +918,11 @@
         "en": "route"
       },
       "comment": {
-        "ja": "この便のルート（route_id）",
-        "en": "The route of this trip (route_id)"
+        "ja": "この運賃が当てはまるルート（route_id）",
+        "en": "The route the fare applies to (route_id)"
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
-      "seeAlso": "https://datamodels.jp/models/transit/Trip/#route"
+      "seeAlso": "https://datamodels.jp/models/transit/FareRule/#route"
     },
     {
       "@id": "https://datamodels.jp/ns/transit/routeColor",
