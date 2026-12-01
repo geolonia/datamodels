@@ -97,6 +97,20 @@
       "seeAlso": "https://datamodels.jp/models/transit/FeedInfo/"
     },
     {
+      "@id": "https://datamodels.jp/ns/transit/Frequency",
+      "@type": "rdfs:Class",
+      "label": {
+        "ja": "運行間隔",
+        "en": "Frequency"
+      },
+      "comment": {
+        "ja": "GTFS-JP の運行間隔（frequencies.txt の 1 行）です。1 つの便が、開始時刻から終了時刻まで決まった間隔で繰り返し運行することを表します。時刻表の無い間隔ベースの運行と、間隔から作った時刻表どおりの運行があります。",
+        "en": "One row of frequencies.txt of a GTFS-JP feed: a trip that repeats at a fixed interval from a start to an end time, either without a fixed timetable or on a timetable built from the interval."
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Frequency/"
+    },
+    {
       "@id": "https://datamodels.jp/ns/transit/Route",
       "@type": "rdfs:Class",
       "label": {
@@ -401,6 +415,32 @@
       "seeAlso": "https://datamodels.jp/models/transit/Calendar/#endDate"
     },
     {
+      "@id": "https://datamodels.jp/ns/transit/endTime",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "endTime"
+      },
+      "comment": {
+        "ja": "この間隔での運行を終える時刻（end_time、HH:MM:SS）。この時刻には出発しません。",
+        "en": "Time the service at this interval ends (end_time, HH:MM:SS); no trip leaves at this time"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Frequency/#endTime"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/exactTimes",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "exactTimes"
+      },
+      "comment": {
+        "ja": "運行の種類（exact_times）：0 間隔ベースで時刻表は無い、1 間隔から作った時刻表どおり",
+        "en": "Kind of service (exact_times): 0 frequency-based, without a fixed timetable; 1 on a timetable built from the interval"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Frequency/#exactTimes"
+    },
+    {
       "@id": "https://datamodels.jp/ns/transit/exceptionType",
       "@type": "rdf:Property",
       "label": {
@@ -542,6 +582,19 @@
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
       "seeAlso": "https://datamodels.jp/models/transit/Calendar/#friday"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/headwaySecs",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "headwaySecs"
+      },
+      "comment": {
+        "ja": "運行間隔（headway_secs、秒）",
+        "en": "Interval between departures (headway_secs), in seconds"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Frequency/#headwaySecs"
     },
     {
       "@id": "https://datamodels.jp/ns/transit/jpParentRouteId",
@@ -869,6 +922,19 @@
       "seeAlso": "https://datamodels.jp/models/transit/Calendar/#startDate"
     },
     {
+      "@id": "https://datamodels.jp/ns/transit/startTime",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "startTime"
+      },
+      "comment": {
+        "ja": "この間隔で始発の停留所を最初に出る時刻（start_time、HH:MM:SS、24:00:00 以降も可）",
+        "en": "Time the first trip at this interval leaves its first stop (start_time, HH:MM:SS, 24:00:00 or later allowed)"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Frequency/#startTime"
+    },
+    {
       "@id": "https://datamodels.jp/ns/transit/stop",
       "@type": "rdf:Property",
       "label": {
@@ -1018,11 +1084,11 @@
         "en": "trip"
       },
       "comment": {
-        "ja": "この時刻の便（trip_id）",
-        "en": "The trip (trip_id)"
+        "ja": "繰り返す便（trip_id）",
+        "en": "The trip that repeats (trip_id)"
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
-      "seeAlso": "https://datamodels.jp/models/transit/StopTime/#trip"
+      "seeAlso": "https://datamodels.jp/models/transit/Frequency/#trip"
     },
     {
       "@id": "https://datamodels.jp/ns/transit/tripHeadsign",

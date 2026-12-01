@@ -1,0 +1,19 @@
+# Correspondence between Frequency and frequencies.txt of GTFS-JP version 4.0
+# (MLIT, 2026-03-19). `to` names the GTFS field; each note gives the GTFS-JP level.
+standard:
+  name:
+    ja: 公共交通運行情報標準データ仕様（GTFS-JP）第4.0版（国土交通省、2026年3月）frequencies.txt
+    en: "GTFS-JP, the public transport data standard, version 4.0 (MLIT, March 2026): frequencies.txt"
+  url: https://www.mlit.go.jp/commmmons/document/007/
+  license:
+    ja: "公共データ利用規約（第1.0版）（PDL1.0、CC BY 4.0 と互換）。国土交通省ウェブサイトの利用規約による"
+    en: "Public Data License 1.0 (PDL1.0, compatible with CC BY 4.0), under the terms of use of the MLIT website"
+  note:
+    ja: "このモデルの元になった仕様。ファイルは任意。主キーは trip_id と start_time。区分は仕様書の「区分」欄。出典：公共交通運行情報標準データ仕様（GTFS-JP）第4.0版（国土交通省）を加工して作成。"
+    en: "The specification this model was designed from. The file is optional; its primary key is trip_id and start_time. Levels are the spec's 区分 column. Source: 公共交通運行情報標準データ仕様（GTFS-JP）第4.0版 (MLIT), edited."
+fields:
+  trip: { to: "trip_id", note: { ja: "必須。Trip の id にする", en: "required; becomes the id of a Trip" } }
+  startTime: { to: "start_time", note: { ja: "必須。H:MM:SS は HH:MM:SS にする", en: "required; H:MM:SS becomes HH:MM:SS" } }
+  endTime: { to: "end_time", note: { ja: "必須", en: "required" } }
+  headwaySecs: { to: "headway_secs", note: { ja: "必須。秒", en: "required; seconds" } }
+  exactTimes: { to: "exact_times", note: { ja: "任意。空は 0", en: "optional; empty is 0" } }

@@ -1,0 +1,9 @@
+{
+  "id": "urn:ngsi-ld:Frequency:8000020131016-kazaguruma:weekday_0805_2:100000",
+  "type": "Frequency",
+  "trip": "urn:ngsi-ld:Trip:8000020131016-kazaguruma:weekday_0805_2",
+  "startTime": "10:00:00",
+  "endTime": "12:00:01",
+  "headwaySecs": 1800,
+  "exactTimes": 1
+}

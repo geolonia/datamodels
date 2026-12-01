@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://datamodels.jp/context/transit/v1.jsonld",
+    "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context-v1.8.jsonld"
+  ],
+  "id": "urn:ngsi-ld:Frequency:8000020131016-kazaguruma:weekday_0805_2:100000",
+  "type": "Frequency",
+  "trip": {
+    "type": "Relationship",
+    "object": "urn:ngsi-ld:Trip:8000020131016-kazaguruma:weekday_0805_2"
+  },
+  "startTime": {
+    "type": "Property",
+    "value": "10:00:00"
+  },
+  "endTime": {
+    "type": "Property",
+    "value": "12:00:01"
+  },
+  "headwaySecs": {
+    "type": "Property",
+    "value": 1800
+  },
+  "exactTimes": {
+    "type": "Property",
+    "value": 1
+  }
+}
