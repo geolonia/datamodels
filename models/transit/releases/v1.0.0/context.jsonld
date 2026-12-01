@@ -12,6 +12,7 @@
       "Shape": "transit:Shape",
       "Trip": "transit:Trip",
       "StopTime": "transit:StopTime",
+      "Frequency": "transit:Frequency",
       "agency": {
         "@id": "transit:agency",
         "@type": "@id"
@@ -33,6 +34,8 @@
       "directionId": "transit:directionId",
       "dropOffType": "transit:dropOffType",
       "endDate": "transit:endDate",
+      "endTime": "transit:endTime",
+      "exactTimes": "transit:exactTimes",
       "exceptionType": "transit:exceptionType",
       "feedContactEmail": "transit:feedContactEmail",
       "feedContactUrl": "transit:feedContactUrl",
@@ -44,6 +47,7 @@
       "feedStartDate": "transit:feedStartDate",
       "feedVersion": "transit:feedVersion",
       "friday": "transit:friday",
+      "headwaySecs": "transit:headwaySecs",
       "jpParentRouteId": "transit:jpParentRouteId",
       "jpPatternId": "transit:jpPatternId",
       "jpTripDesc": "transit:jpTripDesc",
@@ -79,6 +83,7 @@
       "shapeId": "transit:shapeId",
       "shapePtDistTraveled": "transit:shapePtDistTraveled",
       "startDate": "transit:startDate",
+      "startTime": "transit:startTime",
       "stop": {
         "@id": "transit:stop",
         "@type": "@id"

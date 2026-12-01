@@ -14,7 +14,7 @@ standard:
 fields:
   trip: { to: "trip_id", note: { ja: "必須。Trip の id にする", en: "required; becomes the id of a Trip" } }
   arrivalTime: { to: "arrival_time", note: { ja: "条件付必須：始発、終着、timepoint 1 で必須。H:MM:SS は HH:MM:SS にする", en: "conditionally required: at the first and last stop and with timepoint 1. H:MM:SS becomes HH:MM:SS" } }
-  departureTime: { to: "departure_time", note: { ja: "条件付必須：始発、終着、timepoint 1 で必須", en: "conditionally required: at the first and last stop and with timepoint 1" } }
+  departureTime: { to: "departure_time", note: { ja: "条件付必須：始発、終着、timepoint 1 で必須。H:MM:SS は HH:MM:SS にする", en: "conditionally required: at the first and last stop and with timepoint 1. H:MM:SS becomes HH:MM:SS" } }
   stop: { to: "stop_id", note: { ja: "条件付必須（Flex の行のほかは必須）。乗り場（location_type 0）の Stop の id にする", en: "conditionally required (required except on Flex rows); becomes the id of a Stop that is a platform (location_type 0)" } }
   stopSequence: { to: "stop_sequence", note: { ja: "必須", en: "required" } }
   stopHeadsign: { to: "stop_headsign", note: { ja: "推奨（国際仕様では任意）。読みや英語名は translations.txt（table_name stop_times、record_sub_id に stop_sequence）から", en: "recommended (optional internationally). Readings and English names from translations.txt (table_name stop_times, stop_sequence in record_sub_id)" } }

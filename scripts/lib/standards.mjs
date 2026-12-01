@@ -103,6 +103,7 @@ export const STANDARDS = [
     'Shape/gtfs-jp-v4': { ja: 'shapes.txt', en: 'shapes.txt' },
     'Trip/gtfs-jp-v4': { ja: 'trips.txt', en: 'trips.txt' },
     'StopTime/gtfs-jp-v4': { ja: 'stop_times.txt', en: 'stop_times.txt' },
+    'Frequency/gtfs-jp-v4': { ja: 'frequencies.txt', en: 'frequencies.txt' },
   } },
   { id: 'smart-data-models', name: { ja: 'Smart Data Models', en: 'Smart Data Models' }, parts: {
     'Task/iudx-issuereporting': { ja: 'IssueReporting（IUDX 由来）', en: 'IssueReporting (from IUDX)' },
