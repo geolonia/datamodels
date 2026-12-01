@@ -14,6 +14,7 @@
       "StopTime": "transit:StopTime",
       "Frequency": "transit:Frequency",
       "Transfer": "transit:Transfer",
+      "FareAttribute": "transit:FareAttribute",
       "agency": {
         "@id": "transit:agency",
         "@type": "@id"
@@ -29,6 +30,7 @@
       "cemvSupport": "transit:cemvSupport",
       "continuousDropOff": "transit:continuousDropOff",
       "continuousPickup": "transit:continuousPickup",
+      "currencyType": "transit:currencyType",
       "date": "transit:date",
       "defaultLang": "transit:defaultLang",
       "departureTime": "transit:departureTime",
@@ -38,6 +40,7 @@
       "endTime": "transit:endTime",
       "exactTimes": "transit:exactTimes",
       "exceptionType": "transit:exceptionType",
+      "fareId": "transit:fareId",
       "feedContactEmail": "transit:feedContactEmail",
       "feedContactUrl": "transit:feedContactUrl",
       "feedEndDate": "transit:feedEndDate",
@@ -61,6 +64,7 @@
         "@type": "@id"
       },
       "headwaySecs": "transit:headwaySecs",
+      "icPrice": "transit:icPrice",
       "jpParentRouteId": "transit:jpParentRouteId",
       "jpPatternId": "transit:jpPatternId",
       "jpTripDesc": "transit:jpTripDesc",
@@ -73,8 +77,10 @@
         "@id": "transit:parentStation",
         "@type": "@id"
       },
+      "paymentMethod": "transit:paymentMethod",
       "pickupType": "transit:pickupType",
       "platformCode": "transit:platformCode",
+      "price": "https://schema.org/price",
       "route": {
         "@id": "transit:route",
         "@type": "@id"
@@ -124,7 +130,9 @@
         "@id": "transit:toTrip",
         "@type": "@id"
       },
+      "transferDuration": "transit:transferDuration",
       "transferType": "transit:transferType",
+      "transfers": "transit:transfers",
       "trip": {
         "@id": "transit:trip",
         "@type": "@id"
