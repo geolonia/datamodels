@@ -7,6 +7,7 @@
       "Agency": "transit:Agency",
       "Stop": "transit:Stop",
       "Route": "transit:Route",
+      "Calendar": "transit:Calendar",
       "agency": {
         "@id": "transit:agency",
         "@type": "@id"
@@ -19,6 +20,7 @@
       "continuousDropOff": "transit:continuousDropOff",
       "continuousPickup": "transit:continuousPickup",
       "defaultLang": "transit:defaultLang",
+      "endDate": "transit:endDate",
       "feedContactEmail": "transit:feedContactEmail",
       "feedContactUrl": "transit:feedContactUrl",
       "feedEndDate": "transit:feedEndDate",
@@ -28,9 +30,11 @@
       "feedPublisherUrl": "transit:feedPublisherUrl",
       "feedStartDate": "transit:feedStartDate",
       "feedVersion": "transit:feedVersion",
+      "friday": "transit:friday",
       "jpParentRouteId": "transit:jpParentRouteId",
       "label": "http://www.w3.org/2000/01/rdf-schema#label",
       "locationType": "transit:locationType",
+      "monday": "transit:monday",
       "parentStation": {
         "@id": "transit:parentStation",
         "@type": "@id"
@@ -44,12 +48,19 @@
       "routeSortOrder": "transit:routeSortOrder",
       "routeTextColor": "transit:routeTextColor",
       "routeType": "transit:routeType",
+      "saturday": "transit:saturday",
+      "serviceId": "transit:serviceId",
+      "startDate": "transit:startDate",
       "stopAccess": "transit:stopAccess",
       "stopCode": "transit:stopCode",
       "stopDesc": "transit:stopDesc",
       "stopId": "transit:stopId",
       "stopTimezone": "transit:stopTimezone",
+      "sunday": "transit:sunday",
+      "thursday": "transit:thursday",
       "ttsStopName": "transit:ttsStopName",
+      "tuesday": "transit:tuesday",
+      "wednesday": "transit:wednesday",
       "wheelchairBoarding": "transit:wheelchairBoarding",
       "zoneId": "transit:zoneId"
     }
