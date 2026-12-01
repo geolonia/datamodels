@@ -1,0 +1,22 @@
+# Correspondence between FareAttribute and fare_attributes.txt of GTFS-JP version 4.0
+# (MLIT, 2026-03-19). `to` names the GTFS field; each note gives the GTFS-JP level.
+standard:
+  name:
+    ja: 公共交通運行情報標準データ仕様（GTFS-JP）第4.0版（国土交通省、2026年3月）fare_attributes.txt
+    en: "GTFS-JP, the public transport data standard, version 4.0 (MLIT, March 2026): fare_attributes.txt"
+  url: https://www.mlit.go.jp/commmmons/document/007/
+  license:
+    ja: "公共データ利用規約（第1.0版）（PDL1.0、CC BY 4.0 と互換）。国土交通省ウェブサイトの利用規約による"
+    en: "Public Data License 1.0 (PDL1.0, compatible with CC BY 4.0), under the terms of use of the MLIT website"
+  note:
+    ja: "このモデルの元になった仕様。ファイルは必須（国際仕様では任意）。主キーは fare_id。ic_price は Google の拡張で、GTFS-JP は推奨にしている。区分は仕様書の「区分」欄。出典：公共交通運行情報標準データ仕様（GTFS-JP）第4.0版（国土交通省）を加工して作成。"
+    en: "The specification this model was designed from. The file is required (optional internationally); its primary key is fare_id. ic_price is a Google extension that GTFS-JP recommends. Levels are the spec's 区分 column. Source: 公共交通運行情報標準データ仕様（GTFS-JP）第4.0版 (MLIT), edited."
+fields:
+  fareId: { to: "fare_id", note: { ja: "必須", en: "required" } }
+  price: { to: "price", note: { ja: "必須。円単位の整数", en: "required; whole yen" } }
+  currencyType: { to: "currency_type", note: { ja: "必須", en: "required" } }
+  paymentMethod: { to: "payment_method", note: { ja: "必須。0 乗車後、1 乗車前", en: "required; 0 on board, 1 before boarding" } }
+  transfers: { to: "transfers", note: { ja: "必須。空は何回でも乗り換えられることで、そのときは属性を省く", en: "required; empty means unlimited transfers, and the attribute is left out" } }
+  agency: { to: "agency_id", note: { ja: "条件付必須：事業者が複数なら必須。1 つでも推奨。Agency の id にする", en: "conditionally required: with several agencies; recommended with one. Becomes the id of an Agency" } }
+  transferDuration: { to: "transfer_duration", note: { ja: "任意。秒", en: "optional; seconds" } }
+  icPrice: { to: "ic_price", note: { ja: "推奨。Google の拡張。-1 は IC の割引が無いか IC カードが使えない", en: "recommended; a Google extension. -1 means no IC discount or no IC cards" } }

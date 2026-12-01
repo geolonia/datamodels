@@ -83,6 +83,20 @@
       "seeAlso": "https://datamodels.jp/models/transit/CalendarDate/"
     },
     {
+      "@id": "https://datamodels.jp/ns/transit/FareAttribute",
+      "@type": "rdfs:Class",
+      "label": {
+        "ja": "運賃",
+        "en": "Fare attribute"
+      },
+      "comment": {
+        "ja": "GTFS-JP の運賃（fare_attributes.txt の 1 行、Fares V1）です。運賃の金額、払う時、乗換の回数と、GTFS-JP が推奨する Google の拡張の IC カード運賃を表します。どの区間やルートに当てはまるかは fare_rules.txt（FareRule）で決めます。",
+        "en": "One row of fare_attributes.txt of a GTFS-JP feed (Fares V1): the amount of one fare, when it is paid, how many transfers it allows and the IC card fare, a Google extension GTFS-JP recommends. Which trips it applies to is set in fare_rules.txt (FareRule)."
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/FareAttribute/"
+    },
+    {
       "@id": "https://datamodels.jp/ns/transit/FeedInfo",
       "@type": "rdfs:Class",
       "label": {
@@ -201,11 +215,11 @@
         "en": "agency"
       },
       "comment": {
-        "ja": "このルートを運行する事業者（agency_id）。GTFS-JP では必須です。",
-        "en": "The agency that runs the route (agency_id); required in GTFS-JP"
+        "ja": "この運賃の事業者（agency_id）。事業者が複数なら必須で、1 つでも設定を勧めます。",
+        "en": "The agency of this fare (agency_id); required when the feed has several agencies, recommended always"
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
-      "seeAlso": "https://datamodels.jp/models/transit/Route/#agency"
+      "seeAlso": "https://datamodels.jp/models/transit/FareAttribute/#agency"
     },
     {
       "@id": "https://datamodels.jp/ns/transit/agencyFareUrl",
@@ -351,6 +365,19 @@
       "seeAlso": "https://datamodels.jp/models/transit/Route/#continuousPickup"
     },
     {
+      "@id": "https://datamodels.jp/ns/transit/currencyType",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "currencyType"
+      },
+      "comment": {
+        "ja": "通貨（currency_type、ISO 4217 の通貨コード）",
+        "en": "Currency (currency_type, an ISO 4217 currency code)"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/FareAttribute/#currencyType"
+    },
+    {
       "@id": "https://datamodels.jp/ns/transit/date",
       "@type": "rdf:Property",
       "label": {
@@ -466,6 +493,19 @@
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
       "seeAlso": "https://datamodels.jp/models/transit/CalendarDate/#exceptionType"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/fareId",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "fareId"
+      },
+      "comment": {
+        "ja": "運賃の ID（fare_id）",
+        "en": "Fare id (fare_id)"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/FareAttribute/#fareId"
     },
     {
       "@id": "https://datamodels.jp/ns/transit/feedContactEmail",
@@ -650,6 +690,19 @@
       "seeAlso": "https://datamodels.jp/models/transit/Frequency/#headwaySecs"
     },
     {
+      "@id": "https://datamodels.jp/ns/transit/icPrice",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "icPrice"
+      },
+      "comment": {
+        "ja": "IC カードで払うときの運賃（ic_price、円、Google の拡張）。割引が無いか IC カードが使えなければ -1 です。",
+        "en": "Fare when paid by IC card (ic_price, yen, a Google extension); -1 when there is no IC card discount or IC cards are not accepted"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/FareAttribute/#icPrice"
+    },
+    {
       "@id": "https://datamodels.jp/ns/transit/jpParentRouteId",
       "@type": "rdf:Property",
       "label": {
@@ -752,6 +805,19 @@
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
       "seeAlso": "https://datamodels.jp/models/transit/Stop/#parentStation"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/paymentMethod",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "paymentMethod"
+      },
+      "comment": {
+        "ja": "払う時（payment_method）：0 乗ってから運転手や運賃箱に払う、1 乗る前に窓口や券売機で払う",
+        "en": "When the fare is paid (payment_method): 0 on board, to the driver or the fare box; 1 before boarding, at a window or machine"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/FareAttribute/#paymentMethod"
     },
     {
       "@id": "https://datamodels.jp/ns/transit/pickupType",
@@ -1181,6 +1247,32 @@
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
       "seeAlso": "https://datamodels.jp/models/transit/Transfer/#toTrip"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/transferDuration",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "transferDuration"
+      },
+      "comment": {
+        "ja": "乗換ができる時間（transfer_duration、秒）。transfers が 0 なら、運賃が有効な時間です。",
+        "en": "Time within which transfers are allowed (transfer_duration), in seconds; with transfers 0, how long the fare is valid"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/FareAttribute/#transferDuration"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/transfers",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "transfers"
+      },
+      "comment": {
+        "ja": "この運賃で乗り換えられる回数（transfers）：0 乗換できない、1 1 回、2 2 回。GTFS で空（何回でも乗り換えられる）なら省きます。",
+        "en": "Transfers allowed with this fare (transfers): 0 none, 1 one, 2 two. Left out when the GTFS value is empty, which means unlimited transfers"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/FareAttribute/#transfers"
     },
     {
       "@id": "https://datamodels.jp/ns/transit/transferType",

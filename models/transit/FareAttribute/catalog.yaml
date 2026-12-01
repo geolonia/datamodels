@@ -1,0 +1,37 @@
+title:
+  ja: "運賃"
+  en: "Fare attribute"
+description:
+  ja: "GTFS-JP の運賃（fare_attributes.txt の 1 行、Fares V1）です。運賃の金額、払う時、乗換の回数と、GTFS-JP が推奨する Google の拡張の IC カード運賃を表します。どの区間やルートに当てはまるかは fare_rules.txt（FareRule）で決めます。"
+  en: "One row of fare_attributes.txt of a GTFS-JP feed (Fares V1): the amount of one fare, when it is paid, how many transfers it allows and the IC card fare, a Google extension GTFS-JP recommends. Which trips it applies to is set in fare_rules.txt (FareRule)."
+status: draft
+tags:
+  - transit
+  - gtfs
+  - gtfs-jp
+  - fare
+attributes:
+  fareId:
+    ja: "運賃の ID（fare_id）"
+    en: "Fare id (fare_id)"
+  price:
+    ja: "運賃の金額（price、円単位の整数）"
+    en: "Amount of the fare (price), a whole number of yen"
+  currencyType:
+    ja: "通貨（currency_type、ISO 4217 の通貨コード）"
+    en: "Currency (currency_type, an ISO 4217 currency code)"
+  paymentMethod:
+    ja: "払う時（payment_method）：0 乗ってから運転手や運賃箱に払う、1 乗る前に窓口や券売機で払う"
+    en: "When the fare is paid (payment_method): 0 on board, to the driver or the fare box; 1 before boarding, at a window or machine"
+  transfers:
+    ja: "この運賃で乗り換えられる回数（transfers）：0 乗換できない、1 1 回、2 2 回。GTFS で空（何回でも乗り換えられる）なら省きます。"
+    en: "Transfers allowed with this fare (transfers): 0 none, 1 one, 2 two. Left out when the GTFS value is empty, which means unlimited transfers"
+  agency:
+    ja: "この運賃の事業者（agency_id）。事業者が複数なら必須で、1 つでも設定を勧めます。"
+    en: "The agency of this fare (agency_id); required when the feed has several agencies, recommended always"
+  transferDuration:
+    ja: "乗換ができる時間（transfer_duration、秒）。transfers が 0 なら、運賃が有効な時間です。"
+    en: "Time within which transfers are allowed (transfer_duration), in seconds; with transfers 0, how long the fare is valid"
+  icPrice:
+    ja: "IC カードで払うときの運賃（ic_price、円、Google の拡張）。割引が無いか IC カードが使えなければ -1 です。"
+    en: "Fare when paid by IC card (ic_price, yen, a Google extension); -1 when there is no IC card discount or IC cards are not accepted"

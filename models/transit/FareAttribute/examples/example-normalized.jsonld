@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://datamodels.jp/context/transit/v1.jsonld",
+    "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context-v1.8.jsonld"
+  ],
+  "id": "urn:ngsi-ld:FareAttribute:8000020131016-kazaguruma:F100",
+  "type": "FareAttribute",
+  "fareId": {
+    "type": "Property",
+    "value": "F100"
+  },
+  "price": {
+    "type": "Property",
+    "value": 100
+  },
+  "currencyType": {
+    "type": "Property",
+    "value": "JPY"
+  },
+  "paymentMethod": {
+    "type": "Property",
+    "value": 0
+  },
+  "transfers": {
+    "type": "Property",
+    "value": 0
+  },
+  "agency": {
+    "type": "Relationship",
+    "object": "urn:ngsi-ld:Agency:8000020131016-kazaguruma:8000020131016"
+  },
+  "icPrice": {
+    "type": "Property",
+    "value": -1
+  }
+}

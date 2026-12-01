@@ -1,0 +1,11 @@
+{
+  "id": "urn:ngsi-ld:FareAttribute:8000020131016-kazaguruma:F100",
+  "type": "FareAttribute",
+  "fareId": "F100",
+  "price": 100,
+  "currencyType": "JPY",
+  "paymentMethod": 0,
+  "transfers": 0,
+  "agency": "urn:ngsi-ld:Agency:8000020131016-kazaguruma:8000020131016",
+  "icPrice": -1
+}
