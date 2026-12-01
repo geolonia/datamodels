@@ -30,8 +30,8 @@
     }
   },
   "shapePtDistTraveled": {
-    "type": "Property",
-    "value": [
+    "type": "JsonProperty",
+    "json": [
       0,
       185.8,
       421.5

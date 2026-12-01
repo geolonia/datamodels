@@ -66,9 +66,9 @@
         "minimum": 0
       },
       "minItems": 2,
-      "description": "Distance from the start to each point, in metres (shape_dist_traveled): as many values as location has points, in the same order, increasing. Left out when shapes.txt has none",
+      "description": "Distance from the start to each point, in metres (shape_dist_traveled): as many values as location has points, in the same order, increasing. Left out when shapes.txt has none. A JsonProperty, so the order of the values is kept",
       "x-ngsi": {
-        "type": "Property"
+        "type": "JsonProperty"
       },
       "x-iri": "https://datamodels.jp/ns/transit/shapePtDistTraveled"
     }

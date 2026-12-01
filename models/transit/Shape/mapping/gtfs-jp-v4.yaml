@@ -14,4 +14,4 @@ standard:
 fields:
   shapeId: { to: "shape_id", note: { ja: "必須", en: "required" } }
   location: { to: "shape_pt_lon, shape_pt_lat, shape_pt_sequence", note: { ja: "必須。1 つの shape_id の点を shape_pt_sequence の順に並べた LineString", en: "required; the points of one shape_id in the order of shape_pt_sequence, as a LineString" } }
-  shapePtDistTraveled: { to: "shape_dist_traveled", note: { ja: "任意。点ごとの値を同じ順の配列にする。メートル", en: "optional; the values of the points as an array in the same order, in metres" } }
+  shapePtDistTraveled: { to: "shape_dist_traveled", note: { ja: "任意。点ごとの値を同じ順の配列（JsonProperty）にする。メートル", en: "optional; the values of the points as an array in the same order (a JsonProperty), in metres" } }

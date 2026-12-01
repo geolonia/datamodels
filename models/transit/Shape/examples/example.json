@@ -19,9 +19,11 @@
       ]
     ]
   },
-  "shapePtDistTraveled": [
-    0,
-    185.8,
-    421.5
-  ]
+  "shapePtDistTraveled": {
+    "json": [
+      0,
+      185.8,
+      421.5
+    ]
+  }
 }
