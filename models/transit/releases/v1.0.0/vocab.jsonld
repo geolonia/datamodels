@@ -69,6 +69,20 @@
       "seeAlso": "https://datamodels.jp/models/transit/Calendar/"
     },
     {
+      "@id": "https://datamodels.jp/ns/transit/CalendarDate",
+      "@type": "rdfs:Class",
+      "label": {
+        "ja": "運行日の例外",
+        "en": "Calendar date"
+      },
+      "comment": {
+        "ja": "GTFS-JP の運行日の例外（calendar_dates.txt の 1 行）です。祝日のように、曜日の決まりと違って運行する日、運休する日を表します。",
+        "en": "One row of calendar_dates.txt of a GTFS-JP feed: a day on which a service runs, or does not run, against its days of the week, such as a public holiday."
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/CalendarDate/"
+    },
+    {
       "@id": "https://datamodels.jp/ns/transit/FeedInfo",
       "@type": "rdfs:Class",
       "label": {
@@ -215,6 +229,19 @@
       "seeAlso": "https://datamodels.jp/models/transit/Route/#continuousPickup"
     },
     {
+      "@id": "https://datamodels.jp/ns/transit/date",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "date"
+      },
+      "comment": {
+        "ja": "例外の日（date）。GTFS の YYYYMMDD を YYYY-MM-DD にしたものです。",
+        "en": "Day of the exception (date); the GTFS YYYYMMDD written as YYYY-MM-DD"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/CalendarDate/#date"
+    },
+    {
       "@id": "https://datamodels.jp/ns/transit/defaultLang",
       "@type": "rdf:Property",
       "label": {
@@ -239,6 +266,19 @@
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
       "seeAlso": "https://datamodels.jp/models/transit/Calendar/#endDate"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/exceptionType",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "exceptionType"
+      },
+      "comment": {
+        "ja": "例外の種類（exception_type）：1 この日は運行する、2 この日は運休する",
+        "en": "Kind of exception (exception_type): 1 the service runs on this day, 2 it does not"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/CalendarDate/#exceptionType"
     },
     {
       "@id": "https://datamodels.jp/ns/transit/feedContactEmail",

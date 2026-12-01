@@ -1,0 +1,7 @@
+{
+  "id": "urn:ngsi-ld:CalendarDate:8000020131016-kazaguruma:weekday:2026-07-20",
+  "type": "CalendarDate",
+  "serviceId": "weekday",
+  "date": "2026-07-20",
+  "exceptionType": 2
+}

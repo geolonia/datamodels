@@ -99,6 +99,7 @@ export const STANDARDS = [
     'Stop/gtfs-jp-v4': { ja: 'stops.txt', en: 'stops.txt' },
     'Route/gtfs-jp-v4': { ja: 'routes.txt', en: 'routes.txt' },
     'Calendar/gtfs-jp-v4': { ja: 'calendar.txt', en: 'calendar.txt' },
+    'CalendarDate/gtfs-jp-v4': { ja: 'calendar_dates.txt', en: 'calendar_dates.txt' },
   } },
   { id: 'smart-data-models', name: { ja: 'Smart Data Models', en: 'Smart Data Models' }, parts: {
     'Task/iudx-issuereporting': { ja: 'IssueReporting（IUDX 由来）', en: 'IssueReporting (from IUDX)' },
