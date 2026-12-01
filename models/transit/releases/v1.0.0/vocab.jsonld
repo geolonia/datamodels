@@ -139,6 +139,20 @@
       "seeAlso": "https://datamodels.jp/models/transit/Stop/"
     },
     {
+      "@id": "https://datamodels.jp/ns/transit/StopTime",
+      "@type": "rdfs:Class",
+      "label": {
+        "ja": "停車時刻",
+        "en": "Stop time"
+      },
+      "comment": {
+        "ja": "GTFS-JP の停車時刻（stop_times.txt の 1 行）です。1 つの便が 1 つの停留所に着く時刻と出る時刻、そこで乗り降りできるかを表します。時刻は運行日の時刻で、深夜は 24:00:00 より大きくなります。",
+        "en": "One row of stop_times.txt of a GTFS-JP feed: when one trip arrives at and departs from one stop, and whether riders may board and alight there. Times belong to the service day, so after midnight they are 24:00:00 or later."
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/StopTime/"
+    },
+    {
       "@id": "https://datamodels.jp/ns/transit/Trip",
       "@type": "rdfs:Class",
       "label": {
@@ -216,6 +230,19 @@
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
       "seeAlso": "https://datamodels.jp/models/transit/Agency/#agencyTimezone"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/arrivalTime",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "arrivalTime"
+      },
+      "comment": {
+        "ja": "到着時刻（arrival_time）。HH:MM:SS で、運行日の正午の 12 時間前から数えるため、深夜は 24:00:00 より大きくなります。ファイルの H:MM:SS は先頭に 0 を付けます。",
+        "en": "Arrival time (arrival_time) as HH:MM:SS. GTFS times count from 12 hours before noon of the service day, so after midnight they are 24:00:00 or later; H:MM:SS in a file gets a leading zero"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/StopTime/#arrivalTime"
     },
     {
       "@id": "https://datamodels.jp/ns/transit/bikesAllowed",
@@ -322,6 +349,19 @@
       "seeAlso": "https://datamodels.jp/models/transit/FeedInfo/#defaultLang"
     },
     {
+      "@id": "https://datamodels.jp/ns/transit/departureTime",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "departureTime"
+      },
+      "comment": {
+        "ja": "出発時刻（departure_time、HH:MM:SS）",
+        "en": "Departure time (departure_time, HH:MM:SS)"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/StopTime/#departureTime"
+    },
+    {
       "@id": "https://datamodels.jp/ns/transit/directionId",
       "@type": "rdf:Property",
       "label": {
@@ -333,6 +373,19 @@
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
       "seeAlso": "https://datamodels.jp/models/transit/Trip/#directionId"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/dropOffType",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "dropOffType"
+      },
+      "comment": {
+        "ja": "降車できるか（drop_off_type）：0 いつでも降りられる、1 降りられない、2 事業者への予約が必要、3 運転手への連絡が必要",
+        "en": "Alighting (drop_off_type): 0 regular, 1 none, 2 book with the agency, 3 tell the driver"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/StopTime/#dropOffType"
     },
     {
       "@id": "https://datamodels.jp/ns/transit/endDate",
@@ -582,6 +635,19 @@
       "seeAlso": "https://datamodels.jp/models/transit/Stop/#parentStation"
     },
     {
+      "@id": "https://datamodels.jp/ns/transit/pickupType",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "pickupType"
+      },
+      "comment": {
+        "ja": "乗車できるか（pickup_type）：0 いつでも乗れる、1 乗れない、2 事業者への予約が必要、3 運転手への連絡が必要",
+        "en": "Boarding (pickup_type): 0 regular, 1 none, 2 book with the agency, 3 tell the driver"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/StopTime/#pickupType"
+    },
+    {
       "@id": "https://datamodels.jp/ns/transit/platformCode",
       "@type": "rdf:Property",
       "label": {
@@ -751,6 +817,19 @@
       "seeAlso": "https://datamodels.jp/models/transit/Trip/#shape"
     },
     {
+      "@id": "https://datamodels.jp/ns/transit/shapeDistTraveled",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "shapeDistTraveled"
+      },
+      "comment": {
+        "ja": "経路形状の起点からこの停留所までの距離（メートル、shape_dist_traveled）",
+        "en": "Distance along the shape from its start to this stop, in metres (shape_dist_traveled)"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/StopTime/#shapeDistTraveled"
+    },
+    {
       "@id": "https://datamodels.jp/ns/transit/shapeId",
       "@type": "rdf:Property",
       "label": {
@@ -788,6 +867,19 @@
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
       "seeAlso": "https://datamodels.jp/models/transit/Calendar/#startDate"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/stop",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "stop"
+      },
+      "comment": {
+        "ja": "停車する停留所（stop_id）。乗り場（locationType 0）です。",
+        "en": "The stop (stop_id), a platform or pole (locationType 0)"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/StopTime/#stop"
     },
     {
       "@id": "https://datamodels.jp/ns/transit/stopAccess",
@@ -829,6 +921,19 @@
       "seeAlso": "https://datamodels.jp/models/transit/Stop/#stopDesc"
     },
     {
+      "@id": "https://datamodels.jp/ns/transit/stopHeadsign",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "stopHeadsign"
+      },
+      "comment": {
+        "ja": "この停留所での行先（stop_headsign）、言語ごと。便の行先（tripHeadsign）の代わりです。",
+        "en": "Destination shown at this stop (stop_headsign), per language, instead of the trip's tripHeadsign"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/StopTime/#stopHeadsign"
+    },
+    {
       "@id": "https://datamodels.jp/ns/transit/stopId",
       "@type": "rdf:Property",
       "label": {
@@ -840,6 +945,19 @@
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
       "seeAlso": "https://datamodels.jp/models/transit/Stop/#stopId"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/stopSequence",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "stopSequence"
+      },
+      "comment": {
+        "ja": "便の中での停車の順番（stop_sequence）。停車順に増えますが、続き番号でなくてかまいません。",
+        "en": "Order of the stop within the trip (stop_sequence): increasing along the trip, not necessarily consecutive"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/StopTime/#stopSequence"
     },
     {
       "@id": "https://datamodels.jp/ns/transit/stopTimezone",
@@ -879,6 +997,32 @@
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
       "seeAlso": "https://datamodels.jp/models/transit/Calendar/#thursday"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/timepoint",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "timepoint"
+      },
+      "comment": {
+        "ja": "時刻が正確か（timepoint）：0 おおよその時刻や補間した時刻、1 時刻表で決まった時刻",
+        "en": "Whether the times are exact (timepoint): 0 approximate or interpolated, 1 exact as in the timetable"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/StopTime/#timepoint"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/trip",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "trip"
+      },
+      "comment": {
+        "ja": "この時刻の便（trip_id）",
+        "en": "The trip (trip_id)"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/StopTime/#trip"
     },
     {
       "@id": "https://datamodels.jp/ns/transit/tripHeadsign",

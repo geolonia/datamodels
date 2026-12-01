@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://datamodels.jp/context/transit/v1.jsonld",
+    "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context-v1.8.jsonld"
+  ],
+  "id": "urn:ngsi-ld:StopTime:8000020131016-kazaguruma:weekday_0805_2:6",
+  "type": "StopTime",
+  "trip": {
+    "type": "Relationship",
+    "object": "urn:ngsi-ld:Trip:8000020131016-kazaguruma:weekday_0805_2"
+  },
+  "arrivalTime": {
+    "type": "Property",
+    "value": "08:21:00"
+  },
+  "departureTime": {
+    "type": "Property",
+    "value": "08:21:00"
+  },
+  "stop": {
+    "type": "Relationship",
+    "object": "urn:ngsi-ld:Stop:8000020131016-kazaguruma:12_1"
+  },
+  "stopSequence": {
+    "type": "Property",
+    "value": 6
+  },
+  "timepoint": {
+    "type": "Property",
+    "value": 1
+  }
+}

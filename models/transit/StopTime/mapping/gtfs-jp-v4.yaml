@@ -1,0 +1,26 @@
+# Correspondence between StopTime and stop_times.txt of GTFS-JP version 4.0
+# (MLIT, 2026-03-19). `to` names the GTFS field; each note gives the GTFS-JP level.
+standard:
+  name:
+    ja: 公共交通運行情報標準データ仕様（GTFS-JP）第4.0版（国土交通省、2026年3月）stop_times.txt
+    en: "GTFS-JP, the public transport data standard, version 4.0 (MLIT, March 2026): stop_times.txt"
+  url: https://www.mlit.go.jp/commmmons/document/007/
+  license:
+    ja: "公共データ利用規約（第1.0版）（PDL1.0、CC BY 4.0 と互換）。国土交通省ウェブサイトの利用規約による"
+    en: "Public Data License 1.0 (PDL1.0, compatible with CC BY 4.0), under the terms of use of the MLIT website"
+  note:
+    ja: "このモデルの元になった仕様。ファイルは必須。主キーは trip_id と stop_sequence。Flex の項目は、Flex の型（第 2 段階）ができるまで入れていない。区分は仕様書の「区分」欄。出典：公共交通運行情報標準データ仕様（GTFS-JP）第4.0版（国土交通省）を加工して作成。"
+    en: "The specification this model was designed from. The file is required; its primary key is trip_id and stop_sequence. The Flex fields are left out until types for Flex (phase 2) exist. Levels are the spec's 区分 column. Source: 公共交通運行情報標準データ仕様（GTFS-JP）第4.0版 (MLIT), edited."
+fields:
+  trip: { to: "trip_id", note: { ja: "必須。Trip の id にする", en: "required; becomes the id of a Trip" } }
+  arrivalTime: { to: "arrival_time", note: { ja: "条件付必須：始発、終着、timepoint 1 で必須。H:MM:SS は HH:MM:SS にする", en: "conditionally required: at the first and last stop and with timepoint 1. H:MM:SS becomes HH:MM:SS" } }
+  departureTime: { to: "departure_time", note: { ja: "条件付必須：始発、終着、timepoint 1 で必須", en: "conditionally required: at the first and last stop and with timepoint 1" } }
+  stop: { to: "stop_id", note: { ja: "条件付必須（Flex の行のほかは必須）。乗り場（location_type 0）の Stop の id にする", en: "conditionally required (required except on Flex rows); becomes the id of a Stop that is a platform (location_type 0)" } }
+  stopSequence: { to: "stop_sequence", note: { ja: "必須", en: "required" } }
+  stopHeadsign: { to: "stop_headsign", note: { ja: "推奨（国際仕様では任意）。読みや英語名は translations.txt（table_name stop_times、record_sub_id に stop_sequence）から", en: "recommended (optional internationally). Readings and English names from translations.txt (table_name stop_times, stop_sequence in record_sub_id)" } }
+  pickupType: { to: "pickup_type", note: { ja: "条件付禁止：Flex の乗降の時間帯があれば 0、空、3 は禁止。空は 0", en: "conditionally forbidden: 0, empty and 3 are forbidden with Flex pickup and drop-off windows. Empty is 0" } }
+  dropOffType: { to: "drop_off_type", note: { ja: "条件付禁止：pickup_type と同じ。空は 0", en: "conditionally forbidden: as pickup_type. Empty is 0" } }
+  continuousPickup: { to: "continuous_pickup", note: { ja: "条件付禁止：Flex の乗降の時間帯があれば 1 か空のみ。空ならルートの値", en: "conditionally forbidden: only 1 or empty with Flex windows. Empty means the route's value" } }
+  continuousDropOff: { to: "continuous_drop_off", note: { ja: "条件付禁止：continuous_pickup と同じ", en: "conditionally forbidden: as continuous_pickup" } }
+  shapeDistTraveled: { to: "shape_dist_traveled", note: { ja: "任意。メートル", en: "optional; metres" } }
+  timepoint: { to: "timepoint", note: { ja: "推奨（国際仕様では任意）。空なら時刻は正確とみなす", en: "recommended (optional internationally); empty means the times are exact" } }

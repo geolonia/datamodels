@@ -1,0 +1,49 @@
+title:
+  ja: "停車時刻"
+  en: "Stop time"
+description:
+  ja: "GTFS-JP の停車時刻（stop_times.txt の 1 行）です。1 つの便が 1 つの停留所に着く時刻と出る時刻、そこで乗り降りできるかを表します。時刻は運行日の時刻で、深夜は 24:00:00 より大きくなります。"
+  en: "One row of stop_times.txt of a GTFS-JP feed: when one trip arrives at and departs from one stop, and whether riders may board and alight there. Times belong to the service day, so after midnight they are 24:00:00 or later."
+status: draft
+tags:
+  - transit
+  - gtfs
+  - gtfs-jp
+  - timetable
+attributes:
+  trip:
+    ja: "この時刻の便（trip_id）"
+    en: "The trip (trip_id)"
+  arrivalTime:
+    ja: "到着時刻（arrival_time）。HH:MM:SS で、運行日の正午の 12 時間前から数えるため、深夜は 24:00:00 より大きくなります。ファイルの H:MM:SS は先頭に 0 を付けます。"
+    en: "Arrival time (arrival_time) as HH:MM:SS. GTFS times count from 12 hours before noon of the service day, so after midnight they are 24:00:00 or later; H:MM:SS in a file gets a leading zero"
+  departureTime:
+    ja: "出発時刻（departure_time、HH:MM:SS）"
+    en: "Departure time (departure_time, HH:MM:SS)"
+  stop:
+    ja: "停車する停留所（stop_id）。乗り場（locationType 0）です。"
+    en: "The stop (stop_id), a platform or pole (locationType 0)"
+  stopSequence:
+    ja: "便の中での停車の順番（stop_sequence）。停車順に増えますが、続き番号でなくてかまいません。"
+    en: "Order of the stop within the trip (stop_sequence): increasing along the trip, not necessarily consecutive"
+  stopHeadsign:
+    ja: "この停留所での行先（stop_headsign）、言語ごと。便の行先（tripHeadsign）の代わりです。"
+    en: "Destination shown at this stop (stop_headsign), per language, instead of the trip's tripHeadsign"
+  pickupType:
+    ja: "乗車できるか（pickup_type）：0 いつでも乗れる、1 乗れない、2 事業者への予約が必要、3 運転手への連絡が必要"
+    en: "Boarding (pickup_type): 0 regular, 1 none, 2 book with the agency, 3 tell the driver"
+  dropOffType:
+    ja: "降車できるか（drop_off_type）：0 いつでも降りられる、1 降りられない、2 事業者への予約が必要、3 運転手への連絡が必要"
+    en: "Alighting (drop_off_type): 0 regular, 1 none, 2 book with the agency, 3 tell the driver"
+  continuousPickup:
+    ja: "次の停留所までの経路上のどこでも乗れるか（continuous_pickup）：0 できる、1 できない、2 事業者への電話予約が必要、3 運転手への連絡が必要。ルートの値を上書きします。"
+    en: "Whether riders can board anywhere on the path to the next stop (continuous_pickup): 0 yes, 1 no, 2 phone the agency first, 3 tell the driver; overrides the value of the Route"
+  continuousDropOff:
+    ja: "次の停留所までの経路上のどこでも降りられるか（continuous_drop_off）：0 できる、1 できない、2 事業者への電話予約が必要、3 運転手への連絡が必要。ルートの値を上書きします。"
+    en: "Whether riders can alight anywhere on the path to the next stop (continuous_drop_off): 0 yes, 1 no, 2 phone the agency first, 3 tell the driver; overrides the value of the Route"
+  shapeDistTraveled:
+    ja: "経路形状の起点からこの停留所までの距離（メートル、shape_dist_traveled）"
+    en: "Distance along the shape from its start to this stop, in metres (shape_dist_traveled)"
+  timepoint:
+    ja: "時刻が正確か（timepoint）：0 おおよその時刻や補間した時刻、1 時刻表で決まった時刻"
+    en: "Whether the times are exact (timepoint): 0 approximate or interpolated, 1 exact as in the timetable"
