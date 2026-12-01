@@ -111,6 +111,20 @@
       "seeAlso": "https://datamodels.jp/models/transit/Route/"
     },
     {
+      "@id": "https://datamodels.jp/ns/transit/Shape",
+      "@type": "rdfs:Class",
+      "label": {
+        "ja": "経路形状",
+        "en": "Shape"
+      },
+      "comment": {
+        "ja": "GTFS-JP の経路形状（shapes.txt）です。便の車両が走る道筋で、1 つの shape_id の行をすべて、shape_pt_sequence の順に 1 本の線（GeoJSON の LineString）にしたものです。",
+        "en": "The path vehicles take on a trip, from shapes.txt of a GTFS-JP feed: all rows of one shape_id, in the order of shape_pt_sequence, as one line (a GeoJSON LineString)."
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Shape/"
+    },
+    {
       "@id": "https://datamodels.jp/ns/transit/Stop",
       "@type": "rdfs:Class",
       "label": {
@@ -604,6 +618,32 @@
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
       "seeAlso": "https://datamodels.jp/models/transit/Calendar/#serviceId"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/shapeId",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "shapeId"
+      },
+      "comment": {
+        "ja": "経路形状の ID（shape_id）",
+        "en": "Shape id (shape_id)"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Shape/#shapeId"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/shapePtDistTraveled",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "shapePtDistTraveled"
+      },
+      "comment": {
+        "ja": "起点から各点までの距離（メートル、shape_dist_traveled）。location の点と同じ数、同じ順で、増えていきます。shapes.txt に無ければ省きます。順番を保つため JsonProperty です。",
+        "en": "Distance from the start to each point, in metres (shape_dist_traveled): as many values as location has points, in the same order, increasing. Left out when shapes.txt has none. A JsonProperty, so the order of the values is kept"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Shape/#shapePtDistTraveled"
     },
     {
       "@id": "https://datamodels.jp/ns/transit/startDate",

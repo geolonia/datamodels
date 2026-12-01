@@ -1,0 +1,21 @@
+title:
+  ja: "経路形状"
+  en: "Shape"
+description:
+  ja: "GTFS-JP の経路形状（shapes.txt）です。便の車両が走る道筋で、1 つの shape_id の行をすべて、shape_pt_sequence の順に 1 本の線（GeoJSON の LineString）にしたものです。"
+  en: "The path vehicles take on a trip, from shapes.txt of a GTFS-JP feed: all rows of one shape_id, in the order of shape_pt_sequence, as one line (a GeoJSON LineString)."
+status: draft
+tags:
+  - transit
+  - gtfs
+  - gtfs-jp
+attributes:
+  shapeId:
+    ja: "経路形状の ID（shape_id）"
+    en: "Shape id (shape_id)"
+  location:
+    ja: "経路の線（LineString）。点は shapes.txt の shape_pt_lon と shape_pt_lat で、shape_pt_sequence の順です。"
+    en: "The path as a LineString: the points are shape_pt_lon and shape_pt_lat of shapes.txt, in the order of shape_pt_sequence"
+  shapePtDistTraveled:
+    ja: "起点から各点までの距離（メートル、shape_dist_traveled）。location の点と同じ数、同じ順で、増えていきます。shapes.txt に無ければ省きます。順番を保つため JsonProperty です。"
+    en: "Distance from the start to each point, in metres (shape_dist_traveled): as many values as location has points, in the same order, increasing. Left out when shapes.txt has none. A JsonProperty, so the order of the values is kept"

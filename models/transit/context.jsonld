@@ -9,6 +9,7 @@
       "Route": "transit:Route",
       "Calendar": "transit:Calendar",
       "CalendarDate": "transit:CalendarDate",
+      "Shape": "transit:Shape",
       "agency": {
         "@id": "transit:agency",
         "@type": "@id"
@@ -53,6 +54,8 @@
       "routeType": "transit:routeType",
       "saturday": "transit:saturday",
       "serviceId": "transit:serviceId",
+      "shapeId": "transit:shapeId",
+      "shapePtDistTraveled": "transit:shapePtDistTraveled",
       "startDate": "transit:startDate",
       "stopAccess": "transit:stopAccess",
       "stopCode": "transit:stopCode",

@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "https://datamodels.jp/context/transit/v1.jsonld",
+    "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context-v1.8.jsonld"
+  ],
+  "id": "urn:ngsi-ld:Shape:8000020131016-kazaguruma:2_1",
+  "type": "Shape",
+  "shapeId": {
+    "type": "Property",
+    "value": "2_1"
+  },
+  "location": {
+    "type": "GeoProperty",
+    "value": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          139.75224,
+          35.69608
+        ],
+        [
+          139.75062,
+          35.69711
+        ],
+        [
+          139.74853,
+          35.69838
+        ]
+      ]
+    }
+  },
+  "shapePtDistTraveled": {
+    "type": "JsonProperty",
+    "json": [
+      0,
+      185.8,
+      421.5
+    ]
+  }
+}

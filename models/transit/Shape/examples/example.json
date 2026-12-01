@@ -1,0 +1,29 @@
+{
+  "id": "urn:ngsi-ld:Shape:8000020131016-kazaguruma:2_1",
+  "type": "Shape",
+  "shapeId": "2_1",
+  "location": {
+    "type": "LineString",
+    "coordinates": [
+      [
+        139.75224,
+        35.69608
+      ],
+      [
+        139.75062,
+        35.69711
+      ],
+      [
+        139.74853,
+        35.69838
+      ]
+    ]
+  },
+  "shapePtDistTraveled": {
+    "json": [
+      0,
+      185.8,
+      421.5
+    ]
+  }
+}
