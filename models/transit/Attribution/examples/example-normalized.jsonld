@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://datamodels.jp/context/transit/v1.jsonld",
+    "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context-v1.8.jsonld"
+  ],
+  "id": "urn:ngsi-ld:Attribution:8000020131016-kazaguruma:operator-1",
+  "type": "Attribution",
+  "attributionId": {
+    "type": "Property",
+    "value": "operator-1"
+  },
+  "label": {
+    "type": "LanguageProperty",
+    "languageMap": {
+      "ja": "日立自動車交通",
+      "ja-Hrkt": "ひたちじどうしゃこうつう",
+      "en": "Hitachi Automobile Transportation"
+    }
+  },
+  "isProducer": {
+    "type": "Property",
+    "value": false
+  },
+  "isOperator": {
+    "type": "Property",
+    "value": true
+  },
+  "isAuthority": {
+    "type": "Property",
+    "value": false
+  },
+  "telephone": {
+    "type": "Property",
+    "value": "03-3222-9977"
+  }
+}

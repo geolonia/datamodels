@@ -16,6 +16,7 @@
       "Transfer": "transit:Transfer",
       "FareAttribute": "transit:FareAttribute",
       "FareRule": "transit:FareRule",
+      "Attribution": "transit:Attribution",
       "agency": {
         "@id": "transit:agency",
         "@type": "@id"
@@ -25,6 +26,7 @@
       "agencyLang": "transit:agencyLang",
       "agencyTimezone": "transit:agencyTimezone",
       "arrivalTime": "transit:arrivalTime",
+      "attributionId": "transit:attributionId",
       "bikesAllowed": "transit:bikesAllowed",
       "blockId": "transit:blockId",
       "carsAllowed": "transit:carsAllowed",
@@ -72,6 +74,9 @@
       },
       "headwaySecs": "transit:headwaySecs",
       "icPrice": "transit:icPrice",
+      "isAuthority": "transit:isAuthority",
+      "isOperator": "transit:isOperator",
+      "isProducer": "transit:isProducer",
       "jpParentRouteId": "transit:jpParentRouteId",
       "jpPatternId": "transit:jpPatternId",
       "jpTripDesc": "transit:jpTripDesc",

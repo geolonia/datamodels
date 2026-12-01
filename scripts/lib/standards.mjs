@@ -107,6 +107,7 @@ export const STANDARDS = [
     'Transfer/gtfs-jp-v4': { ja: 'transfers.txt', en: 'transfers.txt' },
     'FareAttribute/gtfs-jp-v4': { ja: 'fare_attributes.txt', en: 'fare_attributes.txt' },
     'FareRule/gtfs-jp-v4': { ja: 'fare_rules.txt', en: 'fare_rules.txt' },
+    'Attribution/gtfs-jp-v4': { ja: 'attributions.txt', en: 'attributions.txt' },
   } },
   { id: 'smart-data-models', name: { ja: 'Smart Data Models', en: 'Smart Data Models' }, parts: {
     'Task/iudx-issuereporting': { ja: 'IssueReporting（IUDX 由来）', en: 'IssueReporting (from IUDX)' },

@@ -1,0 +1,16 @@
+{
+  "id": "urn:ngsi-ld:Attribution:8000020131016-kazaguruma:operator-1",
+  "type": "Attribution",
+  "attributionId": "operator-1",
+  "label": {
+    "languageMap": {
+      "ja": "日立自動車交通",
+      "ja-Hrkt": "ひたちじどうしゃこうつう",
+      "en": "Hitachi Automobile Transportation"
+    }
+  },
+  "isProducer": false,
+  "isOperator": true,
+  "isAuthority": false,
+  "telephone": "03-3222-9977"
+}

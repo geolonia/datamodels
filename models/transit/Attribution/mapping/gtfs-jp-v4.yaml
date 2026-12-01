@@ -1,0 +1,25 @@
+# Correspondence between Attribution and attributions.txt of GTFS-JP version 4.0
+# (MLIT, 2026-03-19). `to` names the GTFS field; each note gives the GTFS-JP level.
+standard:
+  name:
+    ja: 公共交通運行情報標準データ仕様（GTFS-JP）第4.0版（国土交通省、2026年3月）attributions.txt
+    en: "GTFS-JP, the public transport data standard, version 4.0 (MLIT, March 2026): attributions.txt"
+  url: https://www.mlit.go.jp/commmmons/document/007/
+  license:
+    ja: "公共データ利用規約（第1.0版）（PDL1.0、CC BY 4.0 と互換）。国土交通省ウェブサイトの利用規約による"
+    en: "Public Data License 1.0 (PDL1.0, compatible with CC BY 4.0), under the terms of use of the MLIT website"
+  note:
+    ja: "このモデルの元になった仕様。ファイルは推奨（国際仕様では任意）。主キーは attribution_id。v3 の office_jp.txt（営業所）は、v4 ではこのファイルで表す。区分は仕様書の「区分」欄。出典：公共交通運行情報標準データ仕様（GTFS-JP）第4.0版（国土交通省）を加工して作成。"
+    en: "The specification this model was designed from. The file is recommended (optional internationally); its primary key is attribution_id. The offices of v3 (office_jp.txt) are expressed with this file in v4. Levels are the spec's 区分 column. Source: 公共交通運行情報標準データ仕様（GTFS-JP）第4.0版 (MLIT), edited."
+fields:
+  attributionId: { to: "attribution_id", note: { ja: "任意", en: "optional" } }
+  agency: { to: "agency_id", note: { ja: "任意。route_id、trip_id とは一緒に使わない。Agency の id にする", en: "optional; not together with route_id or trip_id. Becomes the id of an Agency" } }
+  route: { to: "route_id", note: { ja: "任意。agency_id、trip_id とは一緒に使わない。Route の id にする", en: "optional; not together with agency_id or trip_id. Becomes the id of a Route" } }
+  trip: { to: "trip_id", note: { ja: "任意。agency_id、route_id とは一緒に使わない。Trip の id にする", en: "optional; not together with agency_id or route_id. Becomes the id of a Trip" } }
+  label: { to: "organization_name", note: { ja: "必須。読みや英語名は translations.txt（table_name attributions）から", en: "required. Readings and English names from translations.txt (table_name attributions)" } }
+  isProducer: { to: "is_producer", note: { ja: "条件付必須（国際仕様では任意）：3 つの役割の少なくとも 1 つは 1。1 は true", en: "conditionally required (optional internationally): at least one of the three roles is 1. 1 is true" } }
+  isOperator: { to: "is_operator", note: { ja: "条件付必須（国際仕様では任意）：is_producer と同じ", en: "conditionally required (optional internationally): as is_producer" } }
+  isAuthority: { to: "is_authority", note: { ja: "条件付必須（国際仕様では任意）：is_producer と同じ", en: "conditionally required (optional internationally): as is_producer" } }
+  url: { to: "attribution_url", note: { ja: "任意", en: "optional" } }
+  email: { to: "attribution_email", note: { ja: "任意", en: "optional" } }
+  telephone: { to: "attribution_phone", note: { ja: "任意。市外局番からハイフンで区切る国内の形", en: "optional; the domestic form from the area code, with hyphens" } }

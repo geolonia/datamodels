@@ -55,6 +55,20 @@
       "seeAlso": "https://datamodels.jp/models/transit/Agency/"
     },
     {
+      "@id": "https://datamodels.jp/ns/transit/Attribution",
+      "@type": "rdfs:Class",
+      "label": {
+        "ja": "関係組織",
+        "en": "Attribution"
+      },
+      "comment": {
+        "ja": "GTFS-JP の関係組織（attributions.txt の 1 行）です。データの作成者、運行事業者、公共交通を担当する公的組織のどれか（いくつでも）に当たる組織を、フィード全体、または 1 つの事業者、ルート、便について表します。v3 の営業所（office_jp.txt）は、v4 ではこのファイルで表します。",
+        "en": "One row of attributions.txt of a GTFS-JP feed: an organisation that produced the data, operates the service or is the public authority for it (any of these), for the whole feed or for one agency, route or trip. The offices of v3 (office_jp.txt) are expressed with this file in v4."
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Attribution/"
+    },
+    {
       "@id": "https://datamodels.jp/ns/transit/Calendar",
       "@type": "rdfs:Class",
       "label": {
@@ -229,11 +243,11 @@
         "en": "agency"
       },
       "comment": {
-        "ja": "この運賃の事業者（agency_id）。事業者が複数なら必須で、1 つでも設定を勧めます。",
-        "en": "The agency of this fare (agency_id); required when the feed has several agencies, recommended always"
+        "ja": "この組織が関わる事業者（agency_id）。route、trip とは一緒に使いません。",
+        "en": "The agency the organisation is attributed for (agency_id); not together with route or trip"
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
-      "seeAlso": "https://datamodels.jp/models/transit/FareAttribute/#agency"
+      "seeAlso": "https://datamodels.jp/models/transit/Attribution/#agency"
     },
     {
       "@id": "https://datamodels.jp/ns/transit/agencyFareUrl",
@@ -299,6 +313,19 @@
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
       "seeAlso": "https://datamodels.jp/models/transit/StopTime/#arrivalTime"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/attributionId",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "attributionId"
+      },
+      "comment": {
+        "ja": "関係組織の ID（attribution_id）。translations.txt で名前を訳すときに使います。",
+        "en": "Attribution id (attribution_id); translations.txt uses it to translate the name"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Attribution/#attributionId"
     },
     {
       "@id": "https://datamodels.jp/ns/transit/bikesAllowed",
@@ -756,6 +783,45 @@
       "seeAlso": "https://datamodels.jp/models/transit/FareAttribute/#icPrice"
     },
     {
+      "@id": "https://datamodels.jp/ns/transit/isAuthority",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "isAuthority"
+      },
+      "comment": {
+        "ja": "公共交通を担当する公的組織なら true（is_authority、GTFS の 1）",
+        "en": "true when the organisation is the public authority for the service (is_authority, GTFS 1)"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Attribution/#isAuthority"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/isOperator",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "isOperator"
+      },
+      "comment": {
+        "ja": "運行事業者なら true（is_operator、GTFS の 1）",
+        "en": "true when the organisation is an operator of the service (is_operator, GTFS 1)"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Attribution/#isOperator"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/isProducer",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "isProducer"
+      },
+      "comment": {
+        "ja": "データの作成者なら true（is_producer、GTFS の 1）",
+        "en": "true when the organisation is a producer of the data (is_producer, GTFS 1)"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Attribution/#isProducer"
+    },
+    {
       "@id": "https://datamodels.jp/ns/transit/jpParentRouteId",
       "@type": "rdf:Property",
       "label": {
@@ -918,11 +984,11 @@
         "en": "route"
       },
       "comment": {
-        "ja": "この運賃が当てはまるルート（route_id）",
-        "en": "The route the fare applies to (route_id)"
+        "ja": "この組織が関わるルート（route_id）。agency、trip とは一緒に使いません。",
+        "en": "The route the organisation is attributed for (route_id); not together with agency or trip"
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
-      "seeAlso": "https://datamodels.jp/models/transit/FareRule/#route"
+      "seeAlso": "https://datamodels.jp/models/transit/Attribution/#route"
     },
     {
       "@id": "https://datamodels.jp/ns/transit/routeColor",
@@ -1360,11 +1426,11 @@
         "en": "trip"
       },
       "comment": {
-        "ja": "繰り返す便（trip_id）",
-        "en": "The trip that repeats (trip_id)"
+        "ja": "この組織が関わる便（trip_id）。agency、route とは一緒に使いません。",
+        "en": "The trip the organisation is attributed for (trip_id); not together with agency or route"
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
-      "seeAlso": "https://datamodels.jp/models/transit/Frequency/#trip"
+      "seeAlso": "https://datamodels.jp/models/transit/Attribution/#trip"
     },
     {
       "@id": "https://datamodels.jp/ns/transit/tripHeadsign",
