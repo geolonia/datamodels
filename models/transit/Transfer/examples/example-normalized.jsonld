@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://datamodels.jp/context/transit/v1.jsonld",
+    "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context-v1.8.jsonld"
+  ],
+  "id": "urn:ngsi-ld:Transfer:8000020131016-kazaguruma:372aa62352c43277",
+  "type": "Transfer",
+  "fromStop": {
+    "type": "Relationship",
+    "object": "urn:ngsi-ld:Stop:8000020131016-kazaguruma:12_1"
+  },
+  "toStop": {
+    "type": "Relationship",
+    "object": "urn:ngsi-ld:Stop:8000020131016-kazaguruma:12_1"
+  },
+  "transferType": {
+    "type": "Property",
+    "value": 2
+  },
+  "minTransferTime": {
+    "type": "Property",
+    "value": 60
+  }
+}
