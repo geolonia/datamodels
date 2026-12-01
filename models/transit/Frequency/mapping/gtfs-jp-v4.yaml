@@ -14,6 +14,6 @@ standard:
 fields:
   trip: { to: "trip_id", note: { ja: "必須。Trip の id にする", en: "required; becomes the id of a Trip" } }
   startTime: { to: "start_time", note: { ja: "必須。H:MM:SS は HH:MM:SS にする", en: "required; H:MM:SS becomes HH:MM:SS" } }
-  endTime: { to: "end_time", note: { ja: "必須", en: "required" } }
+  endTime: { to: "end_time", note: { ja: "必須。H:MM:SS は HH:MM:SS にする", en: "required; H:MM:SS becomes HH:MM:SS" } }
   headwaySecs: { to: "headway_secs", note: { ja: "必須。秒", en: "required; seconds" } }
   exactTimes: { to: "exact_times", note: { ja: "任意。空は 0", en: "optional; empty is 0" } }
