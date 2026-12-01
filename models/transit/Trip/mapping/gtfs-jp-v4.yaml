@@ -1,0 +1,28 @@
+# Correspondence between Trip and trips.txt of GTFS-JP version 4.0
+# (MLIT, 2026-03-19). `to` names the GTFS field; each note gives the GTFS-JP level.
+standard:
+  name:
+    ja: 公共交通運行情報標準データ仕様（GTFS-JP）第4.0版（国土交通省、2026年3月）trips.txt
+    en: "GTFS-JP, the public transport data standard, version 4.0 (MLIT, March 2026): trips.txt"
+  url: https://www.mlit.go.jp/commmmons/document/007/
+  license:
+    ja: "公共データ利用規約（第1.0版）（PDL1.0、CC BY 4.0 と互換）。国土交通省ウェブサイトの利用規約による"
+    en: "Public Data License 1.0 (PDL1.0, compatible with CC BY 4.0), under the terms of use of the MLIT website"
+  note:
+    ja: "このモデルの元になった仕様。ファイルは必須。主キーは trip_id。v3 の jp_office_id は v4 で参考の扱いになったので入れていない。区分は仕様書の「区分」欄。出典：公共交通運行情報標準データ仕様（GTFS-JP）第4.0版（国土交通省）を加工して作成。"
+    en: "The specification this model was designed from. The file is required; its primary key is trip_id. The v3 field jp_office_id became reference material in v4 and is left out. Levels are the spec's 区分 column. Source: 公共交通運行情報標準データ仕様（GTFS-JP）第4.0版 (MLIT), edited."
+fields:
+  tripId: { to: "trip_id", note: { ja: "必須", en: "required" } }
+  route: { to: "route_id", note: { ja: "必須。Route の id にする", en: "required; becomes the id of a Route" } }
+  serviceId: { to: "service_id", note: { ja: "必須", en: "required" } }
+  tripHeadsign: { to: "trip_headsign", note: { ja: "推奨（国際仕様では任意）。読みや英語名は translations.txt（table_name trips）から", en: "recommended (optional internationally). Readings and English names from translations.txt (table_name trips)" } }
+  tripShortName: { to: "trip_short_name", note: { ja: "任意", en: "optional" } }
+  directionId: { to: "direction_id", note: { ja: "推奨（国際仕様では任意）。0 復路、1 往路（旅客船は 0 が航路名の順）", en: "recommended (optional internationally); 0 return, 1 outbound (for ferries, 0 is the order of the route name)" } }
+  blockId: { to: "block_id", note: { ja: "任意", en: "optional" } }
+  shape: { to: "shape_id", note: { ja: "条件付必須：フリー乗降があれば必須、ほかは推奨。Shape の id にする", en: "conditionally required: required with continuous pickup or drop-off, recommended otherwise. Becomes the id of a Shape" } }
+  wheelchairAccessible: { to: "wheelchair_accessible", note: { ja: "任意。空は 0", en: "optional; empty is 0" } }
+  bikesAllowed: { to: "bikes_allowed", note: { ja: "任意。空は 0。旅客船では推奨", en: "optional; empty is 0. Recommended for ferries" } }
+  carsAllowed: { to: "cars_allowed", note: { ja: "任意。空は 0", en: "optional; empty is 0" } }
+  jpTripDesc: { to: "jp_trip_desc", note: { ja: "任意。GTFS-JP の拡張", en: "optional; a GTFS-JP extension" } }
+  jpTripDescSymbol: { to: "jp_trip_desc_symbol", note: { ja: "任意。GTFS-JP の拡張", en: "optional; a GTFS-JP extension" } }
+  jpPatternId: { to: "jp_pattern_id", note: { ja: "任意。GTFS-JP の拡張", en: "optional; a GTFS-JP extension" } }

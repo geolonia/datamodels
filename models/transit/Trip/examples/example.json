@@ -1,0 +1,16 @@
+{
+  "id": "urn:ngsi-ld:Trip:8000020131016-kazaguruma:weekday_0805_2",
+  "type": "Trip",
+  "tripId": "weekday_0805_2",
+  "route": "urn:ngsi-ld:Route:8000020131016-kazaguruma:2",
+  "serviceId": "weekday",
+  "tripHeadsign": {
+    "languageMap": {
+      "ja": "水道橋駅",
+      "ja-Hrkt": "すいどうばしえき",
+      "en": "Suidobashi Sta."
+    }
+  },
+  "directionId": 1,
+  "shape": "urn:ngsi-ld:Shape:8000020131016-kazaguruma:2_1"
+}
