@@ -8,6 +8,7 @@
       "Stop": "transit:Stop",
       "Route": "transit:Route",
       "Calendar": "transit:Calendar",
+      "CalendarDate": "transit:CalendarDate",
       "agency": {
         "@id": "transit:agency",
         "@type": "@id"
@@ -19,8 +20,10 @@
       "cemvSupport": "transit:cemvSupport",
       "continuousDropOff": "transit:continuousDropOff",
       "continuousPickup": "transit:continuousPickup",
+      "date": "transit:date",
       "defaultLang": "transit:defaultLang",
       "endDate": "transit:endDate",
+      "exceptionType": "transit:exceptionType",
       "feedContactEmail": "transit:feedContactEmail",
       "feedContactUrl": "transit:feedContactUrl",
       "feedEndDate": "transit:feedEndDate",

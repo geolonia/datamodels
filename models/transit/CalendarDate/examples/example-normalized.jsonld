@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://datamodels.jp/context/transit/v1.jsonld",
+    "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context-v1.8.jsonld"
+  ],
+  "id": "urn:ngsi-ld:CalendarDate:8000020131016-kazaguruma:weekday:2026-07-20",
+  "type": "CalendarDate",
+  "serviceId": {
+    "type": "Property",
+    "value": "weekday"
+  },
+  "date": {
+    "type": "Property",
+    "value": {
+      "@type": "Date",
+      "@value": "2026-07-20"
+    }
+  },
+  "exceptionType": {
+    "type": "Property",
+    "value": 2
+  }
+}
