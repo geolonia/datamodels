@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://datamodels.jp/context/transit/v1.jsonld",
+    "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context-v1.8.jsonld"
+  ],
+  "id": "urn:ngsi-ld:Trip:8000020131016-kazaguruma:weekday_0805_2",
+  "type": "Trip",
+  "tripId": {
+    "type": "Property",
+    "value": "weekday_0805_2"
+  },
+  "route": {
+    "type": "Relationship",
+    "object": "urn:ngsi-ld:Route:8000020131016-kazaguruma:2"
+  },
+  "serviceId": {
+    "type": "Property",
+    "value": "weekday"
+  },
+  "tripHeadsign": {
+    "type": "LanguageProperty",
+    "languageMap": {
+      "ja": "水道橋駅",
+      "ja-Hrkt": "すいどうばしえき",
+      "en": "Suidobashi Sta."
+    }
+  },
+  "directionId": {
+    "type": "Property",
+    "value": 1
+  },
+  "shape": {
+    "type": "Relationship",
+    "object": "urn:ngsi-ld:Shape:8000020131016-kazaguruma:2_1"
+  }
+}

@@ -10,6 +10,7 @@
       "Calendar": "transit:Calendar",
       "CalendarDate": "transit:CalendarDate",
       "Shape": "transit:Shape",
+      "Trip": "transit:Trip",
       "agency": {
         "@id": "transit:agency",
         "@type": "@id"
@@ -18,11 +19,15 @@
       "agencyId": "transit:agencyId",
       "agencyLang": "transit:agencyLang",
       "agencyTimezone": "transit:agencyTimezone",
+      "bikesAllowed": "transit:bikesAllowed",
+      "blockId": "transit:blockId",
+      "carsAllowed": "transit:carsAllowed",
       "cemvSupport": "transit:cemvSupport",
       "continuousDropOff": "transit:continuousDropOff",
       "continuousPickup": "transit:continuousPickup",
       "date": "transit:date",
       "defaultLang": "transit:defaultLang",
+      "directionId": "transit:directionId",
       "endDate": "transit:endDate",
       "exceptionType": "transit:exceptionType",
       "feedContactEmail": "transit:feedContactEmail",
@@ -36,6 +41,9 @@
       "feedVersion": "transit:feedVersion",
       "friday": "transit:friday",
       "jpParentRouteId": "transit:jpParentRouteId",
+      "jpPatternId": "transit:jpPatternId",
+      "jpTripDesc": "transit:jpTripDesc",
+      "jpTripDescSymbol": "transit:jpTripDescSymbol",
       "label": "http://www.w3.org/2000/01/rdf-schema#label",
       "locationType": "transit:locationType",
       "monday": "transit:monday",
@@ -44,6 +52,10 @@
         "@type": "@id"
       },
       "platformCode": "transit:platformCode",
+      "route": {
+        "@id": "transit:route",
+        "@type": "@id"
+      },
       "routeColor": "transit:routeColor",
       "routeDesc": "transit:routeDesc",
       "routeId": "transit:routeId",
@@ -54,6 +66,10 @@
       "routeType": "transit:routeType",
       "saturday": "transit:saturday",
       "serviceId": "transit:serviceId",
+      "shape": {
+        "@id": "transit:shape",
+        "@type": "@id"
+      },
       "shapeId": "transit:shapeId",
       "shapePtDistTraveled": "transit:shapePtDistTraveled",
       "startDate": "transit:startDate",
@@ -64,9 +80,13 @@
       "stopTimezone": "transit:stopTimezone",
       "sunday": "transit:sunday",
       "thursday": "transit:thursday",
+      "tripHeadsign": "transit:tripHeadsign",
+      "tripId": "transit:tripId",
+      "tripShortName": "transit:tripShortName",
       "ttsStopName": "transit:ttsStopName",
       "tuesday": "transit:tuesday",
       "wednesday": "transit:wednesday",
+      "wheelchairAccessible": "transit:wheelchairAccessible",
       "wheelchairBoarding": "transit:wheelchairBoarding",
       "zoneId": "transit:zoneId"
     }

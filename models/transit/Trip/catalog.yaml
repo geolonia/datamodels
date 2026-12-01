@@ -1,0 +1,54 @@
+title:
+  ja: "便"
+  en: "Trip"
+description:
+  ja: "GTFS-JP の便（trips.txt の 1 行）です。乗客が続けて乗れる 1 回の運行で、ルート、運行区分（serviceId）、行先を持ちます。停留所ごとの時刻は StopTime で表します。"
+  en: "One row of trips.txt of a GTFS-JP feed: one run along a route that riders can ride through, with its route, its service (serviceId) and its destination. The times at each stop are StopTime entities."
+status: draft
+tags:
+  - transit
+  - gtfs
+  - gtfs-jp
+attributes:
+  tripId:
+    ja: "GTFS の便 ID（trip_id）。フィードの中で一意です。"
+    en: "GTFS trip id (trip_id), unique within the feed"
+  route:
+    ja: "この便のルート（route_id）"
+    en: "The route of this trip (route_id)"
+  serviceId:
+    ja: "運行区分の ID（service_id）。Calendar と CalendarDate の serviceId と同じ値で、運行する日を表します。GTFS にはサービスのファイルが無いため、関係（Relationship）ではなく文字列です。"
+    en: "Service id (service_id): the serviceId of Calendar and CalendarDate, which give the days the trip runs. Text rather than a Relationship, since GTFS has no file of services"
+  tripHeadsign:
+    ja: "便の行先（trip_headsign）、言語ごと"
+    en: "Destination of the trip (trip_headsign), per language"
+  tripShortName:
+    ja: "乗客に案内している便の名前（trip_short_name、はこね１号など）、言語ごと"
+    en: "Name of the trip shown to riders (trip_short_name, such as はこね１号), per language"
+  directionId:
+    ja: "往復の区分（direction_id）。GTFS-JP では 0 が復路、1 が往路で、旅客船では 0 が航路名の順に寄港する便、1 がその逆の便です。"
+    en: "Direction (direction_id); in GTFS-JP 0 is the return (復路) and 1 the outbound (往路) direction, and for ferries 0 calls at the ports in the order of the route name and 1 in the reverse order"
+  blockId:
+    ja: "同じ車両で続けて運行する便のまとまり（ブロック）の ID（block_id）"
+    en: "Id of the block of trips one vehicle runs in a row (block_id)"
+  shape:
+    ja: "この便の経路形状（shape_id）。フリー乗降のある便では必須で、道筋の決まった便では推奨です。"
+    en: "The path of this trip (shape_id); required when riders may board or alight anywhere along it, recommended for trips with a fixed path"
+  wheelchairAccessible:
+    ja: "車いすで乗れるか（wheelchair_accessible）：0 情報なし、1 少なくとも 1 台は乗れる、2 乗れない"
+    en: "Wheelchair access (wheelchair_accessible): 0 no information, 1 at least one wheelchair fits, 2 no wheelchairs"
+  bikesAllowed:
+    ja: "自転車を持ち込めるか（bikes_allowed）：0 情報なし、1 少なくとも 1 台は持ち込める、2 持ち込めない"
+    en: "Bicycles (bikes_allowed): 0 no information, 1 at least one bicycle allowed, 2 no bicycles"
+  carsAllowed:
+    ja: "自動車を載せられるか（cars_allowed）：0 情報なし、1 少なくとも 1 台は載せられる、2 載せられない"
+    en: "Cars (cars_allowed): 0 no information, 1 at least one car allowed, 2 no cars"
+  jpTripDesc:
+    ja: "便についての乗客への説明（jp_trip_desc、GTFS-JP の拡張）、言語ごと"
+    en: "Note for riders about the trip (jp_trip_desc, a GTFS-JP extension), per language"
+  jpTripDescSymbol:
+    ja: "時刻表で jpTripDesc の代わりに書く記号（jp_trip_desc_symbol、▲ など、GTFS-JP の拡張）"
+    en: "Symbol printed in timetables instead of jpTripDesc (jp_trip_desc_symbol, such as ▲, a GTFS-JP extension)"
+  jpPatternId:
+    ja: "便の停車パターンの ID（jp_pattern_id、GTFS-JP の拡張）"
+    en: "Id of the stop pattern of the trip (jp_pattern_id, a GTFS-JP extension)"
