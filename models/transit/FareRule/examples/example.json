@@ -1,0 +1,6 @@
+{
+  "id": "urn:ngsi-ld:FareRule:8000020131016-kazaguruma:4799a3c8c58afdd0",
+  "type": "FareRule",
+  "fare": "urn:ngsi-ld:FareAttribute:8000020131016-kazaguruma:F100",
+  "route": "urn:ngsi-ld:Route:8000020131016-kazaguruma:2"
+}
