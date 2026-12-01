@@ -11,6 +11,7 @@
       "CalendarDate": "transit:CalendarDate",
       "Shape": "transit:Shape",
       "Trip": "transit:Trip",
+      "StopTime": "transit:StopTime",
       "agency": {
         "@id": "transit:agency",
         "@type": "@id"
@@ -19,6 +20,7 @@
       "agencyId": "transit:agencyId",
       "agencyLang": "transit:agencyLang",
       "agencyTimezone": "transit:agencyTimezone",
+      "arrivalTime": "transit:arrivalTime",
       "bikesAllowed": "transit:bikesAllowed",
       "blockId": "transit:blockId",
       "carsAllowed": "transit:carsAllowed",
@@ -27,7 +29,9 @@
       "continuousPickup": "transit:continuousPickup",
       "date": "transit:date",
       "defaultLang": "transit:defaultLang",
+      "departureTime": "transit:departureTime",
       "directionId": "transit:directionId",
+      "dropOffType": "transit:dropOffType",
       "endDate": "transit:endDate",
       "exceptionType": "transit:exceptionType",
       "feedContactEmail": "transit:feedContactEmail",
@@ -51,6 +55,7 @@
         "@id": "transit:parentStation",
         "@type": "@id"
       },
+      "pickupType": "transit:pickupType",
       "platformCode": "transit:platformCode",
       "route": {
         "@id": "transit:route",
@@ -70,16 +75,28 @@
         "@id": "transit:shape",
         "@type": "@id"
       },
+      "shapeDistTraveled": "transit:shapeDistTraveled",
       "shapeId": "transit:shapeId",
       "shapePtDistTraveled": "transit:shapePtDistTraveled",
       "startDate": "transit:startDate",
+      "stop": {
+        "@id": "transit:stop",
+        "@type": "@id"
+      },
       "stopAccess": "transit:stopAccess",
       "stopCode": "transit:stopCode",
       "stopDesc": "transit:stopDesc",
+      "stopHeadsign": "transit:stopHeadsign",
       "stopId": "transit:stopId",
+      "stopSequence": "transit:stopSequence",
       "stopTimezone": "transit:stopTimezone",
       "sunday": "transit:sunday",
       "thursday": "transit:thursday",
+      "timepoint": "transit:timepoint",
+      "trip": {
+        "@id": "transit:trip",
+        "@type": "@id"
+      },
       "tripHeadsign": "transit:tripHeadsign",
       "tripId": "transit:tripId",
       "tripShortName": "transit:tripShortName",
