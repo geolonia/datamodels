@@ -2,7 +2,7 @@ title:
   ja: "停車時刻"
   en: "Stop time"
 description:
-  ja: "GTFS-JP の停車時刻（stop_times.txt の 1 行）です。1 つの便が 1 つの停留所に着く時刻と出る時刻、そこで乗り降りできるかを表します。時刻は運行日の時刻で、深夜は 24:00:00 より大きくなります。"
+  ja: "GTFS-JP の停車時刻（stop_times.txt の 1 行）です。1 つの便が 1 つの停留所に着く時刻と出る時刻、そこで乗り降りできるかを表します。時刻は運行日の時刻で、運行日のうち 0 時を過ぎた時刻は 24:00:00 以上になります。"
   en: "One row of stop_times.txt of a GTFS-JP feed: when one trip arrives at and departs from one stop, and whether riders may board and alight there. Times belong to the service day, so after midnight they are 24:00:00 or later."
 status: draft
 tags:
@@ -15,7 +15,7 @@ attributes:
     ja: "この時刻の便（trip_id）"
     en: "The trip (trip_id)"
   arrivalTime:
-    ja: "到着時刻（arrival_time）。HH:MM:SS で、運行日の正午の 12 時間前から数えるため、深夜は 24:00:00 より大きくなります。ファイルの H:MM:SS は先頭に 0 を付けます。"
+    ja: "到着時刻（arrival_time）。HH:MM:SS で、運行日の正午の 12 時間前から数えるため、0 時を過ぎた時刻は 24:00:00 以上になります。ファイルの H:MM:SS は先頭に 0 を付けます。"
     en: "Arrival time (arrival_time) as HH:MM:SS. GTFS times count from 12 hours before noon of the service day, so after midnight they are 24:00:00 or later; H:MM:SS in a file gets a leading zero"
   departureTime:
     ja: "出発時刻（departure_time、HH:MM:SS）"
