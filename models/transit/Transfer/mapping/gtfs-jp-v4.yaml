@@ -1,0 +1,22 @@
+# Correspondence between Transfer and transfers.txt of GTFS-JP version 4.0
+# (MLIT, 2026-03-19). `to` names the GTFS field; each note gives the GTFS-JP level.
+standard:
+  name:
+    ja: 公共交通運行情報標準データ仕様（GTFS-JP）第4.0版（国土交通省、2026年3月）transfers.txt
+    en: "GTFS-JP, the public transport data standard, version 4.0 (MLIT, March 2026): transfers.txt"
+  url: https://www.mlit.go.jp/commmmons/document/007/
+  license:
+    ja: "公共データ利用規約（第1.0版）（PDL1.0、CC BY 4.0 と互換）。国土交通省ウェブサイトの利用規約による"
+    en: "Public Data License 1.0 (PDL1.0, compatible with CC BY 4.0), under the terms of use of the MLIT website"
+  note:
+    ja: "このモデルの元になった仕様。ファイルは推奨（国際仕様では任意）。主キーは from_stop_id、to_stop_id、from_trip_id、to_trip_id、from_route_id、to_route_id。区分は仕様書の「区分」欄。出典：公共交通運行情報標準データ仕様（GTFS-JP）第4.0版（国土交通省）を加工して作成。"
+    en: "The specification this model was designed from. The file is recommended (optional internationally); its primary key is from_stop_id, to_stop_id, from_trip_id, to_trip_id, from_route_id and to_route_id. Levels are the spec's 区分 column. Source: 公共交通運行情報標準データ仕様（GTFS-JP）第4.0版 (MLIT), edited."
+fields:
+  fromStop: { to: "from_stop_id", note: { ja: "条件付必須：transfer_type 1、2、3 で必須。Stop の id にする", en: "conditionally required: for transfer_type 1, 2 and 3. Becomes the id of a Stop" } }
+  toStop: { to: "to_stop_id", note: { ja: "条件付必須：transfer_type 1、2、3 で必須。Stop の id にする", en: "conditionally required: for transfer_type 1, 2 and 3. Becomes the id of a Stop" } }
+  fromRoute: { to: "from_route_id", note: { ja: "任意。Route の id にする", en: "optional; becomes the id of a Route" } }
+  toRoute: { to: "to_route_id", note: { ja: "任意。Route の id にする", en: "optional; becomes the id of a Route" } }
+  fromTrip: { to: "from_trip_id", note: { ja: "条件付必須：transfer_type 4、5 で必須。Trip の id にする", en: "conditionally required: for transfer_type 4 and 5. Becomes the id of a Trip" } }
+  toTrip: { to: "to_trip_id", note: { ja: "条件付必須：transfer_type 4、5 で必須。Trip の id にする", en: "conditionally required: for transfer_type 4 and 5. Becomes the id of a Trip" } }
+  transferType: { to: "transfer_type", note: { ja: "必須。空は 0", en: "required; empty is 0" } }
+  minTransferTime: { to: "min_transfer_time", note: { ja: "任意。transfer_type 2 では必須。秒", en: "optional; required for transfer_type 2. Seconds" } }

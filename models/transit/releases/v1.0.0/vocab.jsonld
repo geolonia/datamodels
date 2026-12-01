@@ -167,6 +167,20 @@
       "seeAlso": "https://datamodels.jp/models/transit/StopTime/"
     },
     {
+      "@id": "https://datamodels.jp/ns/transit/Transfer",
+      "@type": "rdfs:Class",
+      "label": {
+        "ja": "乗換",
+        "en": "Transfer"
+      },
+      "comment": {
+        "ja": "GTFS-JP の乗換（transfers.txt の 1 行）です。停留所、ルート、便の間の乗換について、勧める乗換地点、接続をとる乗換、乗換にかかる時間、乗換できないこと、同じ車両に乗ったまま乗り継ぐことなどを表します。",
+        "en": "One row of transfers.txt of a GTFS-JP feed: a rule for changing between stops, routes or trips, such as a recommended or timed transfer point, the time a transfer takes, no transfer, or staying on the same vehicle."
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Transfer/"
+    },
+    {
       "@id": "https://datamodels.jp/ns/transit/Trip",
       "@type": "rdfs:Class",
       "label": {
@@ -584,6 +598,45 @@
       "seeAlso": "https://datamodels.jp/models/transit/Calendar/#friday"
     },
     {
+      "@id": "https://datamodels.jp/ns/transit/fromRoute",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "fromRoute"
+      },
+      "comment": {
+        "ja": "乗換元のルート（from_route_id）",
+        "en": "Route the transfer starts from (from_route_id)"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Transfer/#fromRoute"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/fromStop",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "fromStop"
+      },
+      "comment": {
+        "ja": "乗換元の停留所。親 station なら、その中のすべての乗り場（from_stop_id）",
+        "en": "Stop the transfer starts from; a parent station means all its platforms (from_stop_id)"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Transfer/#fromStop"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/fromTrip",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "fromTrip"
+      },
+      "comment": {
+        "ja": "乗換元の便（from_trip_id）",
+        "en": "Trip the transfer starts from (from_trip_id)"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Transfer/#fromTrip"
+    },
+    {
       "@id": "https://datamodels.jp/ns/transit/headwaySecs",
       "@type": "rdf:Property",
       "label": {
@@ -660,6 +713,19 @@
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
       "seeAlso": "https://datamodels.jp/models/transit/Stop/#locationType"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/minTransferTime",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "minTransferTime"
+      },
+      "comment": {
+        "ja": "乗換にかかる時間（min_transfer_time、秒）。transferType 2 なら必須です。",
+        "en": "Time the transfer takes (min_transfer_time), in seconds; required for transferType 2"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Transfer/#minTransferTime"
     },
     {
       "@id": "https://datamodels.jp/ns/transit/monday",
@@ -1076,6 +1142,58 @@
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
       "seeAlso": "https://datamodels.jp/models/transit/StopTime/#timepoint"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/toRoute",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "toRoute"
+      },
+      "comment": {
+        "ja": "乗換先のルート（to_route_id）",
+        "en": "Route the transfer ends at (to_route_id)"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Transfer/#toRoute"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/toStop",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "toStop"
+      },
+      "comment": {
+        "ja": "乗換先の停留所。親 station なら、その中のすべての乗り場（to_stop_id）",
+        "en": "Stop the transfer ends at; a parent station means all its platforms (to_stop_id)"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Transfer/#toStop"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/toTrip",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "toTrip"
+      },
+      "comment": {
+        "ja": "乗換先の便（to_trip_id）",
+        "en": "Trip the transfer ends at (to_trip_id)"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Transfer/#toTrip"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/transferType",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "transferType"
+      },
+      "comment": {
+        "ja": "乗換の種類（transfer_type）：0 勧める乗換地点、1 接続をとる乗換、2 時間のかかる乗換（minTransferTime）、3 乗換できない、4 同じ車両に乗ったまま乗り継ぐ、5 同じ車両だがいったん降りて乗り直す",
+        "en": "Kind of transfer (transfer_type): 0 recommended transfer point, 1 timed transfer, 2 transfer needing time (minTransferTime), 3 no transfer, 4 in-seat transfer on the same vehicle, 5 same vehicle but riders must alight and board again"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/Transfer/#transferType"
     },
     {
       "@id": "https://datamodels.jp/ns/transit/trip",

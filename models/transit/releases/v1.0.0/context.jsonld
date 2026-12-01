@@ -13,6 +13,7 @@
       "Trip": "transit:Trip",
       "StopTime": "transit:StopTime",
       "Frequency": "transit:Frequency",
+      "Transfer": "transit:Transfer",
       "agency": {
         "@id": "transit:agency",
         "@type": "@id"
@@ -47,6 +48,18 @@
       "feedStartDate": "transit:feedStartDate",
       "feedVersion": "transit:feedVersion",
       "friday": "transit:friday",
+      "fromRoute": {
+        "@id": "transit:fromRoute",
+        "@type": "@id"
+      },
+      "fromStop": {
+        "@id": "transit:fromStop",
+        "@type": "@id"
+      },
+      "fromTrip": {
+        "@id": "transit:fromTrip",
+        "@type": "@id"
+      },
       "headwaySecs": "transit:headwaySecs",
       "jpParentRouteId": "transit:jpParentRouteId",
       "jpPatternId": "transit:jpPatternId",
@@ -54,6 +67,7 @@
       "jpTripDescSymbol": "transit:jpTripDescSymbol",
       "label": "http://www.w3.org/2000/01/rdf-schema#label",
       "locationType": "transit:locationType",
+      "minTransferTime": "transit:minTransferTime",
       "monday": "transit:monday",
       "parentStation": {
         "@id": "transit:parentStation",
@@ -98,6 +112,19 @@
       "sunday": "transit:sunday",
       "thursday": "transit:thursday",
       "timepoint": "transit:timepoint",
+      "toRoute": {
+        "@id": "transit:toRoute",
+        "@type": "@id"
+      },
+      "toStop": {
+        "@id": "transit:toStop",
+        "@type": "@id"
+      },
+      "toTrip": {
+        "@id": "transit:toTrip",
+        "@type": "@id"
+      },
+      "transferType": "transit:transferType",
       "trip": {
         "@id": "transit:trip",
         "@type": "@id"
