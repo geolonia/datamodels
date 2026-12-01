@@ -1,0 +1,45 @@
+title:
+  ja: "関係組織"
+  en: "Attribution"
+description:
+  ja: "GTFS-JP の関係組織（attributions.txt の 1 行）です。データの作成者、運行事業者、公共交通を担当する公的組織のどれか（いくつでも）に当たる組織を、フィード全体、または 1 つの事業者、ルート、便について表します。v3 の営業所（office_jp.txt）は、v4 ではこのファイルで表します。"
+  en: "One row of attributions.txt of a GTFS-JP feed: an organisation that produced the data, operates the service or is the public authority for it (any of these), for the whole feed or for one agency, route or trip. The offices of v3 (office_jp.txt) are expressed with this file in v4."
+status: draft
+tags:
+  - transit
+  - gtfs
+  - gtfs-jp
+attributes:
+  attributionId:
+    ja: "関係組織の ID（attribution_id）。translations.txt で名前を訳すときに使います。"
+    en: "Attribution id (attribution_id); translations.txt uses it to translate the name"
+  agency:
+    ja: "この組織が関わる事業者（agency_id）。route、trip とは一緒に使いません。"
+    en: "The agency the organisation is attributed for (agency_id); not together with route or trip"
+  route:
+    ja: "この組織が関わるルート（route_id）。agency、trip とは一緒に使いません。"
+    en: "The route the organisation is attributed for (route_id); not together with agency or trip"
+  trip:
+    ja: "この組織が関わる便（trip_id）。agency、route とは一緒に使いません。"
+    en: "The trip the organisation is attributed for (trip_id); not together with agency or route"
+  label:
+    ja: "組織の名前（organization_name）、言語ごと。ja は必須で、読み（ja-Hrkt）と英語（en）は translations.txt から入ります。"
+    en: "Name of the organisation (organization_name), per language; ja is required, the reading (ja-Hrkt) and English (en) come from translations.txt"
+  isProducer:
+    ja: "データの作成者なら true（is_producer、GTFS の 1）"
+    en: "true when the organisation is a producer of the data (is_producer, GTFS 1)"
+  isOperator:
+    ja: "運行事業者なら true（is_operator、GTFS の 1）"
+    en: "true when the organisation is an operator of the service (is_operator, GTFS 1)"
+  isAuthority:
+    ja: "公共交通を担当する公的組織なら true（is_authority、GTFS の 1）"
+    en: "true when the organisation is the public authority for the service (is_authority, GTFS 1)"
+  url:
+    ja: "組織のウェブサイトの URL（attribution_url）"
+    en: "URL of the organisation's website (attribution_url)"
+  email:
+    ja: "組織の連絡先メールアドレス（attribution_email）"
+    en: "Contact email address of the organisation (attribution_email)"
+  telephone:
+    ja: "組織の連絡先電話番号（attribution_phone）。市外局番からハイフンで区切ります。"
+    en: "Contact phone number of the organisation (attribution_phone), from the area code, with hyphens"
