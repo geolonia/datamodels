@@ -222,7 +222,7 @@
               "NO_DATA",
               "UNSCHEDULED"
             ],
-            "description": "How the stop relates to the timetable (schedule_relationship of StopTimeUpdate): SCHEDULED, SKIPPED the vehicle does not stop, NO_DATA no prediction, UNSCHEDULED; SCHEDULED when not given"
+            "description": "How the stop relates to the timetable (schedule_relationship of StopTimeUpdate): SCHEDULED, SKIPPED the vehicle does not stop, NO_DATA no prediction, UNSCHEDULED for every stop of an UNSCHEDULED trip and only there; SCHEDULED when not given"
           }
         },
         "required": [
@@ -461,6 +461,52 @@
                     }
                   }
                 ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "scheduleRelationship"
+        ],
+        "properties": {
+          "scheduleRelationship": {
+            "const": "UNSCHEDULED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "stopTimeUpdates": {
+            "items": {
+              "required": [
+                "stopScheduleRelationship"
+              ],
+              "properties": {
+                "stopScheduleRelationship": {
+                  "const": "UNSCHEDULED"
+                }
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "stopTimeUpdates": {
+            "items": {
+              "not": {
+                "required": [
+                  "stopScheduleRelationship"
+                ],
+                "properties": {
+                  "stopScheduleRelationship": {
+                    "const": "UNSCHEDULED"
+                  }
+                }
               }
             }
           }

@@ -1467,8 +1467,8 @@
         "en": "stopTimeUpdates"
       },
       "comment": {
-        "ja": "停留所ごとの到着・出発の予測時刻と実績（stop_time_update）。stopSequence の順に並べます。いまの停留所は必須、先の停留所は予測があれば必須、過ぎた停留所は推奨です。NEW と REPLACEMENT の便ではすべての停留所、CANCELED と DELETED の便では置きません。1 件ごとに stopSequence、stop、arrival と departure（それぞれ delay、time、uncertainty と、NEW と REPLACEMENT の便でだけ使える scheduledTime）、stopScheduleRelationship（SCHEDULED 時刻表どおり、SKIPPED 通過、NO_DATA 予測なし、UNSCHEDULED 時刻表なし）を持ちます。",
-        "en": "Predicted and actual times at the trip's stops (stop_time_update), sorted by stopSequence: the current stop is required, later stops when predicted, earlier stops recommended; every stop for NEW and REPLACEMENT trips, none for CANCELED and DELETED ones. Each has stopSequence, stop, arrival and departure (each with delay, time and uncertainty, and scheduledTime only for NEW and REPLACEMENT trips) and stopScheduleRelationship (SCHEDULED, SKIPPED not stopping, NO_DATA no prediction, UNSCHEDULED)"
+        "ja": "停留所ごとの到着・出発の予測時刻と実績（stop_time_update）。stopSequence の順に並べます。いまの停留所は必須、先の停留所は予測があれば必須、過ぎた停留所は推奨です。NEW と REPLACEMENT の便ではすべての停留所、CANCELED と DELETED の便では置きません。1 件ごとに stopSequence、stop、arrival と departure（それぞれ delay、time、uncertainty と、NEW と REPLACEMENT の便でだけ使える scheduledTime）、stopScheduleRelationship（SCHEDULED 時刻表どおり、SKIPPED 通過、NO_DATA 予測なし、UNSCHEDULED 時刻表なし。UNSCHEDULED の便ではすべての停留所が UNSCHEDULED で、ほかの便では使いません）を持ちます。",
+        "en": "Predicted and actual times at the trip's stops (stop_time_update), sorted by stopSequence: the current stop is required, later stops when predicted, earlier stops recommended; every stop for NEW and REPLACEMENT trips, none for CANCELED and DELETED ones. Each has stopSequence, stop, arrival and departure (each with delay, time and uncertainty, and scheduledTime only for NEW and REPLACEMENT trips) and stopScheduleRelationship (SCHEDULED, SKIPPED not stopping, NO_DATA no prediction, UNSCHEDULED, which every stop of an UNSCHEDULED trip has and no other trip uses)"
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
       "seeAlso": "https://datamodels.jp/models/transit/TripUpdate/#stopTimeUpdates"
