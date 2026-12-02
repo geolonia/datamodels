@@ -110,6 +110,7 @@ export const STANDARDS = [
     'Attribution/gtfs-jp-v4': { ja: 'attributions.txt', en: 'attributions.txt' },
     'VehiclePosition/gtfs-jp-v4': { ja: 'GTFS Realtime VehiclePosition', en: 'GTFS Realtime VehiclePosition' },
     'TripUpdate/gtfs-jp-v4': { ja: 'GTFS Realtime TripUpdate', en: 'GTFS Realtime TripUpdate' },
+    'ServiceAlert/gtfs-jp-v4': { ja: 'GTFS Realtime Alert', en: 'GTFS Realtime Alert' },
   } },
   { id: 'smart-data-models', name: { ja: 'Smart Data Models', en: 'Smart Data Models' }, parts: {
     'Task/iudx-issuereporting': { ja: 'IssueReporting（IUDX 由来）', en: 'IssueReporting (from IUDX)' },
