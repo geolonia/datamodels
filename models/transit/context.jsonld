@@ -18,6 +18,7 @@
       "FareRule": "transit:FareRule",
       "Attribution": "transit:Attribution",
       "VehiclePosition": "transit:VehiclePosition",
+      "TripUpdate": "transit:TripUpdate",
       "agency": {
         "@id": "transit:agency",
         "@type": "@id"
@@ -42,6 +43,7 @@
       "currentStopSequence": "transit:currentStopSequence",
       "date": "transit:date",
       "defaultLang": "transit:defaultLang",
+      "delay": "transit:delay",
       "departureTime": "transit:departureTime",
       "destinationId": "transit:destinationId",
       "directionId": "transit:directionId",
@@ -138,6 +140,7 @@
       "stopHeadsign": "transit:stopHeadsign",
       "stopId": "transit:stopId",
       "stopSequence": "transit:stopSequence",
+      "stopTimeUpdates": "transit:stopTimeUpdates",
       "stopTimezone": "transit:stopTimezone",
       "sunday": "transit:sunday",
       "thursday": "transit:thursday",

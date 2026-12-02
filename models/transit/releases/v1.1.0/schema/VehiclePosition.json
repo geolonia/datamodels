@@ -95,7 +95,7 @@
     "vehicleId": {
       "type": "string",
       "minLength": 1,
-      "description": "Internal id of the vehicle (vehicle.id), unique and stable for the vehicle; not shown to riders",
+      "description": "Internal id of the vehicle (vehicle.id), unique and stable for the vehicle and the same in VehiclePosition and TripUpdate; not shown to riders",
       "x-ngsi": {
         "type": "Property"
       },
@@ -196,7 +196,7 @@
     "timestamp": {
       "type": "string",
       "format": "date-time",
-      "description": "When the position was measured (timestamp), not when the feed was made; the POSIX time written as an ISO 8601 date-time",
+      "description": "When the data was measured (timestamp): in VehiclePosition the vehicle's position (required), in TripUpdate the trip's progress the predictions are based on (required when predicting); not when the feed was made. The POSIX time written as an ISO 8601 date-time",
       "x-ngsi": {
         "type": "Property"
       },

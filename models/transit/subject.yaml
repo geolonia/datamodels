@@ -7,11 +7,11 @@ title:
   en: Public transport
 # One line for the subject card on the model list.
 summary:
-  ja: GTFS-JP の時刻表データ（停留所、路線、便、時刻、運行日、運賃）と車両の位置
-  en: "GTFS-JP timetable data (stops, routes, trips, times, service days, fares) and vehicle positions"
+  ja: GTFS-JP の時刻表データ（停留所、路線、便、時刻、運行日、運賃）と運行中の車両・便の情報
+  en: "GTFS-JP timetable data (stops, routes, trips, times, service days, fares) and real-time vehicle and trip updates"
 description:
-  ja: "バス、鉄道、旅客船などの公共交通の時刻表と運行中の情報のデータです。国土交通省の「公共交通運行情報標準データ仕様（GTFS-JP）」第 4.0 版（2026 年 3 月）に基づき、GTFS のファイル 1 つを 1 つの型にしています（stops.txt は Stop、stop_times.txt は StopTime など）。ファイルの 1 行が 1 つのエンティティで、属性は GTFS の項目名を camelCase にしたものです。停留所名などの読み（ja-Hrkt）と英語名は、translations.txt から言語ごとの値（LanguageProperty）にまとめます。運行中の情報は、同じ仕様の第 2 部（GTFS Realtime）に基づき、車両の位置（VehiclePosition）を扱います。フィードを取得するたびに、同じエンティティを更新します。"
-  en: "Timetable and real-time data of public transport: buses, railways, passenger ships and others. Built on MLIT's 公共交通運行情報標準データ仕様（GTFS-JP）, version 4.0 (March 2026), with one type per GTFS file (stops.txt is Stop, stop_times.txt is StopTime, and so on). One row of a file is one entity, and the attributes are the GTFS field names in camelCase. Kana readings (ja-Hrkt) and English names of stops and other names come from translations.txt as values per language (LanguageProperty). Real-time information follows Part 2 of the same spec (GTFS Realtime): vehicle positions (VehiclePosition), updated in place each time the feed is fetched."
+  ja: "バス、鉄道、旅客船などの公共交通の時刻表と運行中の情報のデータです。国土交通省の「公共交通運行情報標準データ仕様（GTFS-JP）」第 4.0 版（2026 年 3 月）に基づき、GTFS のファイル 1 つを 1 つの型にしています（stops.txt は Stop、stop_times.txt は StopTime など）。ファイルの 1 行が 1 つのエンティティで、属性は GTFS の項目名を camelCase にしたものです。停留所名などの読み（ja-Hrkt）と英語名は、translations.txt から言語ごとの値（LanguageProperty）にまとめます。運行中の情報は、同じ仕様の第 2 部（GTFS Realtime）に基づき、車両の位置（VehiclePosition）と便の運行状況（TripUpdate）を扱います。フィードを取得するたびに、同じエンティティを更新します。"
+  en: "Timetable and real-time data of public transport: buses, railways, passenger ships and others. Built on MLIT's 公共交通運行情報標準データ仕様（GTFS-JP）, version 4.0 (March 2026), with one type per GTFS file (stops.txt is Stop, stop_times.txt is StopTime, and so on). One row of a file is one entity, and the attributes are the GTFS field names in camelCase. Kana readings (ja-Hrkt) and English names of stops and other names come from translations.txt as values per language (LanguageProperty). Real-time information follows Part 2 of the same spec (GTFS Realtime): vehicle positions (VehiclePosition) and trip updates (TripUpdate), updated in place each time the feed is fetched."
 source: minted            # minted | profile | global
 origin:
   note: Proposed on 2026-12-01 from MLIT's GTFS-JP version 4.0, the national standard for public transport timetable data, which 967 published Japanese feeds followed in its earlier versions (April 2025). Smart Data Models' Gtfs* types and other GTFS vocabularies were considered and not built on; each model's notes say why.

@@ -34,8 +34,8 @@
         "en": "Public transport"
       },
       "comment": {
-        "ja": "バス、鉄道、旅客船などの公共交通の時刻表と運行中の情報のデータです。国土交通省の「公共交通運行情報標準データ仕様（GTFS-JP）」第 4.0 版（2026 年 3 月）に基づき、GTFS のファイル 1 つを 1 つの型にしています（stops.txt は Stop、stop_times.txt は StopTime など）。ファイルの 1 行が 1 つのエンティティで、属性は GTFS の項目名を camelCase にしたものです。停留所名などの読み（ja-Hrkt）と英語名は、translations.txt から言語ごとの値（LanguageProperty）にまとめます。運行中の情報は、同じ仕様の第 2 部（GTFS Realtime）に基づき、車両の位置（VehiclePosition）を扱います。フィードを取得するたびに、同じエンティティを更新します。",
-        "en": "Timetable and real-time data of public transport: buses, railways, passenger ships and others. Built on MLIT's 公共交通運行情報標準データ仕様（GTFS-JP）, version 4.0 (March 2026), with one type per GTFS file (stops.txt is Stop, stop_times.txt is StopTime, and so on). One row of a file is one entity, and the attributes are the GTFS field names in camelCase. Kana readings (ja-Hrkt) and English names of stops and other names come from translations.txt as values per language (LanguageProperty). Real-time information follows Part 2 of the same spec (GTFS Realtime): vehicle positions (VehiclePosition), updated in place each time the feed is fetched."
+        "ja": "バス、鉄道、旅客船などの公共交通の時刻表と運行中の情報のデータです。国土交通省の「公共交通運行情報標準データ仕様（GTFS-JP）」第 4.0 版（2026 年 3 月）に基づき、GTFS のファイル 1 つを 1 つの型にしています（stops.txt は Stop、stop_times.txt は StopTime など）。ファイルの 1 行が 1 つのエンティティで、属性は GTFS の項目名を camelCase にしたものです。停留所名などの読み（ja-Hrkt）と英語名は、translations.txt から言語ごとの値（LanguageProperty）にまとめます。運行中の情報は、同じ仕様の第 2 部（GTFS Realtime）に基づき、車両の位置（VehiclePosition）と便の運行状況（TripUpdate）を扱います。フィードを取得するたびに、同じエンティティを更新します。",
+        "en": "Timetable and real-time data of public transport: buses, railways, passenger ships and others. Built on MLIT's 公共交通運行情報標準データ仕様（GTFS-JP）, version 4.0 (March 2026), with one type per GTFS file (stops.txt is Stop, stop_times.txt is StopTime, and so on). One row of a file is one entity, and the attributes are the GTFS field names in camelCase. Kana readings (ja-Hrkt) and English names of stops and other names come from translations.txt as values per language (LanguageProperty). Real-time information follows Part 2 of the same spec (GTFS Realtime): vehicle positions (VehiclePosition) and trip updates (TripUpdate), updated in place each time the feed is fetched."
       },
       "versionInfo": "1.1.0",
       "seeAlso": "https://datamodels.jp/context/transit/v1.1.0.jsonld"
@@ -235,6 +235,20 @@
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
       "seeAlso": "https://datamodels.jp/models/transit/Trip/"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/TripUpdate",
+      "@type": "rdfs:Class",
+      "label": {
+        "ja": "便の運行状況",
+        "en": "Trip update"
+      },
+      "comment": {
+        "ja": "GTFS Realtime の TripUpdate にあたる、ある日の 1 便の、時刻表と比べた運行状況です。遅れと、停留所ごとの到着・出発の予測時刻（または実績）を持ち、フィードを取得するたびに同じエンティティを更新します。",
+        "en": "How one run of a trip on one day differs from the timetable, from a GTFS Realtime TripUpdate: its delay and the predicted or actual arrival and departure at each stop, updated in place each time the feed is fetched."
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/TripUpdate/"
     },
     {
       "@id": "https://datamodels.jp/ns/transit/VehiclePosition",
@@ -522,6 +536,19 @@
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
       "seeAlso": "https://datamodels.jp/models/transit/FeedInfo/#defaultLang"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/delay",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "delay"
+      },
+      "comment": {
+        "ja": "便の現在の遅れ（秒、delay。GTFS Realtime では実験的で、Google が使っています）。早いときは負の値です。stopTimeUpdates に加えて書き、stopTimeUpdates が優先されます。",
+        "en": "Current delay of the trip in seconds (delay, experimental in GTFS Realtime; used by Google); negative when early. Given in addition to stopTimeUpdates, which take precedence"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/TripUpdate/#delay"
     },
     {
       "@id": "https://datamodels.jp/ns/transit/departureTime",
@@ -950,7 +977,7 @@
         "en": "Licence plate of the vehicle (vehicle.license_plate)"
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
-      "seeAlso": "https://datamodels.jp/models/transit/VehiclePosition/#licensePlate"
+      "seeAlso": "https://datamodels.jp/models/transit/TripUpdate/#licensePlate"
     },
     {
       "@id": "https://datamodels.jp/ns/transit/locationType",
@@ -1236,7 +1263,7 @@
         "en": "How the run relates to the timetable (trip.schedule_relationship): SCHEDULED as in the timetable, ADDED an extra trip (deprecated), UNSCHEDULED running without a schedule, CANCELED, REPLACEMENT, DUPLICATED a copy of a scheduled trip at another time, DELETED, NEW a trip not in the timetable"
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
-      "seeAlso": "https://datamodels.jp/models/transit/VehiclePosition/#scheduleRelationship"
+      "seeAlso": "https://datamodels.jp/models/transit/TripUpdate/#scheduleRelationship"
     },
     {
       "@id": "https://datamodels.jp/ns/transit/serviceId",
@@ -1434,6 +1461,19 @@
       "seeAlso": "https://datamodels.jp/models/transit/StopTime/#stopSequence"
     },
     {
+      "@id": "https://datamodels.jp/ns/transit/stopTimeUpdates",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "stopTimeUpdates"
+      },
+      "comment": {
+        "ja": "停留所ごとの到着・出発の予測時刻と実績（stop_time_update）。stopSequence の順に並べます。いまの停留所は必須、先の停留所は予測があれば必須、過ぎた停留所は推奨です。NEW と REPLACEMENT の便ではすべての停留所、CANCELED と DELETED の便では置きません。1 件ごとに stopSequence、stop、arrival と departure（それぞれ delay、time、uncertainty と、NEW、REPLACEMENT、DUPLICATED の便でだけ使える scheduledTime）、stopScheduleRelationship（SCHEDULED 時刻表どおり、SKIPPED 通過、NO_DATA 予測なし、UNSCHEDULED 時刻表なし）を持ちます。",
+        "en": "Predicted and actual times at the trip's stops (stop_time_update), sorted by stopSequence: the current stop is required, later stops when predicted, earlier stops recommended; every stop for NEW and REPLACEMENT trips, none for CANCELED and DELETED ones. Each has stopSequence, stop, arrival and departure (each with delay, time and uncertainty, and scheduledTime only for NEW, REPLACEMENT and DUPLICATED trips) and stopScheduleRelationship (SCHEDULED, SKIPPED not stopping, NO_DATA no prediction, UNSCHEDULED)"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/TripUpdate/#stopTimeUpdates"
+    },
+    {
       "@id": "https://datamodels.jp/ns/transit/stopTimezone",
       "@type": "rdf:Property",
       "label": {
@@ -1492,11 +1532,11 @@
         "en": "timestamp"
       },
       "comment": {
-        "ja": "位置を測った時刻（timestamp）。フィード全体を作った時刻ではありません。POSIX 時間を ISO 8601 の日時にしたものです。",
-        "en": "When the position was measured (timestamp), not when the feed was made; the POSIX time written as an ISO 8601 date-time"
+        "ja": "位置または便の進み具合を測った時刻（timestamp）。VehiclePosition では位置を測った時刻（必須）、TripUpdate では予測のもとになる進み具合を測った時刻（予測をしているときは必須）で、フィード全体を作った時刻ではありません。POSIX 時間を ISO 8601 の日時にしたものです。",
+        "en": "When the data was measured (timestamp): in VehiclePosition the vehicle's position (required), in TripUpdate the trip's progress the predictions are based on (required when predicting); not when the feed was made. The POSIX time written as an ISO 8601 date-time"
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
-      "seeAlso": "https://datamodels.jp/models/transit/VehiclePosition/#timestamp"
+      "seeAlso": "https://datamodels.jp/models/transit/TripUpdate/#timestamp"
     },
     {
       "@id": "https://datamodels.jp/ns/transit/toRoute",
@@ -1639,7 +1679,7 @@
         "en": "Service day of this run of the trip (trip.start_date), the GTFS YYYYMMDD written as YYYY-MM-DD"
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
-      "seeAlso": "https://datamodels.jp/models/transit/VehiclePosition/#tripStartDate"
+      "seeAlso": "https://datamodels.jp/models/transit/TripUpdate/#tripStartDate"
     },
     {
       "@id": "https://datamodels.jp/ns/transit/tripStartTime",
@@ -1652,7 +1692,7 @@
         "en": "Start time of this run of the trip (trip.start_time, HH:MM:SS, 24:00:00 or later allowed); used for trips defined in frequencies.txt"
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
-      "seeAlso": "https://datamodels.jp/models/transit/VehiclePosition/#tripStartTime"
+      "seeAlso": "https://datamodels.jp/models/transit/TripUpdate/#tripStartTime"
     },
     {
       "@id": "https://datamodels.jp/ns/transit/ttsStopName",
@@ -1687,11 +1727,11 @@
         "en": "vehicleId"
       },
       "comment": {
-        "ja": "車両の内部 ID（vehicle.id）。車両ごとに一意で変わりません。乗客には見せません。",
-        "en": "Internal id of the vehicle (vehicle.id), unique and stable for the vehicle; not shown to riders"
+        "ja": "車両の内部 ID（vehicle.id）。車両ごとに一意で変わらず、VehiclePosition と TripUpdate で同じ値です。乗客には見せません。",
+        "en": "Internal id of the vehicle (vehicle.id), unique and stable for the vehicle and the same in VehiclePosition and TripUpdate; not shown to riders"
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
-      "seeAlso": "https://datamodels.jp/models/transit/VehiclePosition/#vehicleId"
+      "seeAlso": "https://datamodels.jp/models/transit/TripUpdate/#vehicleId"
     },
     {
       "@id": "https://datamodels.jp/ns/transit/vehicleLabel",
@@ -1704,7 +1744,7 @@
         "en": "Label shown to riders so they can find the right vehicle (vehicle.label)"
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
-      "seeAlso": "https://datamodels.jp/models/transit/VehiclePosition/#vehicleLabel"
+      "seeAlso": "https://datamodels.jp/models/transit/TripUpdate/#vehicleLabel"
     },
     {
       "@id": "https://datamodels.jp/ns/transit/wednesday",
