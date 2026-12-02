@@ -55,34 +55,59 @@ export function schemaRefProblems(schema) {
  * (#380): otherwise JSON-LD expands the key into the NGSI-LD default context
  * (https://uri.etsi.org/ngsi-ld/default-context/<key>). The toolkit checks the
  * attributes only. A key whose value is a URI is an id: its term has
- * "@type": "@id". Not looked into: GeoProperty values (GeoJSON, from the core
- * context), JsonProperty values (opaque by definition) and $ref values (a
- * catalog value type, whose keys are checked as that model's attributes).
+ * "@type": "@id", and no key is a JSON-LD keyword (id, type). Not looked
+ * into: GeoProperty values (GeoJSON, from the core context), JsonProperty
+ * values (opaque by definition) and $refs to other catalog schemas (a value
+ * type, whose keys are checked as that model's attributes); a "#" pointer
+ * inside the schema is followed.
  * `terms`: the subject's resolved term definitions. Returns one message per problem.
  */
 export function nestedKeyProblems(model, terms) {
   const out = [];
   const all = { ...CORE_CONTEXT_TERMS, ...terms };
-  const walk = (node, path) => {
-    if (!isObject(node) || node.$ref !== undefined) return;
-    for (const k of ['allOf', 'anyOf', 'oneOf']) if (Array.isArray(node[k])) node[k].forEach((sub) => walk(sub, path));
-    if (isObject(node.items)) walk(node.items, `${path}[]`);
+  const root = model.schema;
+  // A "#/..." pointer inside the same schema, or undefined.
+  const local = (ref) => {
+    if (typeof ref !== 'string' || !ref.startsWith('#')) return undefined;
+    let node = root;
+    for (const part of ref.slice(1).split('/').filter(Boolean)) node = node?.[decodeURIComponent(part).replace(/~1/g, '/').replace(/~0/g, '~')];
+    return node;
+  };
+  const isUri = (s) => s?.format === 'uri' || s?.items?.format === 'uri';
+  const keys = new Map(); // path of a nested key -> { iri, hasXiri }
+  const walk = (node, path, seen = new Set()) => {
+    if (!isObject(node) || seen.has(node)) return;
+    seen = new Set(seen).add(node);
+    // Another schema of the catalog is a value type, checked as that model's attributes; a pointer inside this file is followed.
+    if (node.$ref !== undefined) walk(local(node.$ref), path, seen);
+    for (const k of ['allOf', 'anyOf', 'oneOf']) if (Array.isArray(node[k])) node[k].forEach((sub) => walk(sub, path, seen));
+    for (const k of ['if', 'then', 'else', 'not']) walk(node[k], path, seen);
+    if (isObject(node.items)) walk(node.items, `${path}[]`, seen);
+    for (const arr of [node.prefixItems, Array.isArray(node.items) ? node.items : undefined]) if (Array.isArray(arr)) arr.forEach((sub, i) => walk(sub, `${path}[${i}]`, seen));
     if (!isObject(node.properties)) return;
     for (const [key, sub] of Object.entries(node.properties)) {
       const at = `${path}.${key}`;
       const iri = expandTerm(key, all);
       if (iri === undefined) out.push(`${at}: the key ${key} is not a term of the @context`);
-      else if (sub?.['x-iri'] === undefined) out.push(`${at}: no x-iri (the @context expands it to ${iri})`);
-      else if (sub['x-iri'] !== iri) out.push(`${at}: x-iri is ${sub['x-iri']}, but the @context expands ${key} to ${iri}`);
-      if (iri !== undefined && sub?.format === 'uri' && all[key]?.['@type'] !== '@id') out.push(`${at}: the value is a URI, but the term ${key} has no "@type": "@id"`);
-      walk(sub, at);
+      else if (iri.startsWith('@')) out.push(`${at}: the key ${key} is the JSON-LD keyword ${iri} and changes the structure of the value; rename it`);
+      else {
+        // A condition (if, allOf) may name the key again with only a const: the x-iri is on one of its places, not on each.
+        const seenKey = keys.get(at) ?? keys.set(at, { iri, hasXiri: false }).get(at);
+        if (sub?.['x-iri'] !== undefined) {
+          seenKey.hasXiri = true;
+          if (sub['x-iri'] !== iri) out.push(`${at}: x-iri is ${sub['x-iri']}, but the @context expands ${key} to ${iri}`);
+        }
+        if (isUri(sub) && all[key]?.['@type'] !== '@id') out.push(`${at}: the value is a URI, but the term ${key} has no "@type": "@id"`);
+      }
+      walk(sub, at, seen);
     }
   };
   for (const [name, prop] of attributesOf(model)) {
     if (['GeoProperty', 'JsonProperty'].includes(prop?.['x-ngsi']?.type)) continue;
     walk(prop, name);
   }
-  return out;
+  for (const [at, { iri, hasXiri }] of keys) if (!hasXiri) out.push(`${at}: no x-iri (the @context expands it to ${iri})`);
+  return [...new Set(out)];
 }
 
 /** The problems of the catalog's own rules, as "models/<subject>/...: <problem>" lines. */

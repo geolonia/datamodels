@@ -50,7 +50,7 @@
       "localGovernmentCode": "https://datamodels.jp/ns/common/localGovernmentCode",
       "maxStops": "fs:maxStops",
       "maxWorkDuration": "fs:maxWorkDuration",
-      "name": "https://schema.org/name",
+      "name": "https://uri.etsi.org/ngsi-ld/name",
       "note": "fs:note",
       "planDate": "fs:planDate",
       "planStatus": "fs:planStatus",

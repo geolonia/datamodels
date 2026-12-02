@@ -21,7 +21,9 @@ export const CORE_TERMS = new Set(Object.keys(CORE_CONTEXT_TERMS).filter((k) => 
 /**
  * The IRI a term expands to with `terms` (term definitions, as resolveContextTerms
  * returns them, the core context's included): its @id with a compact-IRI prefix
- * replaced, or undefined when the term is not defined or maps to no IRI.
+ * replaced, or undefined when the term is not defined or maps to no IRI. One
+ * level of prefix only, as the catalog's contexts write them (fs:, transit:,
+ * schema:); a prefix that is itself a compact IRI is left as it is.
  */
 export function expandTerm(term, terms) {
   const def = terms[term];
