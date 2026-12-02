@@ -1,0 +1,70 @@
+{
+  "@context": [
+    "https://datamodels.jp/context/transit/v1.jsonld",
+    "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context-v1.8.jsonld"
+  ],
+  "id": "urn:ngsi-ld:TripUpdate:8000020131016-kazaguruma:weekday_0805_2:2026-07-15",
+  "type": "TripUpdate",
+  "trip": {
+    "type": "Relationship",
+    "object": "urn:ngsi-ld:Trip:8000020131016-kazaguruma:weekday_0805_2"
+  },
+  "route": {
+    "type": "Relationship",
+    "object": "urn:ngsi-ld:Route:8000020131016-kazaguruma:2"
+  },
+  "tripStartDate": {
+    "type": "Property",
+    "value": {
+      "@type": "Date",
+      "@value": "2026-07-15"
+    }
+  },
+  "scheduleRelationship": {
+    "type": "Property",
+    "value": "SCHEDULED"
+  },
+  "vehicleId": {
+    "type": "Property",
+    "value": "kazaguruma-03"
+  },
+  "timestamp": {
+    "type": "Property",
+    "value": {
+      "@type": "DateTime",
+      "@value": "2026-07-15T08:22:35+09:00"
+    }
+  },
+  "stopTimeUpdates": {
+    "type": "Property",
+    "value": [
+      {
+        "stopSequence": 5,
+        "arrival": {
+          "delay": 110,
+          "time": "2026-07-15T08:20:50+09:00",
+          "uncertainty": 0
+        },
+        "departure": {
+          "delay": 115,
+          "time": "2026-07-15T08:20:55+09:00",
+          "uncertainty": 0
+        }
+      },
+      {
+        "stopSequence": 6,
+        "stop": "urn:ngsi-ld:Stop:8000020131016-kazaguruma:12_1",
+        "arrival": {
+          "delay": 125,
+          "time": "2026-07-15T08:23:05+09:00",
+          "uncertainty": 60
+        },
+        "departure": {
+          "delay": 125,
+          "time": "2026-07-15T08:23:05+09:00",
+          "uncertainty": 60
+        }
+      }
+    ]
+  }
+}
