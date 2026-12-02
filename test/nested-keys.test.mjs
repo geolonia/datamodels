@@ -54,6 +54,34 @@ test('a key named again in a condition needs its x-iri in one place only', () =>
   assert.deepEqual(nestedKeyProblems(model({ type: 'array', items: none }), terms), [`attr[].kind: no x-iri (the @context expands it to ${NS}kind)`]);
 });
 
+test('a URI inside allOf/anyOf or behind a "#" pointer needs "@type": "@id" too', () => {
+  const m = model(obj({ plain: { allOf: [{ type: 'string', format: 'uri' }], 'x-iri': `${NS}plain` }, kind: { $ref: '#/$defs/Uri', 'x-iri': `${NS}kind` } }));
+  m.schema.$defs = { Uri: { anyOf: [{ type: 'string', format: 'uri' }, { type: 'null' }] } };
+  const problems = nestedKeyProblems(m, terms).join('\n');
+  assert.match(problems, /attr\.plain: the value is a URI, but the term plain has no "@type": "@id"/);
+  assert.match(problems, /attr\.kind: the value is a URI, but the term kind has no "@type": "@id"/);
+  assert.deepEqual(nestedKeyProblems(model(obj({ ref: { allOf: [{ format: 'uri' }], 'x-iri': `${NS}ref` } })), terms), []);
+});
+
+test('a schema reached through many allOf branches is walked once per path, and a recursive one ends', () => {
+  const m = model({ $ref: '#/$defs/D25' });
+  const defs = { D0: obj({ kind: { type: 'string' } }) };
+  for (let i = 1; i <= 25; i++) defs[`D${i}`] = { allOf: [{ $ref: `#/$defs/D${i - 1}` }, { $ref: `#/$defs/D${i - 1}` }] };
+  m.schema.$defs = defs;
+  const started = Date.now();
+  assert.deepEqual(nestedKeyProblems(m, terms), [`attr.kind: no x-iri (the @context expands it to ${NS}kind)`]);
+  assert.ok(Date.now() - started < 1000, 'took too long');
+  const u = model(obj({ plain: { $ref: '#/$defs/U25', 'x-iri': `${NS}plain` } }));
+  u.schema.$defs = { U0: { type: 'string', format: 'uri' } };
+  for (let i = 1; i <= 25; i++) u.schema.$defs[`U${i}`] = { allOf: [{ $ref: `#/$defs/U${i - 1}` }, { $ref: `#/$defs/U${i - 1}` }] };
+  const t = Date.now();
+  assert.match(nestedKeyProblems(u, terms).join('\n'), /attr\.plain: the value is a URI/);
+  assert.ok(Date.now() - t < 1000, 'the URI check took too long');
+  const rec = model({ $ref: '#/$defs/Node' });
+  rec.schema.$defs = { Node: obj({ list: { type: 'array', 'x-iri': `${NS}list`, items: { $ref: '#/$defs/Node' } } }) };
+  assert.deepEqual(nestedKeyProblems(rec, terms), []);
+});
+
 test('GeoProperty, JsonProperty and $refs to other catalog schemas are not looked into', () => {
   const inner = obj({ nope: { type: 'string' } });
   for (const t of ['GeoProperty', 'JsonProperty']) assert.deepEqual(nestedKeyProblems(model({ ...inner, 'x-ngsi': { type: t } }), terms), []);

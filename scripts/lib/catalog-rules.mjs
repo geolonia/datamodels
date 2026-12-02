@@ -73,17 +73,34 @@ export function nestedKeyProblems(model, terms) {
     for (const part of ref.slice(1).split('/').filter(Boolean)) node = node?.[decodeURIComponent(part).replace(/~1/g, '/').replace(/~0/g, '~')];
     return node;
   };
-  const isUri = (s) => s?.format === 'uri' || s?.items?.format === 'uri';
+  // A URI value or a list of URIs, also through allOf/anyOf/oneOf and "#" pointers (a URI in any branch is enough).
+  const uriOf = new Map(); // schema node -> boolean (false while being looked at, which also ends a cycle)
+  const isUri = (s) => {
+    if (!isObject(s)) return false;
+    if (uriOf.has(s)) return uriOf.get(s);
+    uriOf.set(s, false);
+    const yes = s.format === 'uri' || (isObject(s.items) && isUri(s.items)) || (s.$ref !== undefined && isUri(local(s.$ref)))
+      || ['allOf', 'anyOf', 'oneOf'].some((k) => Array.isArray(s[k]) && s[k].some((sub) => isUri(sub)));
+    uriOf.set(s, yes);
+    return yes;
+  };
   const keys = new Map(); // path of a nested key -> { iri, hasXiri }
-  const walk = (node, path, seen = new Set()) => {
-    if (!isObject(node) || seen.has(node)) return;
-    seen = new Set(seen).add(node);
+  // Each schema node is walked once per data path: a schema that reaches the same node through many
+  // allOf/$ref branches is not expanded again and again (a cycle reaches it at the same path too).
+  const visited = new Map(); // schema node -> Set of paths
+  // `stack`: the nodes on the way here, so a recursive schema (a key whose value refers back) ends.
+  const walk = (node, path, stack = new Set()) => {
+    if (!isObject(node) || stack.has(node)) return;
+    const paths = visited.get(node) ?? visited.set(node, new Set()).get(node);
+    if (paths.has(path)) return;
+    paths.add(path);
+    stack = new Set(stack).add(node);
     // Another schema of the catalog is a value type, checked as that model's attributes; a pointer inside this file is followed.
-    if (node.$ref !== undefined) walk(local(node.$ref), path, seen);
-    for (const k of ['allOf', 'anyOf', 'oneOf']) if (Array.isArray(node[k])) node[k].forEach((sub) => walk(sub, path, seen));
-    for (const k of ['if', 'then', 'else', 'not']) walk(node[k], path, seen);
-    if (isObject(node.items)) walk(node.items, `${path}[]`, seen);
-    for (const arr of [node.prefixItems, Array.isArray(node.items) ? node.items : undefined]) if (Array.isArray(arr)) arr.forEach((sub, i) => walk(sub, `${path}[${i}]`, seen));
+    if (node.$ref !== undefined) walk(local(node.$ref), path, stack);
+    for (const k of ['allOf', 'anyOf', 'oneOf']) if (Array.isArray(node[k])) node[k].forEach((sub) => walk(sub, path, stack));
+    for (const k of ['if', 'then', 'else', 'not']) walk(node[k], path, stack);
+    if (isObject(node.items)) walk(node.items, `${path}[]`, stack);
+    for (const arr of [node.prefixItems, Array.isArray(node.items) ? node.items : undefined]) if (Array.isArray(arr)) arr.forEach((sub, i) => walk(sub, `${path}[${i}]`, stack));
     if (!isObject(node.properties)) return;
     for (const [key, sub] of Object.entries(node.properties)) {
       const at = `${path}.${key}`;
@@ -99,7 +116,7 @@ export function nestedKeyProblems(model, terms) {
         }
         if (isUri(sub) && all[key]?.['@type'] !== '@id') out.push(`${at}: the value is a URI, but the term ${key} has no "@type": "@id"`);
       }
-      walk(sub, at, seen);
+      walk(sub, at, stack);
     }
   };
   for (const [name, prop] of attributesOf(model)) {
