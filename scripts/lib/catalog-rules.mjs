@@ -73,15 +73,25 @@ export function nestedKeyProblems(model, terms) {
     for (const part of ref.slice(1).split('/').filter(Boolean)) node = node?.[decodeURIComponent(part).replace(/~1/g, '/').replace(/~0/g, '~')];
     return node;
   };
-  // A URI value or a list of URIs, also through allOf/anyOf/oneOf and "#" pointers (a URI in any branch is enough).
-  const uriOf = new Map(); // schema node -> boolean (false while being looked at, which also ends a cycle)
-  const isUri = (s) => {
-    if (!isObject(s)) return false;
-    if (uriOf.has(s)) return uriOf.get(s);
-    uriOf.set(s, false);
-    const yes = s.format === 'uri' || (isObject(s.items) && isUri(s.items)) || (s.$ref !== undefined && isUri(local(s.$ref)))
-      || ['allOf', 'anyOf', 'oneOf'].some((k) => Array.isArray(s[k]) && s[k].some((sub) => isUri(sub)));
-    uriOf.set(s, yes);
+  // Whether a "format": "uri" can be reached through items, allOf/anyOf/oneOf and "#" pointers: one search per
+  // key with its own visited set (linear, ends on cycles), and only the answer for the node asked about is kept.
+  const uriOf = new Map(); // schema node -> boolean
+  const isUri = (start) => {
+    if (!isObject(start)) return false;
+    if (uriOf.has(start)) return uriOf.get(start);
+    const visited = new Set();
+    const todo = [start];
+    let yes = false;
+    while (todo.length && !yes) {
+      const s = todo.pop();
+      if (!isObject(s) || visited.has(s)) continue;
+      visited.add(s);
+      if (s.format === 'uri' || uriOf.get(s) === true) { yes = true; break; }
+      if (isObject(s.items)) todo.push(s.items);
+      if (s.$ref !== undefined) todo.push(local(s.$ref));
+      for (const k of ['allOf', 'anyOf', 'oneOf']) if (Array.isArray(s[k])) todo.push(...s[k]);
+    }
+    uriOf.set(start, yes);
     return yes;
   };
   const keys = new Map(); // path of a nested key -> { iri, hasXiri }

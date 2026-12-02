@@ -63,6 +63,18 @@ test('a URI inside allOf/anyOf or behind a "#" pointer needs "@type": "@id" too'
   assert.deepEqual(nestedKeyProblems(model(obj({ ref: { allOf: [{ format: 'uri' }], 'x-iri': `${NS}ref` } })), terms), []);
 });
 
+test('the URI check does not depend on the order of the keys when references form a cycle', () => {
+  const defs = { A: { $ref: '#/$defs/B' }, B: { anyOf: [{ type: 'array', items: { $ref: '#/$defs/A' } }, { type: 'string', format: 'uri' }] } };
+  for (const order of [['plain', 'kind'], ['kind', 'plain']]) {
+    const props = { plain: { $ref: '#/$defs/B', 'x-iri': `${NS}plain` }, kind: { $ref: '#/$defs/A', 'x-iri': `${NS}kind` } };
+    const m = model(obj(Object.fromEntries(order.map((k) => [k, props[k]]))));
+    m.schema.$defs = structuredClone(defs);
+    const problems = nestedKeyProblems(m, terms).join('\n');
+    assert.match(problems, /attr\.plain: the value is a URI/, order.join());
+    assert.match(problems, /attr\.kind: the value is a URI/, order.join());
+  }
+});
+
 test('a schema reached through many allOf branches is walked once per path, and a recursive one ends', () => {
   const m = model({ $ref: '#/$defs/D25' });
   const defs = { D0: obj({ kind: { type: 'string' } }) };
