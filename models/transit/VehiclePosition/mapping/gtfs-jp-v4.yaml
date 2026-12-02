@@ -1,0 +1,34 @@
+# Correspondence between VehiclePosition and the VehiclePosition message of
+# GTFS Realtime in GTFS-JP version 4.0, Part 2 (MLIT, 2026-03-19).
+# `to` names the field path inside FeedEntity.vehicle; each note gives the GTFS-JP level.
+standard:
+  name:
+    ja: 公共交通運行情報標準データ仕様（GTFS-JP）第4.0版（国土交通省、2026年3月）第2部 GTFS Realtime 日本標準仕様書 VehiclePosition
+    en: "GTFS-JP, the public transport data standard, version 4.0 (MLIT, March 2026), Part 2 (GTFS Realtime): VehiclePosition"
+  url: https://www.mlit.go.jp/commmmons/document/007/
+  license:
+    ja: "公共データ利用規約（第1.0版）（PDL1.0、CC BY 4.0 と互換）。国土交通省ウェブサイトの利用規約による。元の GTFS Realtime Reference と gtfs-realtime.proto は Apache-2.0"
+    en: "Public Data License 1.0 (PDL1.0, compatible with CC BY 4.0), under the terms of use of the MLIT website. The GTFS Realtime Reference and gtfs-realtime.proto it builds on are Apache-2.0"
+  note:
+    ja: "このモデルの元になった仕様（仕様書 PDF 131 ページ）。FeedHeader の gtfs_realtime_version は 2.0、incrementality は FULL_DATASET（どちらも [JP]）。値は protobuf の proto3 JSON 表現の名前で、時刻は POSIX 時間を +09:00 の ISO 8601 にする。区分は仕様書の「区分」欄。出典：公共交通運行情報標準データ仕様（GTFS-JP）第4.0版（国土交通省）を加工して作成。"
+    en: "The specification this model was designed from (spec PDF p. 131). FeedHeader gtfs_realtime_version is 2.0 and incrementality FULL_DATASET (both [JP]). Enumerations are their names, as in the proto3 JSON mapping; POSIX times become ISO 8601 date-times with +09:00. Levels are the spec's 区分 column. Source: 公共交通運行情報標準データ仕様（GTFS-JP）第4.0版 (MLIT), edited."
+fields:
+  trip: { to: trip.trip_id, note: { ja: "条件付必須 [JP]（国際仕様では任意）：臨時便などで trip_id が分からない場合を除き必須。TripDescriptor を入れるなら trip_id は必須 [JP]。Trip の id にする", en: "conditionally required [JP] (optional internationally): required unless the trip_id cannot be known, as for an extra trip. When a TripDescriptor is sent, its trip_id is required [JP]. Becomes the id of a Trip" } }
+  route: { to: trip.route_id, note: { ja: "条件付必須：schedule_relationship が NEW なら必須。国際仕様では、trip_id の無いときも便を特定するために必須（GTFS-JP は TripDescriptor に trip_id を必須にするので、trip_id の無い臨時便は trip 自体を省く）。Route の id にする", en: "conditionally required: required when schedule_relationship is NEW. Internationally also required to identify the trip when trip_id is missing (GTFS-JP requires trip_id in a TripDescriptor, so an extra trip without trip_id leaves out the trip). Becomes the id of a Route" } }
+  tripStartDate: { to: trip.start_date, note: { ja: "条件付必須：24 時間を超える便、翌日の便と重なるほど遅れた便、frequencies.txt の便で必須。YYYYMMDD を YYYY-MM-DD にする", en: "conditionally required: for trips longer than 24 hours, trips delayed into the next day's trip, and trips in frequencies.txt. YYYYMMDD becomes YYYY-MM-DD" } }
+  tripStartTime: { to: trip.start_time, note: { ja: "条件付必須：frequencies.txt の便で必須", en: "conditionally required: for trips in frequencies.txt" } }
+  scheduleRelationship: { to: trip.schedule_relationship, note: { ja: "任意。ADDED は国際仕様で非推奨、REPLACEMENT、NEW、DELETED は実験的。Google の対応は SCHEDULED、ADDED、UNSCHEDULED、CANCELED", en: "optional. ADDED is deprecated internationally; REPLACEMENT, NEW and DELETED are experimental. Google supports SCHEDULED, ADDED, UNSCHEDULED and CANCELED" } }
+  vehicleId: { to: vehicle.id, note: { ja: "任意（Google の表示には必須）。エンティティの id に使う", en: "optional (required for display in Google). Used in the entity id" } }
+  vehicleLabel: { to: vehicle.label, note: { ja: "任意", en: "optional" } }
+  licensePlate: { to: vehicle.license_plate, note: { ja: "任意", en: "optional" } }
+  location: { to: "position.longitude, position.latitude", note: { ja: "条件付必須 [JP]（国際仕様では任意）：位置が分からない場合を除き必須", en: "conditionally required [JP] (optional internationally): required unless the position is unknown" } }
+  bearing: { to: position.bearing, note: { ja: "任意", en: "optional" } }
+  odometer: { to: position.odometer, note: { ja: "任意。メートル", en: "optional; metres" } }
+  speed: { to: position.speed, note: { ja: "任意。m/s（km/h ではない）", en: "optional; m/s (not km/h)" } }
+  currentStopSequence: { to: current_stop_sequence, note: { ja: "条件付必須 [JP]（国際仕様では任意）：trip_id が分かるなら必須。IN_TRANSIT_TO と INCOMING_AT では次に止まる停留所、STOPPED_AT では止まっている停留所", en: "conditionally required [JP] (optional internationally): required when the trip_id is known. The next stop for IN_TRANSIT_TO and INCOMING_AT, the stop itself for STOPPED_AT" } }
+  stop: { to: stop_id, note: { ja: "任意。Stop の id にする", en: "optional. Becomes the id of a Stop" } }
+  currentStatus: { to: current_status, note: { ja: "任意。無いときは IN_TRANSIT_TO。出発前と終点到着後は STOPPED_AT が望ましい [JP]", en: "optional; IN_TRANSIT_TO when not given. STOPPED_AT before departure and after arrival at the last stop is recommended [JP]" } }
+  timestamp: { to: timestamp, note: { ja: "必須 [JP]（国際仕様では任意）。位置を測った時刻で、FeedHeader.timestamp ではない。正規化形式では、location などの測った値の observedAt にもする", en: "required [JP] (optional internationally). When the position was measured, not FeedHeader.timestamp. In normalized form also the observedAt of location and the other measured values" } }
+  congestionLevel: { to: congestion_level, note: { ja: "任意", en: "optional" } }
+  occupancyStatus: { to: occupancy_status, note: { ja: "任意（実験的）", en: "optional (experimental)" } }
+  occupancyPercentage: { to: occupancy_percentage, note: { ja: "任意（実験的）", en: "optional (experimental)" } }

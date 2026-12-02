@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://datamodels.jp/schema/transit/Trip/v1.0.0.json",
+  "$id": "https://datamodels.jp/schema/transit/Trip/v1.1.0.json",
   "title": "Trip",
   "description": "One row of trips.txt of a GTFS-JP feed (version 4.0): one run of a vehicle along a route that riders can ride through, on the days of one service (serviceId). Its times at each stop are StopTime entities",
-  "x-version": "1.0.0",
+  "x-version": "1.1.0",
   "x-license-url": "https://datamodels.jp/LICENSE-CONTENT",
   "x-model-tags": "transit, GTFS, GTFS-JP, trip, Japan",
   "x-derived-from": "https://www.mlit.go.jp/commmmons/document/007/",

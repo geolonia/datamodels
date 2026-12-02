@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://datamodels.jp/schema/transit/Shape/v1.0.0.json",
+  "$id": "https://datamodels.jp/schema/transit/Shape/v1.1.0.json",
   "title": "Shape",
   "description": "The path vehicles take on a trip, from shapes.txt of a GTFS-JP feed (version 4.0): all rows of one shape_id, in the order of shape_pt_sequence, as one GeoJSON LineString",
-  "x-version": "1.0.0",
+  "x-version": "1.1.0",
   "x-license-url": "https://datamodels.jp/LICENSE-CONTENT",
   "x-model-tags": "transit, GTFS, GTFS-JP, shape, path, Japan",
   "x-derived-from": "https://www.mlit.go.jp/commmmons/document/007/",

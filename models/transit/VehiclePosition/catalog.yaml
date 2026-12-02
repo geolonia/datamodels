@@ -1,0 +1,70 @@
+title:
+  ja: "車両の位置"
+  en: "Vehicle position"
+description:
+  ja: "GTFS Realtime の VehiclePosition にあたる、1 台の車両のいまの位置です。運行している便、その便での停留所、位置を測った時刻を持ち、フィードを取得するたびに同じエンティティを更新します。"
+  en: "Where one vehicle is now, from a GTFS Realtime VehiclePosition: the trip it runs, its stop on that trip and when the position was measured, updated in place each time the feed is fetched."
+status: draft
+tags:
+  - transit
+  - gtfs
+  - gtfs-jp
+  - gtfs-realtime
+attributes:
+  trip:
+    ja: "車両が運行している便（trip.trip_id）。臨時便などで trip_id が分からない場合を除き必須です。"
+    en: "The trip the vehicle runs (trip.trip_id); required unless the trip_id cannot be known, as for an extra trip"
+  route:
+    ja: "便のルート（trip.route_id）。trip_id の無い臨時便で役に立ちます。"
+    en: "The route of the trip (trip.route_id); useful for an extra trip without a trip_id"
+  tripStartDate:
+    ja: "この便の運行日（trip.start_date）。GTFS の YYYYMMDD を YYYY-MM-DD にしたものです。"
+    en: "Service day of this run of the trip (trip.start_date), the GTFS YYYYMMDD written as YYYY-MM-DD"
+  tripStartTime:
+    ja: "この便の始発時刻（trip.start_time、HH:MM:SS、24:00:00 以降も可）。frequencies.txt で決めた便で使います。"
+    en: "Start time of this run of the trip (trip.start_time, HH:MM:SS, 24:00:00 or later allowed); used for trips defined in frequencies.txt"
+  scheduleRelationship:
+    ja: "時刻表との関係（trip.schedule_relationship）：SCHEDULED 時刻表どおり、ADDED 臨時便（非推奨）、UNSCHEDULED 時刻表なしの運行、CANCELED 運休、REPLACEMENT 置き換え、DUPLICATED 時刻表の便を別の時刻で増発、DELETED 削除、NEW 時刻表に無い便"
+    en: "How the run relates to the timetable (trip.schedule_relationship): SCHEDULED as in the timetable, ADDED an extra trip (deprecated), UNSCHEDULED running without a schedule, CANCELED, REPLACEMENT, DUPLICATED a copy of a scheduled trip at another time, DELETED, NEW a trip not in the timetable"
+  vehicleId:
+    ja: "車両の内部 ID（vehicle.id）。車両ごとに一意で変わりません。乗客には見せません。"
+    en: "Internal id of the vehicle (vehicle.id), unique and stable for the vehicle; not shown to riders"
+  vehicleLabel:
+    ja: "乗客が正しい車両を見分けるための表示（vehicle.label）"
+    en: "Label shown to riders so they can find the right vehicle (vehicle.label)"
+  licensePlate:
+    ja: "車両のナンバープレート（vehicle.license_plate）"
+    en: "Licence plate of the vehicle (vehicle.license_plate)"
+  location:
+    ja: "車両の位置（position.longitude と position.latitude、WGS84）。位置が分からない場合を除き必須です。"
+    en: "Position of the vehicle (position.longitude and position.latitude, WGS84); required unless the position is unknown"
+  bearing:
+    ja: "車両の向き。真北から時計回りの角度（度、position.bearing）"
+    en: "Direction the vehicle faces, in degrees clockwise from true north (position.bearing)"
+  odometer:
+    ja: "走行距離計の値（メートル、position.odometer）"
+    en: "Odometer reading in metres (position.odometer)"
+  speed:
+    ja: "速さ（メートル毎秒、position.speed）。km/h ではありません。"
+    en: "Speed in metres per second, not km/h (position.speed)"
+  currentStopSequence:
+    ja: "便の中での車両の停留所の stop_sequence（current_stop_sequence）。currentStatus が IN_TRANSIT_TO と INCOMING_AT のときは次に止まる停留所、STOPPED_AT のときは止まっている停留所です。trip があるときは必須です。"
+    en: "stop_sequence of the vehicle's stop on its trip (current_stop_sequence): the next stop when currentStatus is IN_TRANSIT_TO or INCOMING_AT, the stop it is at when STOPPED_AT; required with trip"
+  stop:
+    ja: "currentStopSequence の停留所（stop_id）"
+    en: "The stop at currentStopSequence (stop_id)"
+  currentStatus:
+    ja: "その停留所と車両の関係（current_status）：INCOMING_AT まもなく到着、STOPPED_AT 停車中、IN_TRANSIT_TO 向かっている途中。無いときは IN_TRANSIT_TO です。"
+    en: "Where the vehicle is relative to that stop (current_status): INCOMING_AT about to arrive, STOPPED_AT standing at it, IN_TRANSIT_TO on the way to it; IN_TRANSIT_TO when not given"
+  timestamp:
+    ja: "位置を測った時刻（timestamp）。フィード全体を作った時刻ではありません。POSIX 時間を ISO 8601 の日時にしたものです。"
+    en: "When the position was measured (timestamp), not when the feed was made; the POSIX time written as an ISO 8601 date-time"
+  congestionLevel:
+    ja: "車両の運行に影響する道路の混雑（congestion_level）"
+    en: "Road congestion that affects the vehicle (congestion_level)"
+  occupancyStatus:
+    ja: "車内の混雑（occupancy_status。GTFS Realtime では実験的ですが、国土交通省の混雑情報のガイドラインと Google が使っています）"
+    en: "How full the vehicle is (occupancy_status, experimental in GTFS Realtime; used by MLIT's congestion guideline and Google)"
+  occupancyPercentage:
+    ja: "定員に対する乗車率（%、occupancy_percentage。GTFS Realtime では実験的）。100 を超えることがあります。"
+    en: "Occupancy in percent of the vehicle's capacity (occupancy_percentage, experimental in GTFS Realtime); may exceed 100"

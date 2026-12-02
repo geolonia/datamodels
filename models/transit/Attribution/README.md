@@ -7,8 +7,8 @@ One row of attributions.txt of a GTFS-JP feed: an organisation that produced the
 GTFS-JP の関係組織（attributions.txt の 1 行）です。データの作成者、運行事業者、公共交通を担当する公的組織のどれか（いくつでも）に当たる組織を、フィード全体、または 1 つの事業者、ルート、便について表します。v3 の営業所（office_jp.txt）は、v4 ではこのファイルで表します。
 
 - Type IRI: `https://datamodels.jp/ns/transit/Attribution`
-- Context: `https://datamodels.jp/context/transit/v1.jsonld` (version alias), `https://datamodels.jp/context/transit/v1.0.0.jsonld` (exact)
-- Schema: `https://datamodels.jp/schema/transit/Attribution/v1.json` (version alias), `https://datamodels.jp/schema/transit/Attribution/v1.0.0.json` (exact)
+- Context: `https://datamodels.jp/context/transit/v1.jsonld` (version alias), `https://datamodels.jp/context/transit/v1.1.0.jsonld` (exact)
+- Schema: `https://datamodels.jp/schema/transit/Attribution/v1.json` (version alias), `https://datamodels.jp/schema/transit/Attribution/v1.1.0.json` (exact)
 - Page: https://datamodels.jp/models/transit/Attribution/
 
 Files follow the Smart Data Models layout: `schema.json`, `catalog.yaml` (Japanese and English descriptions), `examples/`, `mapping/`, `notes.yaml`, `ADOPTERS.yaml`. Writing examples: https://datamodels.jp/guide/rules#examples

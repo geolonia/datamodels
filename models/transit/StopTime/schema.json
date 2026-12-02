@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://datamodels.jp/schema/transit/StopTime/v1.0.0.json",
+  "$id": "https://datamodels.jp/schema/transit/StopTime/v1.1.0.json",
   "title": "StopTime",
   "description": "One row of stop_times.txt of a GTFS-JP feed (version 4.0): when one trip arrives at and departs from one stop, and whether riders may board and alight there. Times are GTFS times of the service day and may be 24:00:00 or later",
-  "x-version": "1.0.0",
+  "x-version": "1.1.0",
   "x-license-url": "https://datamodels.jp/LICENSE-CONTENT",
   "x-model-tags": "transit, GTFS, GTFS-JP, stop time, timetable, Japan",
   "x-derived-from": "https://www.mlit.go.jp/commmmons/document/007/",

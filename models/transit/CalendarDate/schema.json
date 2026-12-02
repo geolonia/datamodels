@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://datamodels.jp/schema/transit/CalendarDate/v1.0.0.json",
+  "$id": "https://datamodels.jp/schema/transit/CalendarDate/v1.1.0.json",
   "title": "CalendarDate",
   "description": "One row of calendar_dates.txt of a GTFS-JP feed (version 4.0): a day on which a service runs although its calendar says it does not, or does not run although it says it does, such as a public holiday",
-  "x-version": "1.0.0",
+  "x-version": "1.1.0",
   "x-license-url": "https://datamodels.jp/LICENSE-CONTENT",
   "x-model-tags": "transit, GTFS, GTFS-JP, calendar, holiday, Japan",
   "x-derived-from": "https://www.mlit.go.jp/commmmons/document/007/",

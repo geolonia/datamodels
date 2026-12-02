@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://datamodels.jp/schema/transit/FareAttribute/v1.0.0.json",
+  "$id": "https://datamodels.jp/schema/transit/FareAttribute/v1.1.0.json",
   "title": "FareAttribute",
   "description": "One row of fare_attributes.txt of a GTFS-JP feed (version 4.0, Fares V1): one fare, with its price, when it is paid, how many transfers it allows and, as a Google extension that GTFS-JP recommends, the IC card fare",
-  "x-version": "1.0.0",
+  "x-version": "1.1.0",
   "x-license-url": "https://datamodels.jp/LICENSE-CONTENT",
   "x-model-tags": "transit, GTFS, GTFS-JP, fare, Japan",
   "x-derived-from": "https://www.mlit.go.jp/commmmons/document/007/",
