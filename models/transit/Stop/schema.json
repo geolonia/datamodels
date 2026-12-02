@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://datamodels.jp/schema/transit/Stop/v1.0.0.json",
+  "$id": "https://datamodels.jp/schema/transit/Stop/v1.1.0.json",
   "title": "Stop",
   "description": "One row of stops.txt of a GTFS-JP feed (version 4.0): a platform or pole where riders board (locationType 0), a station or the point that groups the poles of a stop (1), an entrance (2), a node inside a station (3) or a boarding area (4). Names carry the kana reading (ja-Hrkt) from translations.txt",
-  "x-version": "1.0.0",
+  "x-version": "1.1.0",
   "x-license-url": "https://datamodels.jp/LICENSE-CONTENT",
   "x-model-tags": "transit, GTFS, GTFS-JP, stop, bus stop, station, Japan",
   "x-derived-from": "https://www.mlit.go.jp/commmmons/document/007/",

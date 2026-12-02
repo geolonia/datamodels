@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://datamodels.jp/schema/transit/Transfer/v1.0.0.json",
+  "$id": "https://datamodels.jp/schema/transit/Transfer/v1.1.0.json",
   "title": "Transfer",
   "description": "One row of transfers.txt of a GTFS-JP feed (version 4.0): a rule for changing between stops, routes or trips, such as a recommended or timed transfer point, a minimum transfer time, no transfer, or staying on the same vehicle",
-  "x-version": "1.0.0",
+  "x-version": "1.1.0",
   "x-license-url": "https://datamodels.jp/LICENSE-CONTENT",
   "x-model-tags": "transit, GTFS, GTFS-JP, transfer, Japan",
   "x-derived-from": "https://www.mlit.go.jp/commmmons/document/007/",

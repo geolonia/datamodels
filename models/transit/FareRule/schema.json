@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://datamodels.jp/schema/transit/FareRule/v1.0.0.json",
+  "$id": "https://datamodels.jp/schema/transit/FareRule/v1.1.0.json",
   "title": "FareRule",
   "description": "One row of fare_rules.txt of a GTFS-JP feed (version 4.0, Fares V1): which fare applies to a route, to a trip from one fare zone to another, or to a trip through a zone",
-  "x-version": "1.0.0",
+  "x-version": "1.1.0",
   "x-license-url": "https://datamodels.jp/LICENSE-CONTENT",
   "x-model-tags": "transit, GTFS, GTFS-JP, fare, Japan",
   "x-derived-from": "https://www.mlit.go.jp/commmmons/document/007/",

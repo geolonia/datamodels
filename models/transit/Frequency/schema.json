@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://datamodels.jp/schema/transit/Frequency/v1.0.0.json",
+  "$id": "https://datamodels.jp/schema/transit/Frequency/v1.1.0.json",
   "title": "Frequency",
   "description": "One row of frequencies.txt of a GTFS-JP feed (version 4.0): a trip that repeats at a fixed interval between a start and an end time, either without a fixed timetable or on a timetable built from the interval",
-  "x-version": "1.0.0",
+  "x-version": "1.1.0",
   "x-license-url": "https://datamodels.jp/LICENSE-CONTENT",
   "x-model-tags": "transit, GTFS, GTFS-JP, frequency, headway, Japan",
   "x-derived-from": "https://www.mlit.go.jp/commmmons/document/007/",

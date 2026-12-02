@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://datamodels.jp/schema/transit/FeedInfo/v1.0.0.json",
+  "$id": "https://datamodels.jp/schema/transit/FeedInfo/v1.1.0.json",
   "title": "FeedInfo",
   "description": "The dataset (feed) as a whole: who publishes it, its language, the days it is valid for and its version, from feed_info.txt of a GTFS-JP feed (version 4.0). Its feedKey is the part every entity id of the feed carries",
-  "x-version": "1.0.0",
+  "x-version": "1.1.0",
   "x-license-url": "https://datamodels.jp/LICENSE-CONTENT",
   "x-model-tags": "transit, GTFS, GTFS-JP, feed, Japan",
   "x-derived-from": "https://www.mlit.go.jp/commmmons/document/007/",

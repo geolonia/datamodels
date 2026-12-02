@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://datamodels.jp/schema/transit/Calendar/v1.0.0.json",
+  "$id": "https://datamodels.jp/schema/transit/Calendar/v1.1.0.json",
   "title": "Calendar",
   "description": "One row of calendar.txt of a GTFS-JP feed (version 4.0): a service (運行区分, such as weekdays) with the days of the week it runs and the first and last day of its dates. calendar_dates.txt adds exceptions (CalendarDate)",
-  "x-version": "1.0.0",
+  "x-version": "1.1.0",
   "x-license-url": "https://datamodels.jp/LICENSE-CONTENT",
   "x-model-tags": "transit, GTFS, GTFS-JP, calendar, service, Japan",
   "x-derived-from": "https://www.mlit.go.jp/commmmons/document/007/",

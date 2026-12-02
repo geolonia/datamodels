@@ -13,4 +13,6 @@ notes:
     en: "Upstream considered (2026-12-01): many GTFS data models exist, but each has problems and for none is it clear that it is maintained. Smart Data Models GtfsFrequency has every field of frequencies.txt, but its time pattern rejects H:MM:SS and 48:00:00 and later (checked at commit 81a052c; no adopters). Linked GTFS gtfs:Frequency has a namespace that no longer resolves and has not changed since 2016. None is built on; this type is the catalog's own."
   - ja: "ドラフト（draft）です。分野の名前 transit と名前空間 https://datamodels.jp/ns/transit/ 、id の決め方、言語ごとの名前の扱いは、2026-12-01 に決めました（#358）。"
     en: "Draft. The subject name transit, the namespace https://datamodels.jp/ns/transit/, the id rule and names per language were decided on 2026-12-01 (#358)."
+  - ja: "名前の衝突（2026-12-02）：startTime は間隔運行の期間の始まりです。GTFS Realtime の trip.start_time（便の始発時刻）は意味が違うので、VehiclePosition（と予定している TripUpdate）では tripStartTime という別の名前と IRI にしました（#375 の D10）。"
+    en: "Name clash (2026-12-02): startTime is the start of a headway period. GTFS Realtime's trip.start_time (the start time of one run of a trip) means something else, so VehiclePosition (and the planned TripUpdate) use a separate name and IRI, tripStartTime (#375 D10)."
 license: CC0 1.0 (machine-readable files), CC BY 4.0 (prose); see /LICENSE-CONTENT.md
