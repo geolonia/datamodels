@@ -5,7 +5,7 @@
 // this catalog asks for.
 import { readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
-import { attributesOf, resolveContextTerms, CORE_TERMS, isCatalogIri, externalParentProblem, BASE_URL } from './models.mjs';
+import { attributesOf, resolveContextTerms, expandTerm, CORE_TERMS, CORE_CONTEXT_TERMS, isCatalogIri, externalParentProblem, BASE_URL } from './models.mjs';
 import { resolveContextDocument, listReleases } from './releases.mjs';
 import { extensionProblems } from './extensions.mjs';
 import { DATA_KEYWORDS, SCHEMA_MAPS } from './file-limits.mjs';
@@ -48,6 +48,43 @@ export function schemaRefProblems(schema) {
   return out;
 }
 
+/**
+ * The keys of the JSON objects inside an attribute's value (a route's stops, a
+ * stop time update's arrival) are terms of the subject's @context as well, and
+ * each schema property says the IRI it expands to in x-iri, as an attribute does
+ * (#380): otherwise JSON-LD expands the key into the NGSI-LD default context
+ * (https://uri.etsi.org/ngsi-ld/default-context/<key>). The toolkit checks the
+ * attributes only. A key whose value is a URI is an id: its term has
+ * "@type": "@id". Not looked into: GeoProperty values (GeoJSON, from the core
+ * context), JsonProperty values (opaque by definition) and $ref values (a
+ * catalog value type, whose keys are checked as that model's attributes).
+ * `terms`: the subject's resolved term definitions. Returns one message per problem.
+ */
+export function nestedKeyProblems(model, terms) {
+  const out = [];
+  const all = { ...CORE_CONTEXT_TERMS, ...terms };
+  const walk = (node, path) => {
+    if (!isObject(node) || node.$ref !== undefined) return;
+    for (const k of ['allOf', 'anyOf', 'oneOf']) if (Array.isArray(node[k])) node[k].forEach((sub) => walk(sub, path));
+    if (isObject(node.items)) walk(node.items, `${path}[]`);
+    if (!isObject(node.properties)) return;
+    for (const [key, sub] of Object.entries(node.properties)) {
+      const at = `${path}.${key}`;
+      const iri = expandTerm(key, all);
+      if (iri === undefined) out.push(`${at}: the key ${key} is not a term of the @context`);
+      else if (sub?.['x-iri'] === undefined) out.push(`${at}: no x-iri (the @context expands it to ${iri})`);
+      else if (sub['x-iri'] !== iri) out.push(`${at}: x-iri is ${sub['x-iri']}, but the @context expands ${key} to ${iri}`);
+      if (iri !== undefined && sub?.format === 'uri' && all[key]?.['@type'] !== '@id') out.push(`${at}: the value is a URI, but the term ${key} has no "@type": "@id"`);
+      walk(sub, at);
+    }
+  };
+  for (const [name, prop] of attributesOf(model)) {
+    if (['GeoProperty', 'JsonProperty'].includes(prop?.['x-ngsi']?.type)) continue;
+    walk(prop, name);
+  }
+  return out;
+}
+
 /** The problems of the catalog's own rules, as "models/<subject>/...: <problem>" lines. */
 export async function catalogRuleProblems(subjects) {
   const out = [];
@@ -87,6 +124,8 @@ export async function catalogRuleProblems(subjects) {
       // Another vocabulary's class only from the known namespaces: a typo in its IRI cannot be checked by fetching it.
       const parent = schema['x-subclass-of'];
       if (typeof parent === 'string' && !isCatalogIri(parent)) { const p = externalParentProblem(parent); if (p) fail(`${mwhere}/schema.json`, `x-subclass-of ${parent} ${p}`); }
+      // The keys inside attribute values expand into the subject's vocabulary too (#380).
+      if (model.kind === 'entity') for (const msg of nestedKeyProblems(model, ctxTerms)) fail(`${mwhere}/schema.json`, msg);
       for (const [name, prop] of attributesOf(model)) {
         // The catalog states the NGSI-LD type of every attribute; a node may leave Property out.
         if (model.kind === 'entity' && !prop?.['x-ngsi']?.type) fail(`${mwhere}/schema.json`, `${name}: missing x-ngsi.type`);

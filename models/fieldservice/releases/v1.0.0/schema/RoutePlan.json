@@ -158,27 +158,33 @@
         "properties": {
           "vehicle": {
             "type": "string",
-            "format": "uri"
+            "format": "uri",
+            "x-iri": "https://smartdatamodels.org/dataModel.Transportation/vehicle"
           },
           "crew": {
             "type": "string",
-            "format": "uri"
+            "format": "uri",
+            "x-iri": "https://datamodels.jp/ns/fieldservice/crew"
           },
           "start": {
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "x-iri": "https://datamodels.jp/ns/fieldservice/start"
           },
           "end": {
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "x-iri": "https://datamodels.jp/ns/fieldservice/end"
           },
           "distance": {
             "type": "number",
-            "minimum": 0
+            "minimum": 0,
+            "x-iri": "https://datamodels.jp/ns/fieldservice/distance"
           },
           "duration": {
             "type": "string",
-            "pattern": "^P(?!$)(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+(\\.\\d+)?S)?)?$"
+            "pattern": "^P(?!$)(\\d+D)?(T(?=\\d)(\\d+H)?(\\d+M)?(\\d+(\\.\\d+)?S)?)?$",
+            "x-iri": "https://datamodels.jp/ns/fieldservice/duration"
           },
           "load": {
             "type": "array",
@@ -186,7 +192,8 @@
               "type": "number",
               "minimum": 0
             },
-            "minItems": 1
+            "minItems": 1,
+            "x-iri": "https://datamodels.jp/ns/fieldservice/load"
           },
           "stops": {
             "type": "array",
@@ -205,11 +212,13 @@
                     "job",
                     "break",
                     "end"
-                  ]
+                  ],
+                  "x-iri": "https://datamodels.jp/ns/fieldservice/kind"
                 },
                 "request": {
                   "type": "string",
-                  "format": "uri"
+                  "format": "uri",
+                  "x-iri": "https://datamodels.jp/ns/fieldservice/request"
                 },
                 "position": {
                   "type": "array",
@@ -217,15 +226,18 @@
                   "maxItems": 2,
                   "items": {
                     "type": "number"
-                  }
+                  },
+                  "x-iri": "https://datamodels.jp/ns/fieldservice/position"
                 },
                 "arrival": {
                   "type": "string",
-                  "format": "date-time"
+                  "format": "date-time",
+                  "x-iri": "https://datamodels.jp/ns/fieldservice/arrival"
                 },
                 "departure": {
                   "type": "string",
-                  "format": "date-time"
+                  "format": "date-time",
+                  "x-iri": "https://datamodels.jp/ns/fieldservice/departure"
                 },
                 "load": {
                   "type": "array",
@@ -233,10 +245,12 @@
                     "type": "number",
                     "minimum": 0
                   },
-                  "minItems": 1
+                  "minItems": 1,
+                  "x-iri": "https://datamodels.jp/ns/fieldservice/load"
                 }
               }
-            }
+            },
+            "x-iri": "https://datamodels.jp/ns/fieldservice/stops"
           }
         }
       },

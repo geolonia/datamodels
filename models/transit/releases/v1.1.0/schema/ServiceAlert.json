@@ -47,12 +47,14 @@
           "start": {
             "type": "string",
             "format": "date-time",
-            "description": "Start of the period (start)"
+            "description": "Start of the period (start)",
+            "x-iri": "https://datamodels.jp/ns/transit/start"
           },
           "end": {
             "type": "string",
             "format": "date-time",
-            "description": "End of the period (end)"
+            "description": "End of the period (end)",
+            "x-iri": "https://datamodels.jp/ns/transit/end"
           }
         }
       },
@@ -73,12 +75,14 @@
           "agency": {
             "type": "string",
             "format": "uri",
-            "description": "An Agency id (agency_id)"
+            "description": "An Agency id (agency_id)",
+            "x-iri": "https://datamodels.jp/ns/transit/agency"
           },
           "route": {
             "type": "string",
             "format": "uri",
-            "description": "A Route id (route_id)"
+            "description": "A Route id (route_id)",
+            "x-iri": "https://datamodels.jp/ns/transit/route"
           },
           "routeType": {
             "type": "integer",
@@ -94,7 +98,8 @@
               11,
               12
             ],
-            "description": "A route type (route_type), as in Route"
+            "description": "A route type (route_type), as in Route",
+            "x-iri": "https://datamodels.jp/ns/transit/routeType"
           },
           "directionId": {
             "type": "integer",
@@ -102,27 +107,32 @@
               0,
               1
             ],
-            "description": "A direction of the route (direction_id, experimental in GTFS Realtime); needs route"
+            "description": "A direction of the route (direction_id, experimental in GTFS Realtime); needs route",
+            "x-iri": "https://datamodels.jp/ns/transit/directionId"
           },
           "trip": {
             "type": "string",
             "format": "uri",
-            "description": "A Trip id (trip.trip_id)"
+            "description": "A Trip id (trip.trip_id)",
+            "x-iri": "https://datamodels.jp/ns/transit/trip"
           },
           "tripStartDate": {
             "type": "string",
             "format": "date",
-            "description": "Service day of the trip run (trip.start_date)"
+            "description": "Service day of the trip run (trip.start_date)",
+            "x-iri": "https://datamodels.jp/ns/transit/tripStartDate"
           },
           "tripStartTime": {
             "type": "string",
             "pattern": "^([0-9]{1,2}):[0-5][0-9]:[0-5][0-9]$",
-            "description": "Start time of the trip run (trip.start_time)"
+            "description": "Start time of the trip run (trip.start_time)",
+            "x-iri": "https://datamodels.jp/ns/transit/tripStartTime"
           },
           "stop": {
             "type": "string",
             "format": "uri",
-            "description": "A Stop id (stop_id)"
+            "description": "A Stop id (stop_id)",
+            "x-iri": "https://datamodels.jp/ns/transit/stop"
           }
         },
         "dependentRequired": {

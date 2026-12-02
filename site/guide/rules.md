@@ -40,6 +40,7 @@ description: カタログに載せるモデル、このカタログのモデル�
 - 上流の属性の意味や型は変えません。必要なら新しい属性を足します。
 - 状態の属性（`progress`、`openingStatus`、`restrictionStatus` など）の値の一覧は決まっています。合う値がないときは状態の属性を省き、`statusLabel` に元の呼び方を書きます（そのとき `statusLabel` は必須）。近い値に無理に当てはめないでください。
 - NGSI-LD core context の予約語は再定義しません。`status`、`description`、`location`、`createdAt`、`modifiedAt`、`observedAt` などです。CI が弾きます。`status` が要るときは `incidentStatus` のように名前を変えます。
+- 属性の値の中の JSON オブジェクトのキー（RoutePlan の `routes` の `stops` など）も、分野の @context の語にします。スキーマのそのプロパティには、属性と同じく `x-iri` を書きます。語にしないと、JSON-LD でキーが NGSI-LD のデフォルトコンテキスト（`https://uri.etsi.org/ngsi-ld/default-context/`）に展開されます。値が ID（URI）のキーは `"@type": "@id"` にします。CI が確かめます。中身を意味づけない値は JsonProperty にします（Decision の `answers` など）。
 - モデルは分野でまとめ、地域名・顧客名・案件名ではまとめません。
 - 共通の構造は [common](/models/common/) の値型を使います。住所は [JapaneseAddress](/models/common/JapaneseAddress/)、`location` などの位置は [Geometry](/models/common/Geometry/)、連絡先は [ContactPoint](/models/common/ContactPoint/)、利用できる時間は [OpeningHours](/models/common/OpeningHours/) です。使えるジオメトリを絞るときは `$ref` の横で制約します（DesignatedShelter は点だけ）。`$ref` は、`https://datamodels.jp/schema/` で始まる絶対 URL か、`#` で始まる同じファイルの中への参照にします。相対パスやほかのサイトを指すと、CI が失敗します。
 - 既にある型に名前だけ合わせたいときは、別名（`x-alias-of`）を使います。属性も必須項目も同じです。
