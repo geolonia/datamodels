@@ -73,7 +73,7 @@ export function nestedKeyProblems(model, terms) {
     for (const part of ref.slice(1).split('/').filter(Boolean)) node = node?.[decodeURIComponent(part).replace(/~1/g, '/').replace(/~0/g, '~')];
     return node;
   };
-  // Whether a "format": "uri" can be reached through items, allOf/anyOf/oneOf and "#" pointers: one search per
+  // Whether a "format": "uri" can be reached through items, prefixItems, allOf/anyOf/oneOf and "#" pointers: one search per
   // key with its own visited set (linear, ends on cycles), and only the answer for the node asked about is kept.
   const uriOf = new Map(); // schema node -> boolean
   const isUri = (start) => {
@@ -88,6 +88,7 @@ export function nestedKeyProblems(model, terms) {
       visited.add(s);
       if (s.format === 'uri' || uriOf.get(s) === true) { yes = true; break; }
       if (isObject(s.items)) todo.push(s.items);
+      for (const arr of [s.prefixItems, Array.isArray(s.items) ? s.items : undefined]) if (Array.isArray(arr)) todo.push(...arr);
       if (s.$ref !== undefined) todo.push(local(s.$ref));
       for (const k of ['allOf', 'anyOf', 'oneOf']) if (Array.isArray(s[k])) todo.push(...s[k]);
     }

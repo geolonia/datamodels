@@ -63,6 +63,15 @@ test('a URI inside allOf/anyOf or behind a "#" pointer needs "@type": "@id" too'
   assert.deepEqual(nestedKeyProblems(model(obj({ ref: { allOf: [{ format: 'uri' }], 'x-iri': `${NS}ref` } })), terms), []);
 });
 
+test('a list of URIs in prefixItems or tuple-form items needs "@type": "@id" too', () => {
+  const problems = nestedKeyProblems(model(obj({
+    plain: { type: 'array', prefixItems: [{ type: 'string', format: 'uri' }], 'x-iri': `${NS}plain` },
+    kind: { type: 'array', items: [{ type: 'string' }, { type: 'string', format: 'uri' }], 'x-iri': `${NS}kind` },
+  })), terms).join('\n');
+  assert.match(problems, /attr\.plain: the value is a URI, but the term plain has no "@type": "@id"/);
+  assert.match(problems, /attr\.kind: the value is a URI, but the term kind has no "@type": "@id"/);
+});
+
 test('the URI check does not depend on the order of the keys when references form a cycle', () => {
   const defs = { A: { $ref: '#/$defs/B' }, B: { anyOf: [{ type: 'array', items: { $ref: '#/$defs/A' } }, { type: 'string', format: 'uri' }] } };
   for (const order of [['plain', 'kind'], ['kind', 'plain']]) {
