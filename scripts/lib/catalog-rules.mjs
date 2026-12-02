@@ -5,7 +5,7 @@
 // this catalog asks for.
 import { readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
-import { attributesOf, resolveContextTerms, CORE_TERMS, isCatalogIri, externalParentProblem, BASE_URL } from './models.mjs';
+import { attributesOf, resolveContextTerms, expandTerm, CORE_TERMS, CORE_CONTEXT_TERMS, isCatalogIri, externalParentProblem, BASE_URL } from './models.mjs';
 import { resolveContextDocument, listReleases } from './releases.mjs';
 import { extensionProblems } from './extensions.mjs';
 import { DATA_KEYWORDS, SCHEMA_MAPS } from './file-limits.mjs';
@@ -48,6 +48,96 @@ export function schemaRefProblems(schema) {
   return out;
 }
 
+/**
+ * The keys of the JSON objects inside an attribute's value (a route's stops, a
+ * stop time update's arrival) are terms of the subject's @context as well, and
+ * each schema property says the IRI it expands to in x-iri, as an attribute does
+ * (#380): otherwise JSON-LD expands the key into the NGSI-LD default context
+ * (https://uri.etsi.org/ngsi-ld/default-context/<key>). The toolkit checks the
+ * attributes only. A key whose value is a URI is an id: its term has
+ * "@type": "@id", and no key is a JSON-LD keyword (id, type). Not looked
+ * into: GeoProperty values (GeoJSON, from the core context), JsonProperty
+ * values (opaque by definition) and $refs to other catalog schemas (a value
+ * type, whose keys are checked as that model's attributes); a "#" pointer
+ * inside the schema is followed.
+ * `terms`: the subject's resolved term definitions. Returns one message per problem.
+ */
+export function nestedKeyProblems(model, terms) {
+  const out = [];
+  const all = { ...CORE_CONTEXT_TERMS, ...terms };
+  const root = model.schema;
+  // A "#/..." pointer inside the same schema, or undefined.
+  const local = (ref) => {
+    if (typeof ref !== 'string' || !ref.startsWith('#')) return undefined;
+    let node = root;
+    for (const part of ref.slice(1).split('/').filter(Boolean)) node = node?.[decodeURIComponent(part).replace(/~1/g, '/').replace(/~0/g, '~')];
+    return node;
+  };
+  // Whether a "format": "uri" can be reached through items, prefixItems, allOf/anyOf/oneOf and "#" pointers: one search per
+  // key with its own visited set (linear, ends on cycles), and only the answer for the node asked about is kept.
+  const uriOf = new Map(); // schema node -> boolean
+  const isUri = (start) => {
+    if (!isObject(start)) return false;
+    if (uriOf.has(start)) return uriOf.get(start);
+    const visited = new Set();
+    const todo = [start];
+    let yes = false;
+    while (todo.length && !yes) {
+      const s = todo.pop();
+      if (!isObject(s) || visited.has(s)) continue;
+      visited.add(s);
+      if (s.format === 'uri' || uriOf.get(s) === true) { yes = true; break; }
+      if (isObject(s.items)) todo.push(s.items);
+      for (const arr of [s.prefixItems, Array.isArray(s.items) ? s.items : undefined]) if (Array.isArray(arr)) todo.push(...arr);
+      if (s.$ref !== undefined) todo.push(local(s.$ref));
+      for (const k of ['allOf', 'anyOf', 'oneOf']) if (Array.isArray(s[k])) todo.push(...s[k]);
+    }
+    uriOf.set(start, yes);
+    return yes;
+  };
+  const keys = new Map(); // path of a nested key -> { iri, hasXiri }
+  // Each schema node is walked once per data path: a schema that reaches the same node through many
+  // allOf/$ref branches is not expanded again and again (a cycle reaches it at the same path too).
+  const visited = new Map(); // schema node -> Set of paths
+  // `stack`: the nodes on the way here, so a recursive schema (a key whose value refers back) ends.
+  const walk = (node, path, stack = new Set()) => {
+    if (!isObject(node) || stack.has(node)) return;
+    const paths = visited.get(node) ?? visited.set(node, new Set()).get(node);
+    if (paths.has(path)) return;
+    paths.add(path);
+    stack = new Set(stack).add(node);
+    // Another schema of the catalog is a value type, checked as that model's attributes; a pointer inside this file is followed.
+    if (node.$ref !== undefined) walk(local(node.$ref), path, stack);
+    for (const k of ['allOf', 'anyOf', 'oneOf']) if (Array.isArray(node[k])) node[k].forEach((sub) => walk(sub, path, stack));
+    for (const k of ['if', 'then', 'else', 'not']) walk(node[k], path, stack);
+    if (isObject(node.items)) walk(node.items, `${path}[]`, stack);
+    for (const arr of [node.prefixItems, Array.isArray(node.items) ? node.items : undefined]) if (Array.isArray(arr)) arr.forEach((sub, i) => walk(sub, `${path}[${i}]`, stack));
+    if (!isObject(node.properties)) return;
+    for (const [key, sub] of Object.entries(node.properties)) {
+      const at = `${path}.${key}`;
+      const iri = expandTerm(key, all);
+      if (iri === undefined) out.push(`${at}: the key ${key} is not a term of the @context`);
+      else if (iri.startsWith('@')) out.push(`${at}: the key ${key} is the JSON-LD keyword ${iri} and changes the structure of the value; rename it`);
+      else {
+        // A condition (if, allOf) may name the key again with only a const: the x-iri is on one of its places, not on each.
+        const seenKey = keys.get(at) ?? keys.set(at, { iri, hasXiri: false }).get(at);
+        if (sub?.['x-iri'] !== undefined) {
+          seenKey.hasXiri = true;
+          if (sub['x-iri'] !== iri) out.push(`${at}: x-iri is ${sub['x-iri']}, but the @context expands ${key} to ${iri}`);
+        }
+        if (isUri(sub) && all[key]?.['@type'] !== '@id') out.push(`${at}: the value is a URI, but the term ${key} has no "@type": "@id"`);
+      }
+      walk(sub, at, stack);
+    }
+  };
+  for (const [name, prop] of attributesOf(model)) {
+    if (['GeoProperty', 'JsonProperty'].includes(prop?.['x-ngsi']?.type)) continue;
+    walk(prop, name);
+  }
+  for (const [at, { iri, hasXiri }] of keys) if (!hasXiri) out.push(`${at}: no x-iri (the @context expands it to ${iri})`);
+  return [...new Set(out)];
+}
+
 /** The problems of the catalog's own rules, as "models/<subject>/...: <problem>" lines. */
 export async function catalogRuleProblems(subjects) {
   const out = [];
@@ -87,6 +177,8 @@ export async function catalogRuleProblems(subjects) {
       // Another vocabulary's class only from the known namespaces: a typo in its IRI cannot be checked by fetching it.
       const parent = schema['x-subclass-of'];
       if (typeof parent === 'string' && !isCatalogIri(parent)) { const p = externalParentProblem(parent); if (p) fail(`${mwhere}/schema.json`, `x-subclass-of ${parent} ${p}`); }
+      // The keys inside attribute values expand into the subject's vocabulary too (#380).
+      if (model.kind === 'entity') for (const msg of nestedKeyProblems(model, ctxTerms)) fail(`${mwhere}/schema.json`, msg);
       for (const [name, prop] of attributesOf(model)) {
         // The catalog states the NGSI-LD type of every attribute; a node may leave Property out.
         if (model.kind === 'entity' && !prop?.['x-ngsi']?.type) fail(`${mwhere}/schema.json`, `${name}: missing x-ngsi.type`);

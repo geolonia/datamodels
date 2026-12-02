@@ -130,6 +130,23 @@ test('an attribute missing from the context fails', () =>
   withMutatedModels((d) => editJson(join(d, 'transportation', 'context.jsonld'), (c) => { delete inlineTerms(c).roadName; }),
     /RoadRestriction: the attribute roadName is not in the @context/));
 
+// #380: the keys inside an attribute's value are terms too, each with its x-iri.
+test('a nested key missing from the context fails', () =>
+  withMutatedModels((d) => editJson(join(d, 'transit', 'context.jsonld'), (c) => { delete inlineTerms(c).uncertainty; }),
+    /transit\/TripUpdate\/schema\.json: stopTimeUpdates\[\]\.arrival\.uncertainty: the key uncertainty is not a term of the @context/));
+
+test('a nested key whose x-iri differs from its context expansion fails', () =>
+  withMutatedModels((d) => editJson(join(d, 'fieldservice', 'RoutePlan', 'schema.json'), (s) => { s.properties.routes.items.properties.stops.items.properties.kind['x-iri'] = 'https://example.org/kind'; }),
+    /RoutePlan\/schema\.json: routes\[\]\.stops\[\]\.kind: x-iri is https:\/\/example\.org\/kind, but the @context expands kind to https:\/\/datamodels\.jp\/ns\/fieldservice\/kind/));
+
+test('a nested key without x-iri fails', () =>
+  withMutatedModels((d) => editJson(join(d, 'fieldservice', 'ServiceRequest', 'schema.json'), (s) => { delete s.properties.scheduledWindow.properties.start['x-iri']; }),
+    /ServiceRequest\/schema\.json: scheduledWindow\.start: no x-iri/));
+
+test('a nested URI key whose term is not "@type": "@id" fails', () =>
+  withMutatedModels((d) => editJson(join(d, 'fieldservice', 'context.jsonld'), (c) => { inlineTerms(c).request = 'fs:request'; }),
+    /RoutePlan\/schema\.json: routes\[\]\.stops\[\]\.request: the value is a URI, but the term request has no "@type": "@id"/));
+
 test('a key-values example violating the schema fails', () =>
   withMutatedModels((d) => editJson(join(d, 'transportation', 'RoadRestriction', 'examples', 'example.json'), (e) => { e.restrictionStatus = '不明'; }),
     /example\.json: .*(enum|allowed values)/));

@@ -11,6 +11,7 @@
       "accepted": "fs:accepted",
       "alternative": "fs:alternative",
       "area": "fs:area",
+      "arrival": "fs:arrival",
       "assignedVehicle": {
         "@id": "fs:assignedVehicle",
         "@type": "@id"
@@ -22,10 +23,14 @@
         "@id": "fs:crew",
         "@type": "@id"
       },
+      "departure": "fs:departure",
       "depot": {
         "@id": "fs:depot",
         "@type": "@id"
       },
+      "distance": "fs:distance",
+      "duration": "fs:duration",
+      "end": "fs:end",
       "endDepot": {
         "@id": "fs:endDepot",
         "@type": "@id"
@@ -33,22 +38,37 @@
       "fee": "fs:fee",
       "fleetVehicleType": "https://smartdatamodels.org/dataModel.Transportation/fleetVehicleType",
       "flexibility": "fs:flexibility",
+      "item": {
+        "@id": "fs:item",
+        "@type": "@id"
+      },
       "keywords": "https://schema.org/keywords",
+      "kind": "fs:kind",
       "label": "http://www.w3.org/2000/01/rdf-schema#label",
       "lines": "fs:lines",
       "load": "fs:load",
       "localGovernmentCode": "https://datamodels.jp/ns/common/localGovernmentCode",
       "maxStops": "fs:maxStops",
       "maxWorkDuration": "fs:maxWorkDuration",
+      "name": "https://uri.etsi.org/ngsi-ld/name",
       "note": "fs:note",
       "planDate": "fs:planDate",
       "planStatus": "fs:planStatus",
       "planner": "fs:planner",
+      "position": {
+        "@id": "fs:position",
+        "@container": "@list"
+      },
       "preferredDate": "fs:preferredDate",
       "priceCurrency": "https://schema.org/priceCurrency",
       "priority": "https://datamodels.jp/ns/task/priority",
       "provider": {
         "@id": "https://schema.org/provider",
+        "@type": "@id"
+      },
+      "quantity": "fs:quantity",
+      "request": {
+        "@id": "fs:request",
         "@type": "@id"
       },
       "requestStatus": "fs:requestStatus",
@@ -75,7 +95,12 @@
       "sizeNote": "fs:sizeNote",
       "skills": "fs:skills",
       "source": "https://smart-data-models.github.io/data-models/terms.jsonld#/definitions/source",
+      "start": "fs:start",
       "statusLabel": "https://datamodels.jp/ns/task/statusLabel",
+      "stops": {
+        "@id": "fs:stops",
+        "@container": "@list"
+      },
       "task": {
         "@id": "fs:task",
         "@type": "@id"

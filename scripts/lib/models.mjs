@@ -13,8 +13,30 @@ export const NODE = await readNode(ROOT);
 export const BASE_URL = NODE.baseUrl;
 export const CORE_CONTEXT_URL = 'https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context-v1.8.jsonld';
 export const CORE_CONTEXT_FIXTURE = join(ROOT, 'test', 'fixtures', 'ngsi-ld-core-context-v1.8.jsonld');
+/** The term definitions of the pinned core context, its prefixes (ngsi-ld, geojson) included. */
+export const CORE_CONTEXT_TERMS = JSON.parse(readFileSync(CORE_CONTEXT_FIXTURE, 'utf8'))['@context'];
 /** Terms the pinned core context defines (location, description, ...): protected, and left to the broker. */
-export const CORE_TERMS = new Set(Object.keys(JSON.parse(readFileSync(CORE_CONTEXT_FIXTURE, 'utf8'))['@context']).filter((k) => !k.startsWith('@')));
+export const CORE_TERMS = new Set(Object.keys(CORE_CONTEXT_TERMS).filter((k) => !k.startsWith('@')));
+
+/**
+ * The IRI a term expands to with `terms` (term definitions, as resolveContextTerms
+ * returns them, the core context's included): its @id with a compact-IRI prefix
+ * replaced, or undefined when the term is not defined or maps to no IRI. One
+ * level of prefix only, as the catalog's contexts write them (fs:, transit:,
+ * schema:); a prefix that is itself a compact IRI is left as it is.
+ */
+export function expandTerm(term, terms) {
+  const def = terms[term];
+  let id = typeof def === 'string' ? def : def?.['@id'];
+  if (typeof id !== 'string') return undefined;
+  const m = /^([^:/]+):(?!\/\/)(.*)$/.exec(id);
+  if (m && m[1] !== term) {
+    const prefix = terms[m[1]];
+    const base = typeof prefix === 'string' ? prefix : prefix?.['@id'];
+    if (typeof base === 'string') id = base + m[2];
+  }
+  return id;
+}
 
 /** True when an IRI is in this catalog's namespace (a type the catalog must define). */
 export const isCatalogIri = (iri) => typeof iri === 'string' && iri.startsWith(`${BASE_URL}/ns/`);

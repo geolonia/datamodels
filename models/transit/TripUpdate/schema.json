@@ -145,12 +145,14 @@
           "stopSequence": {
             "type": "integer",
             "minimum": 0,
-            "description": "stop_sequence of the stop on the trip (stop_sequence), as in StopTime"
+            "description": "stop_sequence of the stop on the trip (stop_sequence), as in StopTime",
+            "x-iri": "https://datamodels.jp/ns/transit/stopSequence"
           },
           "stop": {
             "type": "string",
             "format": "uri",
-            "description": "The stop (stop_id): a Stop id; required for NEW and REPLACEMENT trips"
+            "description": "The stop (stop_id): a Stop id; required for NEW and REPLACEMENT trips",
+            "x-iri": "https://datamodels.jp/ns/transit/stop"
           },
           "arrival": {
             "type": "object",
@@ -159,29 +161,34 @@
             "properties": {
               "delay": {
                 "type": "integer",
-                "description": "Delay of the arrival in seconds (delay); negative when early. Exact seconds, not rounded"
+                "description": "Delay of the arrival in seconds (delay); negative when early. Exact seconds, not rounded",
+                "x-iri": "https://datamodels.jp/ns/transit/delay"
               },
               "time": {
                 "type": "string",
                 "format": "date-time",
-                "description": "Time of the arrival (time): the scheduled time plus delay, the POSIX time written as an ISO 8601 date-time"
+                "description": "Time of the arrival (time): the scheduled time plus delay, the POSIX time written as an ISO 8601 date-time",
+                "x-iri": "https://datamodels.jp/ns/transit/time"
               },
               "uncertainty": {
                 "type": "integer",
                 "minimum": 0,
-                "description": "Uncertainty in seconds (uncertainty): 0 for a stop already passed, positive for a prediction"
+                "description": "Uncertainty in seconds (uncertainty): 0 for a stop already passed, positive for a prediction",
+                "x-iri": "https://datamodels.jp/ns/transit/uncertainty"
               },
               "scheduledTime": {
                 "type": "string",
                 "format": "date-time",
-                "description": "Scheduled time (scheduled_time) for a trip not in the timetable as given: allowed only for NEW and REPLACEMENT trips"
+                "description": "Scheduled time (scheduled_time) for a trip not in the timetable as given: allowed only for NEW and REPLACEMENT trips",
+                "x-iri": "https://datamodels.jp/ns/transit/scheduledTime"
               }
             },
             "required": [
               "delay",
               "time",
               "uncertainty"
-            ]
+            ],
+            "x-iri": "https://datamodels.jp/ns/transit/arrival"
           },
           "departure": {
             "type": "object",
@@ -190,29 +197,34 @@
             "properties": {
               "delay": {
                 "type": "integer",
-                "description": "Delay of the departure in seconds (delay); negative when early. Exact seconds, not rounded"
+                "description": "Delay of the departure in seconds (delay); negative when early. Exact seconds, not rounded",
+                "x-iri": "https://datamodels.jp/ns/transit/delay"
               },
               "time": {
                 "type": "string",
                 "format": "date-time",
-                "description": "Time of the departure (time): the scheduled time plus delay, the POSIX time written as an ISO 8601 date-time"
+                "description": "Time of the departure (time): the scheduled time plus delay, the POSIX time written as an ISO 8601 date-time",
+                "x-iri": "https://datamodels.jp/ns/transit/time"
               },
               "uncertainty": {
                 "type": "integer",
                 "minimum": 0,
-                "description": "Uncertainty in seconds (uncertainty): 0 for a stop already passed, positive for a prediction"
+                "description": "Uncertainty in seconds (uncertainty): 0 for a stop already passed, positive for a prediction",
+                "x-iri": "https://datamodels.jp/ns/transit/uncertainty"
               },
               "scheduledTime": {
                 "type": "string",
                 "format": "date-time",
-                "description": "Scheduled time (scheduled_time) for a trip not in the timetable as given: allowed only for NEW and REPLACEMENT trips"
+                "description": "Scheduled time (scheduled_time) for a trip not in the timetable as given: allowed only for NEW and REPLACEMENT trips",
+                "x-iri": "https://datamodels.jp/ns/transit/scheduledTime"
               }
             },
             "required": [
               "delay",
               "time",
               "uncertainty"
-            ]
+            ],
+            "x-iri": "https://datamodels.jp/ns/transit/departure"
           },
           "stopScheduleRelationship": {
             "type": "string",
@@ -222,7 +234,8 @@
               "NO_DATA",
               "UNSCHEDULED"
             ],
-            "description": "How the stop relates to the timetable (schedule_relationship of StopTimeUpdate): SCHEDULED, SKIPPED the vehicle does not stop, NO_DATA no prediction, UNSCHEDULED for every stop of an UNSCHEDULED trip and only there; SCHEDULED when not given"
+            "description": "How the stop relates to the timetable (schedule_relationship of StopTimeUpdate): SCHEDULED, SKIPPED the vehicle does not stop, NO_DATA no prediction, UNSCHEDULED for every stop of an UNSCHEDULED trip and only there; SCHEDULED when not given",
+            "x-iri": "https://datamodels.jp/ns/transit/stopScheduleRelationship"
           }
         },
         "required": [

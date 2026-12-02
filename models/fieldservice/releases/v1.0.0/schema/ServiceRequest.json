@@ -134,15 +134,18 @@
         "properties": {
           "item": {
             "type": "string",
-            "format": "uri"
+            "format": "uri",
+            "x-iri": "https://datamodels.jp/ns/fieldservice/item"
           },
           "quantity": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "x-iri": "https://datamodels.jp/ns/fieldservice/quantity"
           },
           "name": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "x-iri": "https://uri.etsi.org/ngsi-ld/name"
           }
         }
       },
@@ -206,11 +209,13 @@
         "properties": {
           "start": {
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "x-iri": "https://datamodels.jp/ns/fieldservice/start"
           },
           "end": {
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "x-iri": "https://datamodels.jp/ns/fieldservice/end"
           }
         },
         "required": [
@@ -261,11 +266,13 @@
       "properties": {
         "start": {
           "type": "string",
-          "format": "date-time"
+          "format": "date-time",
+          "x-iri": "https://datamodels.jp/ns/fieldservice/start"
         },
         "end": {
           "type": "string",
-          "format": "date-time"
+          "format": "date-time",
+          "x-iri": "https://datamodels.jp/ns/fieldservice/end"
         }
       },
       "required": [
