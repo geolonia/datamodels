@@ -24,8 +24,8 @@ attributes:
     ja: "この便の始発時刻（trip.start_time、HH:MM:SS、24:00:00 以降も可）。frequencies.txt で決めた便で使います。"
     en: "Start time of this run of the trip (trip.start_time, HH:MM:SS, 24:00:00 or later allowed); used for trips defined in frequencies.txt"
   scheduleRelationship:
-    ja: "時刻表との関係（trip.schedule_relationship）：SCHEDULED 時刻表どおり、ADDED 臨時便（非推奨）、UNSCHEDULED 時刻表なしの運行、CANCELED 運休、REPLACEMENT 置き換え、DUPLICATED 時刻表の便を別の時刻で増発、DELETED 削除、NEW 時刻表に無い便"
-    en: "How the run relates to the timetable (trip.schedule_relationship): SCHEDULED as in the timetable, ADDED an extra trip (deprecated), UNSCHEDULED running without a schedule, CANCELED, REPLACEMENT, DUPLICATED a copy of a scheduled trip at another time, DELETED, NEW a trip not in the timetable"
+    ja: "時刻表との関係（trip.schedule_relationship）：SCHEDULED 時刻表どおり、ADDED 臨時便（非推奨）、UNSCHEDULED 時刻表なしの運行、CANCELED 運休、REPLACEMENT 置き換え、DELETED 削除、NEW 時刻表に無い便。DUPLICATED（時刻表の便の増発）は、増発した便自身の trip_id と時刻が実験的な TripProperties にあるため、まだ受け付けません"
+    en: "How the run relates to the timetable (trip.schedule_relationship): SCHEDULED as in the timetable, ADDED an extra trip (deprecated), UNSCHEDULED running without a schedule, CANCELED, REPLACEMENT, DELETED, NEW a trip not in the timetable; DUPLICATED is not accepted yet, since the copy's own trip_id and times are in the experimental TripProperties"
   vehicleId:
     ja: "車両の内部 ID（vehicle.id）。車両ごとに一意で変わらず、VehiclePosition と TripUpdate で同じ値です。乗客には見せません。"
     en: "Internal id of the vehicle (vehicle.id), unique and stable for the vehicle and the same in VehiclePosition and TripUpdate; not shown to riders"
@@ -42,5 +42,5 @@ attributes:
     ja: "便の現在の遅れ（秒、delay。GTFS Realtime では実験的で、Google が使っています）。早いときは負の値です。stopTimeUpdates に加えて書き、stopTimeUpdates が優先されます。"
     en: "Current delay of the trip in seconds (delay, experimental in GTFS Realtime; used by Google); negative when early. Given in addition to stopTimeUpdates, which take precedence"
   stopTimeUpdates:
-    ja: "停留所ごとの到着・出発の予測時刻と実績（stop_time_update）。stopSequence の順に並べます。いまの停留所は必須、先の停留所は予測があれば必須、過ぎた停留所は推奨です。NEW と REPLACEMENT の便ではすべての停留所、CANCELED と DELETED の便では置きません。1 件ごとに stopSequence、stop、arrival と departure（それぞれ delay、time、uncertainty と、NEW、REPLACEMENT、DUPLICATED の便でだけ使える scheduledTime）、stopScheduleRelationship（SCHEDULED 時刻表どおり、SKIPPED 通過、NO_DATA 予測なし、UNSCHEDULED 時刻表なし）を持ちます。"
-    en: "Predicted and actual times at the trip's stops (stop_time_update), sorted by stopSequence: the current stop is required, later stops when predicted, earlier stops recommended; every stop for NEW and REPLACEMENT trips, none for CANCELED and DELETED ones. Each has stopSequence, stop, arrival and departure (each with delay, time and uncertainty, and scheduledTime only for NEW, REPLACEMENT and DUPLICATED trips) and stopScheduleRelationship (SCHEDULED, SKIPPED not stopping, NO_DATA no prediction, UNSCHEDULED)"
+    ja: "停留所ごとの到着・出発の予測時刻と実績（stop_time_update）。stopSequence の順に並べます。いまの停留所は必須、先の停留所は予測があれば必須、過ぎた停留所は推奨です。NEW と REPLACEMENT の便ではすべての停留所、CANCELED と DELETED の便では置きません。1 件ごとに stopSequence、stop、arrival と departure（それぞれ delay、time、uncertainty と、NEW と REPLACEMENT の便でだけ使える scheduledTime）、stopScheduleRelationship（SCHEDULED 時刻表どおり、SKIPPED 通過、NO_DATA 予測なし、UNSCHEDULED 時刻表なし）を持ちます。"
+    en: "Predicted and actual times at the trip's stops (stop_time_update), sorted by stopSequence: the current stop is required, later stops when predicted, earlier stops recommended; every stop for NEW and REPLACEMENT trips, none for CANCELED and DELETED ones. Each has stopSequence, stop, arrival and departure (each with delay, time and uncertainty, and scheduledTime only for NEW and REPLACEMENT trips) and stopScheduleRelationship (SCHEDULED, SKIPPED not stopping, NO_DATA no prediction, UNSCHEDULED)"

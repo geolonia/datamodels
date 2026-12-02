@@ -82,11 +82,10 @@
         "UNSCHEDULED",
         "CANCELED",
         "REPLACEMENT",
-        "DUPLICATED",
         "DELETED",
         "NEW"
       ],
-      "description": "How the run relates to the timetable (trip.schedule_relationship): SCHEDULED as in the timetable, ADDED an extra trip (deprecated), UNSCHEDULED running without a schedule, CANCELED, REPLACEMENT, DUPLICATED a copy of a scheduled trip at another time, DELETED, NEW a trip not in the timetable",
+      "description": "How the run relates to the timetable (trip.schedule_relationship): SCHEDULED as in the timetable, ADDED an extra trip (deprecated), UNSCHEDULED running without a schedule, CANCELED, REPLACEMENT, DELETED, NEW a trip not in the timetable; DUPLICATED is not accepted yet, since the copy's own trip_id and times are in the experimental TripProperties",
       "x-ngsi": {
         "type": "Property"
       },
@@ -156,7 +155,7 @@
           "arrival": {
             "type": "object",
             "additionalProperties": false,
-            "description": "Predicted or actual arrival at the stop (StopTimeEvent): delay and time, both required by GTFS-JP, uncertainty, and scheduledTime for NEW, REPLACEMENT and DUPLICATED trips",
+            "description": "Predicted or actual arrival at the stop (StopTimeEvent): delay and time, both required by GTFS-JP, uncertainty, and scheduledTime for NEW and REPLACEMENT trips",
             "properties": {
               "delay": {
                 "type": "integer",
@@ -175,7 +174,7 @@
               "scheduledTime": {
                 "type": "string",
                 "format": "date-time",
-                "description": "Scheduled time (scheduled_time) for a trip not in the timetable as given: allowed only for NEW, REPLACEMENT and DUPLICATED trips"
+                "description": "Scheduled time (scheduled_time) for a trip not in the timetable as given: allowed only for NEW and REPLACEMENT trips"
               }
             },
             "required": [
@@ -187,7 +186,7 @@
           "departure": {
             "type": "object",
             "additionalProperties": false,
-            "description": "Predicted or actual departure at the stop (StopTimeEvent): delay and time, both required by GTFS-JP, uncertainty, and scheduledTime for NEW, REPLACEMENT and DUPLICATED trips",
+            "description": "Predicted or actual departure at the stop (StopTimeEvent): delay and time, both required by GTFS-JP, uncertainty, and scheduledTime for NEW and REPLACEMENT trips",
             "properties": {
               "delay": {
                 "type": "integer",
@@ -206,7 +205,7 @@
               "scheduledTime": {
                 "type": "string",
                 "format": "date-time",
-                "description": "Scheduled time (scheduled_time) for a trip not in the timetable as given: allowed only for NEW, REPLACEMENT and DUPLICATED trips"
+                "description": "Scheduled time (scheduled_time) for a trip not in the timetable as given: allowed only for NEW and REPLACEMENT trips"
               }
             },
             "required": [
@@ -425,8 +424,7 @@
             "scheduleRelationship": {
               "enum": [
                 "NEW",
-                "REPLACEMENT",
-                "DUPLICATED"
+                "REPLACEMENT"
               ]
             }
           }
