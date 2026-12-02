@@ -1,0 +1,24 @@
+# Correspondence between ServiceAlert and the Alert message of
+# GTFS Realtime in GTFS-JP version 4.0, Part 2 (MLIT, 2026-03-19).
+# `to` names the field path inside FeedEntity.alert; each note gives the GTFS-JP level.
+standard:
+  name:
+    ja: 公共交通運行情報標準データ仕様（GTFS-JP）第4.0版（国土交通省、2026年3月）第2部 GTFS Realtime 日本標準仕様書 Alert
+    en: "GTFS-JP, the public transport data standard, version 4.0 (MLIT, March 2026), Part 2 (GTFS Realtime): Alert"
+  url: https://www.mlit.go.jp/commmmons/document/007/
+  license:
+    ja: "公共データ利用規約（第1.0版）（PDL1.0、CC BY 4.0 と互換）。国土交通省ウェブサイトの利用規約による。元の GTFS Realtime Reference と gtfs-realtime.proto は Apache-2.0"
+    en: "Public Data License 1.0 (PDL1.0, compatible with CC BY 4.0), under the terms of use of the MLIT website. The GTFS Realtime Reference and gtfs-realtime.proto it builds on are Apache-2.0"
+  note:
+    ja: "このモデルの元になった仕様（仕様書 PDF 132〜134 ページ）。FeedHeader の gtfs_realtime_version は 2.0、incrementality は FULL_DATASET（どちらも [JP]）。1 週間より古いお知らせは配信しない [JP]。値は protobuf の proto3 JSON 表現の名前で、時刻は POSIX 時間を +09:00 の ISO 8601 にする。TranslatedString は言語ごとの値（LanguageProperty）にし、言語コードの無い文は @none。国際仕様が GTFS-JP 第 4.0 版の後に加えた communication_period、impact_period と、正式になった image、image_alternative_text は入れていない（#375 の D17）。区分は仕様書の「区分」欄。出典：公共交通運行情報標準データ仕様（GTFS-JP）第4.0版（国土交通省）を加工して作成。"
+    en: "The specification this model was designed from (spec PDF pp. 132–134). FeedHeader gtfs_realtime_version is 2.0 and incrementality FULL_DATASET (both [JP]). Alerts older than a week are not served [JP]. Enumerations are their names, as in the proto3 JSON mapping; POSIX times become ISO 8601 date-times with +09:00. A TranslatedString becomes a value per language (LanguageProperty); a text without a language code is @none. communication_period and impact_period, added internationally after GTFS-JP 4.0, and image and image_alternative_text, made final there, are left out (#375 D17). Levels are the spec's 区分 column. Source: 公共交通運行情報標準データ仕様（GTFS-JP）第4.0版 (MLIT), edited."
+fields:
+  activePeriods: { to: "active_period[] (start, end)", note: { ja: "条件付必須 [JP]（国際仕様では任意）：表示期間を限るときは必須。無いときはいつでも表示。start と end のどちらかは必須", en: "conditionally required [JP] (optional internationally): required when the alert is shown for a limited time; shown at all times without it. Each period has start, end or both" } }
+  informedEntities: { to: "informed_entity[] (agency_id → agency, route_id → route, route_type → routeType, direction_id → directionId, trip.trip_id → trip, trip.start_date → tripStartDate, trip.start_time → tripStartTime, stop_id → stop)", note: { ja: "必須。1 件ごとにどれか 1 つ以上が必須。direction_id は実験的で、route_id と一緒に使う。agency、route、trip、stop はそれぞれ Agency、Route、Trip、Stop の id にする", en: "required. Each selector needs at least one field. direction_id is experimental and goes with route_id. agency, route, trip and stop become Agency, Route, Trip and Stop ids" } }
+  cause: { to: cause, note: { ja: "必須 [JP]（国際仕様では条件付必須）。SPECIAL_EVENT は国際仕様に 2026 年 6 月に加わった値（GTFS-JP は列挙値を国際仕様に合わせる）", en: "required [JP] (conditionally required internationally). SPECIAL_EVENT was added to the international reference in June 2026 (GTFS-JP takes its enumerations from it)" } }
+  effect: { to: effect, note: { ja: "必須 [JP]（国際仕様では条件付必須）。NO_SERVICE は Google などで便が表示されなくなるので、決まっていない運休は REDUCED_SERVICE", en: "required [JP] (conditionally required internationally). NO_SERVICE hides the trips in Google and others, so an uncertain cancellation is REDUCED_SERVICE" } }
+  alertUrl: { to: url, note: { ja: "任意（Google では推奨）。言語ごと", en: "optional (recommended by Google); per language" } }
+  headerText: { to: header_text, note: { ja: "必須。言語ごと。複数の言語があるときは言語コードが必須", en: "required; per language. A language code is required when there are several languages" } }
+  descriptionText: { to: description_text, note: { ja: "必須。言語ごと。複数の言語があるときは言語コードが必須", en: "required; per language. A language code is required when there are several languages" } }
+  ttsHeaderText: { to: tts_header_text, note: { ja: "任意。言語ごと", en: "optional; per language" } }
+  ttsDescriptionText: { to: tts_description_text, note: { ja: "任意。言語ごと", en: "optional; per language" } }

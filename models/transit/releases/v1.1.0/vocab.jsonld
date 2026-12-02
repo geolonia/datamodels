@@ -34,8 +34,8 @@
         "en": "Public transport"
       },
       "comment": {
-        "ja": "バス、鉄道、旅客船などの公共交通の時刻表と運行中の情報のデータです。国土交通省の「公共交通運行情報標準データ仕様（GTFS-JP）」第 4.0 版（2026 年 3 月）に基づき、GTFS のファイル 1 つを 1 つの型にしています（stops.txt は Stop、stop_times.txt は StopTime など）。ファイルの 1 行が 1 つのエンティティで、属性は GTFS の項目名を camelCase にしたものです。停留所名などの読み（ja-Hrkt）と英語名は、translations.txt から言語ごとの値（LanguageProperty）にまとめます。運行中の情報は、同じ仕様の第 2 部（GTFS Realtime）に基づき、車両の位置（VehiclePosition）と便の運行状況（TripUpdate）を扱います。フィードを取得するたびに、同じエンティティを更新します。",
-        "en": "Timetable and real-time data of public transport: buses, railways, passenger ships and others. Built on MLIT's 公共交通運行情報標準データ仕様（GTFS-JP）, version 4.0 (March 2026), with one type per GTFS file (stops.txt is Stop, stop_times.txt is StopTime, and so on). One row of a file is one entity, and the attributes are the GTFS field names in camelCase. Kana readings (ja-Hrkt) and English names of stops and other names come from translations.txt as values per language (LanguageProperty). Real-time information follows Part 2 of the same spec (GTFS Realtime): vehicle positions (VehiclePosition) and trip updates (TripUpdate), updated in place each time the feed is fetched."
+        "ja": "バス、鉄道、旅客船などの公共交通の時刻表と運行中の情報のデータです。国土交通省の「公共交通運行情報標準データ仕様（GTFS-JP）」第 4.0 版（2026 年 3 月）に基づき、GTFS のファイル 1 つを 1 つの型にしています（stops.txt は Stop、stop_times.txt は StopTime など）。ファイルの 1 行が 1 つのエンティティで、属性は GTFS の項目名を camelCase にしたものです。停留所名などの読み（ja-Hrkt）と英語名は、translations.txt から言語ごとの値（LanguageProperty）にまとめます。運行中の情報は、同じ仕様の第 2 部（GTFS Realtime）に基づき、車両の位置（VehiclePosition）、便の運行状況（TripUpdate）、運行情報のお知らせ（ServiceAlert）を扱います。フィードを取得するたびに、同じエンティティを更新します。",
+        "en": "Timetable and real-time data of public transport: buses, railways, passenger ships and others. Built on MLIT's 公共交通運行情報標準データ仕様（GTFS-JP）, version 4.0 (March 2026), with one type per GTFS file (stops.txt is Stop, stop_times.txt is StopTime, and so on). One row of a file is one entity, and the attributes are the GTFS field names in camelCase. Kana readings (ja-Hrkt) and English names of stops and other names come from translations.txt as values per language (LanguageProperty). Real-time information follows Part 2 of the same spec (GTFS Realtime): vehicle positions (VehiclePosition), trip updates (TripUpdate) and service alerts (ServiceAlert), updated in place each time the feed is fetched."
       },
       "versionInfo": "1.1.0",
       "seeAlso": "https://datamodels.jp/context/transit/v1.1.0.jsonld"
@@ -167,6 +167,20 @@
       "seeAlso": "https://datamodels.jp/models/transit/Route/"
     },
     {
+      "@id": "https://datamodels.jp/ns/transit/ServiceAlert",
+      "@type": "rdfs:Class",
+      "label": {
+        "ja": "運行情報のお知らせ",
+        "en": "Service alert"
+      },
+      "comment": {
+        "ja": "GTFS Realtime の Alert にあたる、公共交通の運行の乱れなどについての 1 件のお知らせです。対象、表示する期間、原因と影響、言語ごとの文を持ち、フィードを取得するたびに同じエンティティを更新します。",
+        "en": "One notice about a disruption of public transport, from a GTFS Realtime Alert: what it is about, when it applies, its cause and effect and its text per language, updated in place each time the feed is fetched."
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/ServiceAlert/"
+    },
+    {
       "@id": "https://datamodels.jp/ns/transit/Shape",
       "@type": "rdfs:Class",
       "label": {
@@ -265,6 +279,19 @@
       "seeAlso": "https://datamodels.jp/models/transit/VehiclePosition/"
     },
     {
+      "@id": "https://datamodels.jp/ns/transit/activePeriods",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "activePeriods"
+      },
+      "comment": {
+        "ja": "お知らせを表示する期間（active_period）。期間の並びで、それぞれ start、end またはその両方を持ちます（POSIX 時間を ISO 8601 の日時にしたもの）。期間を限るときは必須で、無いときはいつでも表示します。期間ごとに start は end より前で、end の時刻は含みません。",
+        "en": "When the alert is shown (active_period): a list of periods, each with start, end or both, POSIX times written as ISO 8601 date-times; required when the period is limited, shown at all times without it; in each period start is before end, and end is not included"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/ServiceAlert/#activePeriods"
+    },
+    {
       "@id": "https://datamodels.jp/ns/transit/agency",
       "@type": "rdf:Property",
       "label": {
@@ -328,6 +355,19 @@
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
       "seeAlso": "https://datamodels.jp/models/transit/Agency/#agencyTimezone"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/alertUrl",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "alertUrl"
+      },
+      "comment": {
+        "ja": "お知らせの詳しいページ（url）、言語ごと",
+        "en": "Page with more about the alert (url), per language"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/ServiceAlert/#alertUrl"
     },
     {
       "@id": "https://datamodels.jp/ns/transit/arrivalTime",
@@ -406,6 +446,19 @@
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
       "seeAlso": "https://datamodels.jp/models/transit/Trip/#carsAllowed"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/cause",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "cause"
+      },
+      "comment": {
+        "ja": "運行の乱れの原因（cause）。GTFS-JP では必須です。",
+        "en": "Cause of the disruption (cause); required by GTFS-JP"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/ServiceAlert/#cause"
     },
     {
       "@id": "https://datamodels.jp/ns/transit/cemvSupport",
@@ -564,6 +617,19 @@
       "seeAlso": "https://datamodels.jp/models/transit/StopTime/#departureTime"
     },
     {
+      "@id": "https://datamodels.jp/ns/transit/descriptionText",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "descriptionText"
+      },
+      "comment": {
+        "ja": "お知らせの本文（description_text）、言語ごと。必須です。",
+        "en": "Full text of the alert (description_text), per language; required"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/ServiceAlert/#descriptionText"
+    },
+    {
       "@id": "https://datamodels.jp/ns/transit/destinationId",
       "@type": "rdf:Property",
       "label": {
@@ -601,6 +667,19 @@
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
       "seeAlso": "https://datamodels.jp/models/transit/StopTime/#dropOffType"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/effect",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "effect"
+      },
+      "comment": {
+        "ja": "運行への影響（effect）。GTFS-JP では必須です。NO_SERVICE にすると Google などの経路検索で対象の便が表示されなくなるので、運休が決まっていないときは REDUCED_SERVICE にします。",
+        "en": "Effect on service (effect); required by GTFS-JP. NO_SERVICE makes route planners such as Google hide the affected trips, so a cancellation that is not certain yet is REDUCED_SERVICE"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/ServiceAlert/#effect"
     },
     {
       "@id": "https://datamodels.jp/ns/transit/endDate",
@@ -850,6 +929,19 @@
       "seeAlso": "https://datamodels.jp/models/transit/Transfer/#fromTrip"
     },
     {
+      "@id": "https://datamodels.jp/ns/transit/headerText",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "headerText"
+      },
+      "comment": {
+        "ja": "お知らせの見出し（header_text）、言語ごと。必須です。",
+        "en": "Short summary of the alert (header_text), per language; required"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/ServiceAlert/#headerText"
+    },
+    {
       "@id": "https://datamodels.jp/ns/transit/headwaySecs",
       "@type": "rdf:Property",
       "label": {
@@ -874,6 +966,19 @@
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
       "seeAlso": "https://datamodels.jp/models/transit/FareAttribute/#icPrice"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/informedEntities",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "informedEntities"
+      },
+      "comment": {
+        "ja": "お知らせの対象（informed_entity）。並びの 1 件ごとに agency、route、routeType、directionId、trip（と tripStartDate、tripStartTime）、stop のどれか 1 つ以上を持ち、1 件の中の項目はまとめて当てはまります（ある停留所でのある路線など）。directionId は GTFS Realtime では実験的で、route と一緒に使います。",
+        "en": "What the alert is about (informed_entity): a list of selectors, each naming at least one of agency, route, routeType, directionId, trip (with tripStartDate and tripStartTime) and stop; the fields of one selector apply together (a route at a stop, for example). directionId is experimental in GTFS Realtime and goes with route"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/ServiceAlert/#informedEntities"
     },
     {
       "@id": "https://datamodels.jp/ns/transit/isAuthority",
@@ -1693,6 +1798,32 @@
       },
       "isDefinedBy": "https://datamodels.jp/ns/transit/",
       "seeAlso": "https://datamodels.jp/models/transit/TripUpdate/#tripStartTime"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/ttsDescriptionText",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "ttsDescriptionText"
+      },
+      "comment": {
+        "ja": "音声合成用の本文（tts_description_text）、言語ごと",
+        "en": "Full text written for text-to-speech (tts_description_text), per language"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/ServiceAlert/#ttsDescriptionText"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/transit/ttsHeaderText",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "ttsHeaderText"
+      },
+      "comment": {
+        "ja": "音声合成用の見出し（tts_header_text）、言語ごと",
+        "en": "Summary written for text-to-speech (tts_header_text), per language"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/transit/",
+      "seeAlso": "https://datamodels.jp/models/transit/ServiceAlert/#ttsHeaderText"
     },
     {
       "@id": "https://datamodels.jp/ns/transit/ttsStopName",

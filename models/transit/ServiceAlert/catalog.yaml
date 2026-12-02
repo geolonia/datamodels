@@ -1,0 +1,40 @@
+title:
+  ja: "運行情報のお知らせ"
+  en: "Service alert"
+description:
+  ja: "GTFS Realtime の Alert にあたる、公共交通の運行の乱れなどについての 1 件のお知らせです。対象、表示する期間、原因と影響、言語ごとの文を持ち、フィードを取得するたびに同じエンティティを更新します。"
+  en: "One notice about a disruption of public transport, from a GTFS Realtime Alert: what it is about, when it applies, its cause and effect and its text per language, updated in place each time the feed is fetched."
+status: draft
+tags:
+  - transit
+  - gtfs
+  - gtfs-jp
+  - gtfs-realtime
+attributes:
+  activePeriods:
+    ja: "お知らせを表示する期間（active_period）。期間の並びで、それぞれ start、end またはその両方を持ちます（POSIX 時間を ISO 8601 の日時にしたもの）。期間を限るときは必須で、無いときはいつでも表示します。期間ごとに start は end より前で、end の時刻は含みません。"
+    en: "When the alert is shown (active_period): a list of periods, each with start, end or both, POSIX times written as ISO 8601 date-times; required when the period is limited, shown at all times without it; in each period start is before end, and end is not included"
+  informedEntities:
+    ja: "お知らせの対象（informed_entity）。並びの 1 件ごとに agency、route、routeType、directionId、trip（と tripStartDate、tripStartTime）、stop のどれか 1 つ以上を持ち、1 件の中の項目はまとめて当てはまります（ある停留所でのある路線など）。directionId は GTFS Realtime では実験的で、route と一緒に使います。"
+    en: "What the alert is about (informed_entity): a list of selectors, each naming at least one of agency, route, routeType, directionId, trip (with tripStartDate and tripStartTime) and stop; the fields of one selector apply together (a route at a stop, for example). directionId is experimental in GTFS Realtime and goes with route"
+  cause:
+    ja: "運行の乱れの原因（cause）。GTFS-JP では必須です。"
+    en: "Cause of the disruption (cause); required by GTFS-JP"
+  effect:
+    ja: "運行への影響（effect）。GTFS-JP では必須です。NO_SERVICE にすると Google などの経路検索で対象の便が表示されなくなるので、運休が決まっていないときは REDUCED_SERVICE にします。"
+    en: "Effect on service (effect); required by GTFS-JP. NO_SERVICE makes route planners such as Google hide the affected trips, so a cancellation that is not certain yet is REDUCED_SERVICE"
+  alertUrl:
+    ja: "お知らせの詳しいページ（url）、言語ごと"
+    en: "Page with more about the alert (url), per language"
+  headerText:
+    ja: "お知らせの見出し（header_text）、言語ごと。必須です。"
+    en: "Short summary of the alert (header_text), per language; required"
+  descriptionText:
+    ja: "お知らせの本文（description_text）、言語ごと。必須です。"
+    en: "Full text of the alert (description_text), per language; required"
+  ttsHeaderText:
+    ja: "音声合成用の見出し（tts_header_text）、言語ごと"
+    en: "Summary written for text-to-speech (tts_header_text), per language"
+  ttsDescriptionText:
+    ja: "音声合成用の本文（tts_description_text）、言語ごと"
+    en: "Full text written for text-to-speech (tts_description_text), per language"
