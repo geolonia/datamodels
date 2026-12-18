@@ -8,6 +8,6 @@ notes:
   - ja: "検討した上流（2026-09-29）：Smart Data Models には避難所の型がありません。"
     en: "Upstream considered (2026-09-29): Smart Data Models has no shelter type."
 history:
-  - ja: "2026-09-29：ShelterOperation が参照する基本情報として追加しました。それまで ShelterOperation は、基本情報を ID でしか参照できませんでした。"
-    en: "2026-09-29: added as the master that ShelterOperation points to; until then ShelterOperation referenced the master only by ID."
+  - ja: "2026-09-29：EvacuationShelter（今の ShelterOperation）が参照する基本情報として追加しました。それまで EvacuationShelter は、基本情報を ID でしか参照できませんでした。"
+    en: "2026-09-29: added as the master that EvacuationShelter (now ShelterOperation) points to; until then EvacuationShelter referenced the master only by ID."
 license: CC0 1.0 (machine-readable files), CC BY 4.0 (prose); see /LICENSE-CONTENT.md

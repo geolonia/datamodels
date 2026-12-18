@@ -10,6 +10,8 @@ notes:
   - ja: "実データで見つかったこと（#85）：一覧は UTF-8 だけでなく Shift_JIS でも公開されています。コードの先頭の 0 は落ちることがあります（092011 → 92011）。構造化された住所の列は空で、「所在地_連結表記」の列だけに住所全体が入っていることもあります。その場合に確実なのは addressText だけで、JapaneseAddress の構造化された項目は空のままです。"
     en: "Real data seen (#85): lists are published in Shift_JIS as well as UTF-8, codes can lose their leading zero (92011 for 092011), and the structured address columns can be empty while 所在地_連結表記 carries the whole address. Only addressText is reliable; the structured JapaneseAddress fields stay empty then."
 history:
-  - ja: "2026-09-28（#85）：最初の実データを受けて追加しました。宇都宮市が公開する一覧（198 行）にあたるモデルが、カタログに無かったためです。ShelterOperation は、運用状況を重ねるだけのモデルです。"
-    en: "2026-09-28 (#85): added after the first real record. Utsunomiya City's published list (198 rows) had no model in the catalog, because ShelterOperation is only the operational overlay."
+  - ja: "2026-09-28（#85）：最初の実データを受けて追加しました。宇都宮市が公開する一覧（198 行）にあたるモデルが、カタログに無かったためです。EvacuationShelter（今の ShelterOperation）は、運用状況を重ねるだけのモデルです。"
+    en: "2026-09-28 (#85): added after the first real record. Utsunomiya City's published list (198 rows) had no model in the catalog, because EvacuationShelter (now ShelterOperation) is only the operational overlay."
+  - ja: "2026-12-18（#387、プレリリース中）：名前を EvacuationSite から変えました。政府が英語で使う名前（designated emergency evacuation site）に合わせ、DesignatedShelter と同じく Designated を付けました（高松市のチームの決定）。属性の名前は変えていません。"
+    en: "2026-12-18 (#387, during the pre-release): renamed from EvacuationSite to the government's English term (designated emergency evacuation site), with Designated as in DesignatedShelter (decided by the Takamatsu team). Attribute names are unchanged."
 license: CC0 1.0 (machine-readable files), CC BY 4.0 (prose); see /LICENSE-CONTENT.md

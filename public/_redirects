@@ -21,7 +21,7 @@
 /en/models/standards /en/guide/standards 301
 
 # disaster models renamed on 2026-12-18 (#387): EvacuationShelter became ShelterOperation,
-# EvacuationSite became DesignatedEmergencyEvacuationSite. Old pages and type IRIs lead to the new ones.
+# EvacuationSite became DesignatedEmergencyEvacuationSite. Old pages and type IRIs lead to the new ones (IRIs with 302, like the generated IRI rules).
 /models/disaster/EvacuationShelter/ /models/disaster/ShelterOperation/ 301
 /models/disaster/EvacuationShelter /models/disaster/ShelterOperation/ 301
 /en/models/disaster/EvacuationShelter/ /en/models/disaster/ShelterOperation/ 301
@@ -30,8 +30,8 @@
 /models/disaster/EvacuationSite /models/disaster/DesignatedEmergencyEvacuationSite/ 301
 /en/models/disaster/EvacuationSite/ /en/models/disaster/DesignatedEmergencyEvacuationSite/ 301
 /en/models/disaster/EvacuationSite /en/models/disaster/DesignatedEmergencyEvacuationSite/ 301
-/ns/disaster/EvacuationShelter /models/disaster/ShelterOperation/ 301
-/ns/disaster/EvacuationSite /models/disaster/DesignatedEmergencyEvacuationSite/ 301
+/ns/disaster/EvacuationShelter /models/disaster/ShelterOperation/ 302
+/ns/disaster/EvacuationSite /models/disaster/DesignatedEmergencyEvacuationSite/ 302
 
 # The toolkit pages moved from the guides to their own section, Toolkit, on 2026-10-11 (#226).
 # "Publishing on your own site" was split into one page per task; its old URL opens the first,

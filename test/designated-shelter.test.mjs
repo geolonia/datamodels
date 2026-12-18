@@ -54,7 +54,7 @@ test('the shelter and the site at the same school share the facility code, and t
   assert.equal(operation.nationalShelterId, shelter.nationalShelterId);
 });
 
-test('an ShelterOperation names its shelter by shelter, externalShelterId or nationalShelterId, and still needs a status (#118)', () => {
+test('a ShelterOperation names its shelter by shelter, externalShelterId or nationalShelterId, and still needs a status (#118)', () => {
   const validateOp = ajv.compile(disaster.models.find((m) => m.type === 'ShelterOperation').schema);
   const op = disaster.models.find((m) => m.type === 'ShelterOperation').examples['example.json'];
   const { shelter, externalShelterId, nationalShelterId, ...bare } = op;
