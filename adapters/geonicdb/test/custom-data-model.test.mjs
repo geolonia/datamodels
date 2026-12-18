@@ -225,7 +225,7 @@ test('#300: a Relationship with one catalog type sends it as objectType; any and
 
 test('#300: a list sends the rules of its items and its length', () => {
   const disaster = subjects.find((s) => s.name === 'disaster');
-  const d = toCustomDataModel(disaster, disaster.models.find((m) => m.type === 'EvacuationSite')).propertyDetails;
+  const d = toCustomDataModel(disaster, disaster.models.find((m) => m.type === 'DesignatedEmergencyEvacuationSite')).propertyDetails;
   assert.deepEqual(d.hazardTypes.validation, {
     items: { enum: ['flood', 'landslide', 'stormSurge', 'earthquake', 'tsunami', 'greatFire', 'inlandFlood', 'eruption'] },
     minItems: 1,

@@ -23,11 +23,11 @@ If your list follows a standard that has a mapping file with conversion rules in
 
 ```bash
 npx @geolonia/datamodels@0.4.5 convert \
-  disaster/EvacuationSite jichitai-opendata-site \
+  disaster/DesignatedEmergencyEvacuationSite jichitai-opendata-site \
   092011_evacuation_space.csv --out sites.json
 ```
 
-This example converts a municipality's list of designated emergency evacuation sites (指定緊急避難場所一覧, municipal standard open dataset 03) into EvacuationSite entities. The CSV is Utsunomiya City's list, the file that step 1 of the [tutorial](/en/guide/tutorial#data) downloads. The arguments are the model (`<subject>/<Type>`), the name of the mapping file and the CSV file. The model page lists its mapping files under **Referenced standards**, and `catalog.json` lists them as `mappingUrls`. `convert` also reads the mapping files that one names with `via`, such as `common/JapaneseAddress/jichitai-opendata-address` for the address columns.
+This example converts a municipality's list of designated emergency evacuation sites (指定緊急避難場所一覧, municipal standard open dataset 03) into DesignatedEmergencyEvacuationSite entities. The CSV is Utsunomiya City's list, the file that step 1 of the [tutorial](/en/guide/tutorial#data) downloads. The arguments are the model (`<subject>/<Type>`), the name of the mapping file and the CSV file. The model page lists its mapping files under **Referenced standards**, and `catalog.json` lists them as `mappingUrls`. `convert` also reads the mapping files that one names with `via`, such as `common/JapaneseAddress/jichitai-opendata-address` for the address columns.
 
 Only some mapping files have conversion rules (`column`, `transform`). The others describe how the model relates to the standard, and do not convert a list on their own ([which standards have a mapping](/en/guide/rules#mapping)). Then make a mapping of your own, [as below](#your-own-list). Rows with only `to` are documentation too: convert those fields yourself, following the note.
 
@@ -35,7 +35,7 @@ Only some mapping files have conversion rules (`column`, `transform`). The other
 
 ```bash
 npx @geolonia/datamodels@0.4.5 convert \
-  disaster/EvacuationSite gsi-emergency-site \
+  disaster/DesignatedEmergencyEvacuationSite gsi-emergency-site \
   13101_2.csv --set localGovernmentCode=131016
 ```
 
@@ -53,13 +53,13 @@ A list that follows no standard needs a mapping of your own: a YAML file that sa
 ```bash
 # 1. a first mapping
 npx @geolonia/datamodels@0.4.5 mapping \
-  disaster/EvacuationSite my-list.csv --out my-list.yaml
+  disaster/DesignatedEmergencyEvacuationSite my-list.csv --out my-list.yaml
 # 3. check the first rows
 npx @geolonia/datamodels@0.4.5 convert \
-  disaster/EvacuationSite my-list.yaml my-list.csv --check
+  disaster/DesignatedEmergencyEvacuationSite my-list.yaml my-list.csv --check
 # 4. convert
 npx @geolonia/datamodels@0.4.5 convert \
-  disaster/EvacuationSite my-list.yaml my-list.csv --out entities.json
+  disaster/DesignatedEmergencyEvacuationSite my-list.yaml my-list.csv --out entities.json
 ```
 
 Give `convert` your file as a path (`./my-list.yaml`) or a name that ends in `.yaml` or `.yml`. Any other name is read as the name of a mapping file in the catalog. Your mapping follows the same [conversion rules](/en/guide/mapping#convert) as the catalog's mapping files. In `via` it may name a catalog mapping, or another file of your own, relative to the folder of your mapping (`address.yaml`): a via that ends in `.yaml` or `.yml` is a file.
@@ -100,7 +100,7 @@ An AI agent can fill in the TODOs with you. The [agent skill](https://github.com
 
 An example prompt:
 
-> Convert my-list.csv into disaster/EvacuationSite from datamodels.jp. Make a mapping with `datamodels mapping`, look at the first rows of the CSV to fill in the TODOs, and fix it until `--check --rows` with the number of rows in the CSV says every row is valid. Don't make up values that are not in the list, and ask me about any column whose meaning is unclear.
+> Convert my-list.csv into disaster/DesignatedEmergencyEvacuationSite from datamodels.jp. Make a mapping with `datamodels mapping`, look at the first rows of the CSV to fill in the TODOs, and fix it until `--check --rows` with the number of rows in the CSV says every row is valid. Don't make up values that are not in the list, and ask me about any column whose meaning is unclear.
 
 Keep the finished mapping: it is the record of how the list was converted.
 
@@ -110,7 +110,7 @@ For a new list, fill in the model's CSV template, one row per entity. No mapping
 
 ```bash
 npx @geolonia/datamodels@0.4.5 convert \
-  disaster/EvacuationSite csv-template sites.csv --out entities.json
+  disaster/DesignatedEmergencyEvacuationSite csv-template sites.csv --out entities.json
 ```
 
 Each column fills the attribute of the same name:

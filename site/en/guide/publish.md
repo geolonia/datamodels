@@ -9,7 +9,7 @@ This page is for staff of a city or other municipality who publish a CSV list on
 
 When lists use the same model, app developers can read the list of every city with the same code.
 
-<svg class="flow-diagram" viewBox="0 0 460 370" role="img" aria-label="One row of Utsunomiya's CSV (名称 中央小学校, 災害種別_洪水 1) is converted with the mapping file into one entity of the model EvacuationSite, as JSON in the key-values form. The 1 in 災害種別_洪水 becomes flood in hazardTypes." xmlns="http://www.w3.org/2000/svg"><defs><marker id="pub-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="ah"/></marker></defs><rect class="box" x="20" y="8" width="420" height="100" rx="10"/><text class="t" x="230" y="32">Utsunomiya's CSV (one row)</text><text class="l" x="32" y="60">名称</text><text class="c" x="32" y="90">中央小学校</text><text class="l" x="124" y="60">緯度</text><text class="c" x="124" y="90">36.55925966</text><text class="l" x="214" y="60">経度</text><text class="c" x="214" y="90">139.8847723</text><text class="l hl" x="310" y="60">災害種別_洪水</text><text class="c hl" x="310" y="90">1</text><text class="l" x="420" y="60">…</text><text class="c" x="420" y="90">…</text><line class="a" x1="32" y1="70" x2="428" y2="70"/><line class="a" x1="230" y1="108" x2="230" y2="150" marker-end="url(#pub-ah)"/><text class="l" x="240" y="134">convert, with the mapping file</text><rect class="box main" x="20" y="152" width="420" height="210" rx="10"/><text class="t" x="230" y="176">One entity (key-values form)</text><text class="s" x="230" y="196">JSON in the model EvacuationSite, shortened</text><text class="c" x="40.0" y="222">{</text><text class="c" x="54.4" y="240">"type": "EvacuationSite",</text><text class="c" x="54.4" y="258">"name": "中央小学校",</text><text class="c" x="54.4" y="276">"location": { "type": "Point",</text><text class="c" x="68.8" y="294">"coordinates": [139.8847723, 36.55925966] },</text><text class="c" x="54.4" y="312">"hazardTypes": [<tspan class="hl">"flood"</tspan>, "landslide", "earthquake"]</text><text class="c" x="54.4" y="330">…</text><text class="c" x="40.0" y="348">}</text></svg>
+<svg class="flow-diagram" viewBox="0 0 460 370" role="img" aria-label="One row of Utsunomiya's CSV (名称 中央小学校, 災害種別_洪水 1) is converted with the mapping file into one entity of the model DesignatedEmergencyEvacuationSite, as JSON in the key-values form. The 1 in 災害種別_洪水 becomes flood in hazardTypes." xmlns="http://www.w3.org/2000/svg"><defs><marker id="pub-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="ah"/></marker></defs><rect class="box" x="20" y="8" width="420" height="100" rx="10"/><text class="t" x="230" y="32">Utsunomiya's CSV (one row)</text><text class="l" x="32" y="60">名称</text><text class="c" x="32" y="90">中央小学校</text><text class="l" x="124" y="60">緯度</text><text class="c" x="124" y="90">36.55925966</text><text class="l" x="214" y="60">経度</text><text class="c" x="214" y="90">139.8847723</text><text class="l hl" x="310" y="60">災害種別_洪水</text><text class="c hl" x="310" y="90">1</text><text class="l" x="420" y="60">…</text><text class="c" x="420" y="90">…</text><line class="a" x1="32" y1="70" x2="428" y2="70"/><line class="a" x1="230" y1="108" x2="230" y2="150" marker-end="url(#pub-ah)"/><text class="l" x="240" y="134">convert, with the mapping file</text><rect class="box main" x="20" y="152" width="420" height="210" rx="10"/><text class="t" x="230" y="176">One entity (key-values form)</text><text class="s" x="230" y="196">JSON in the model DesignatedEmergencyEvacuationSite, shortened</text><text class="c" x="40.0" y="222">{</text><text class="c" x="54.4" y="240">"type": "DesignatedEmergencyEvacuationSite",</text><text class="c" x="54.4" y="258">"name": "中央小学校",</text><text class="c" x="54.4" y="276">"location": { "type": "Point",</text><text class="c" x="68.8" y="294">"coordinates": [139.8847723, 36.55925966] },</text><text class="c" x="54.4" y="312">"hazardTypes": [<tspan class="hl">"flood"</tspan>, "landslide", "earthquake"]</text><text class="c" x="54.4" y="330">…</text><text class="c" x="40.0" y="348">}</text></svg>
 
 - **model**: for one kind of thing, such as evacuation sites or AEDs, the names and meanings of its attributes.
 - **entity**: one record of data. One row of the CSV becomes one entity.
@@ -25,7 +25,7 @@ The catalog is not officially launched yet, and until then published files may s
 
 Many municipalities publish their lists in the format of the Digital Agency's municipal standard open datasets (自治体標準オープンデータセット). A list in this format can be converted with the catalog's mapping file as it is. The catalog has a mapping file for these sheets of the data item definition document A (データ項目定義書A):
 
-- **03 指定緊急避難場所一覧** (evacuation sites): model [`disaster/EvacuationSite`](/en/models/disaster/EvacuationSite/), mapping file `jichitai-opendata-site`
+- **03 指定緊急避難場所一覧** (evacuation sites): model [`disaster/DesignatedEmergencyEvacuationSite`](/en/models/disaster/DesignatedEmergencyEvacuationSite/), mapping file `jichitai-opendata-site`
 - **08 AED設置箇所一覧** (AED locations): model [`facility/AEDLocation`](/en/models/facility/AEDLocation/), mapping file `jichitai-opendata-aed`
 - **10 医療機関一覧** (medical institutions): model [`facility/MedicalInstitution`](/en/models/facility/MedicalInstitution/), mapping file `jichitai-opendata-medical`
 - **13 公衆トイレ一覧** (public toilets): model [`facility/PublicToilet`](/en/models/facility/PublicToilet/), mapping file `jichitai-opendata-toilet`
@@ -40,7 +40,8 @@ You need [Node.js](https://nodejs.org/) 24 or later. The example here is Utsunom
 
 ```bash
 npx @geolonia/datamodels@0.4.5 convert \
-  disaster/EvacuationSite jichitai-opendata-site sites.csv --out sites.json
+  disaster/DesignatedEmergencyEvacuationSite jichitai-opendata-site sites.csv \
+  --out sites.json
 ```
 
 The `\` at the end of a line means the command goes on in the next line. In the Windows Command Prompt or PowerShell, write it on one line. The arguments are the model, the mapping file and the CSV file. For your own list, take the model and the mapping file of your sheet from the list above. `--out` is the JSON file to write. The JSON is written in UTF-8, even when the CSV is in Shift_JIS. Step 2 of the [tutorial](/en/guide/tutorial#convert) shows the first entity in it.
@@ -48,7 +49,7 @@ The `\` at the end of a line means the command goes on in the next line. In the 
 This is the output of a run on 2026-10-12, in full (on standard error):
 
 ```text
-sites.csv: shift_jis, 198 row(s), 198 valid EvacuationSite, 0 invalid
+sites.csv: shift_jis, 198 row(s), 198 valid DesignatedEmergencyEvacuationSite, 0 invalid
   repaired 396×: localGovernmentCode: restored the leading zero (e.g. 92011 → 092011)
   repaired 198×: addressLocality: left out 所在地_市区町村: not a municipality name (e.g. 宇都宮市中央本町1-29)
 ```
@@ -70,9 +71,9 @@ An example description:
 
 <!-- languages: own code -->
 ```text
-The CSV above, converted into the datamodels.jp model EvacuationSite (key-values form).
-Model: https://datamodels.jp/en/models/disaster/EvacuationSite/
-JSON Schema: https://datamodels.jp/schema/disaster/EvacuationSite/v1.json
+The CSV above, converted into the datamodels.jp model DesignatedEmergencyEvacuationSite (key-values form).
+Model: https://datamodels.jp/en/models/disaster/DesignatedEmergencyEvacuationSite/
+JSON Schema: https://datamodels.jp/schema/disaster/DesignatedEmergencyEvacuationSite/v1.json
 @context: https://datamodels.jp/context/disaster/v1.jsonld
 ```
 

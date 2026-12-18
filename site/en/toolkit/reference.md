@@ -221,7 +221,7 @@ Turns a list (CSV) into entities of a catalog model, and validates each entity a
 
 | Argument or option | Default | What it is |
 |---|---|---|
-| `<subject>/<Type>` | | The model, as on its page, such as `disaster/EvacuationSite` |
+| `<subject>/<Type>` | | The model, as on its page, such as `disaster/DesignatedEmergencyEvacuationSite` |
 | `<mapping>` | | One of the model's mapping files, by name; a mapping file of your own (a path, or a name that ends in `.yaml` or `.yml`); or `csv-template` for a CSV with the columns of the model's CSV template |
 | `<file.csv>` | | The list, in UTF-8 or Shift_JIS |
 | `--set <attribute=value>` | | A value the list does not carry. Repeat it for more than one. Only for a field that the mapping fills |
@@ -245,7 +245,7 @@ Writes a first mapping file for your own list (CSV) and a catalog model: a row p
 
 | Argument or option | Default | What it is |
 |---|---|---|
-| `<subject>/<Type>` | | The model, as on its page, such as `disaster/EvacuationSite` |
+| `<subject>/<Type>` | | The model, as on its page, such as `disaster/DesignatedEmergencyEvacuationSite` |
 | `<file.csv>` | | The list, in UTF-8 or Shift_JIS |
 | `--out <file.yaml>` | standard output | Write to a new file. A file that exists is never overwritten |
 | `--site <URL\|dir>` | `https://datamodels.jp` | Where to read the catalog, or a folder laid out like the site |
@@ -262,7 +262,7 @@ Writes files made from one entity model for other tools. Steps: [Exporting to ot
 
 | Argument or option | Default | What it is |
 |---|---|---|
-| `<subject>/<Type>` | | The model, such as `disaster/EvacuationSite`, or its type IRI |
+| `<subject>/<Type>` | | The model, such as `disaster/DesignatedEmergencyEvacuationSite`, or its type IRI |
 | `[dir]` | `.` | A node. Without `--index`, its own model is used when it has one |
 | `--to <adapters>` | (required) | One or more of `csv`, `table-schema`, `ai`, `postgis`, comma-separated |
 | `--out <dir>` | `.` | Where to write the files, named `<Type>.<ext>` |

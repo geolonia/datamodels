@@ -15,7 +15,7 @@ test('a katakana run stays one word; its pieces are added only when none is a si
 
 test('other text is split as MiniSearch does: on spaces and punctuation, with mixed words kept apart', () => {
   assert.deepEqual(tokenize('JSON Schema 2020-12, nationalShelterId'), ['JSON', 'Schema', '2020', '12', 'nationalShelterId']);
-  assert.deepEqual(tokenize('EvacuationSiteへの参照'), ['EvacuationSite', 'へ', 'の', '参照']);
+  assert.deepEqual(tokenize('DesignatedEmergencyEvacuationSiteへの参照'), ['DesignatedEmergencyEvacuationSite', 'へ', 'の', '参照']);
 });
 
 test('the function works from its source text alone, as VitePress sends it to the browser', () => {

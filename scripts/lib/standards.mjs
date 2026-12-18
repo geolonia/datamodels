@@ -47,8 +47,8 @@ export const STANDARDS = [
   { id: 'jichitai-opendata', name: { ja: '自治体標準オープンデータセット（デジタル庁）', en: 'Municipal standard open datasets (Digital Agency)' }, parts: {
     'Geometry/jichitai-opendata-location': { ja: '緯度・経度', en: 'Latitude and longitude' },
     'JapaneseAddress/jichitai-opendata-address': { ja: '所在地の項目', en: 'Location columns' },
-    'EvacuationShelter/jichitai-opendata-shelter': { ja: '03 指定緊急避難場所一覧', en: '03 Designated emergency evacuation sites' },
-    'EvacuationSite/jichitai-opendata-site': { ja: '03 指定緊急避難場所一覧', en: '03 Designated emergency evacuation sites' },
+    'ShelterOperation/jichitai-opendata-shelter': { ja: '03 指定緊急避難場所一覧', en: '03 Designated emergency evacuation sites' },
+    'DesignatedEmergencyEvacuationSite/jichitai-opendata-site': { ja: '03 指定緊急避難場所一覧', en: '03 Designated emergency evacuation sites' },
     'AEDLocation/jichitai-opendata-aed': { ja: '08 AED設置箇所一覧', en: '08 AED locations' },
     'MedicalInstitution/jichitai-opendata-medical': { ja: '10 医療機関一覧', en: '10 Medical institutions' },
     'PublicToilet/jichitai-opendata-toilet': { ja: '13 公衆トイレ一覧', en: '13 Public toilets' },
@@ -59,17 +59,17 @@ export const STANDARDS = [
   } },
   { id: 'eei', name: { ja: '災害対応基本共有情報（EEI）第1.1版（内閣府）', en: 'Essential Elements of Information (EEI) version 1.1 (Cabinet Office)' }, parts: {
     'RoadRestriction/eei': { ja: '05 通行止め情報（規制情報）', en: '05 Road closures and restrictions' },
-    'EvacuationSite/eei': { ja: '21 避難場所', en: '21 Evacuation sites' },
-    'EvacuationShelter/eei': { ja: '21 避難所（災害時に取得する属性）', en: '21 Shelters, attributes collected during a disaster' },
+    'DesignatedEmergencyEvacuationSite/eei': { ja: '21 避難場所', en: '21 Evacuation sites' },
+    'ShelterOperation/eei': { ja: '21 避難所（災害時に取得する属性）', en: '21 Shelters, attributes collected during a disaster' },
     'DesignatedShelter/eei': { ja: '21 避難所（平時に整備する属性）', en: '21 Shelters, attributes kept in normal times' },
   } },
   { id: 'gsi-shelters', name: { ja: '国土地理院 避難所等データ', en: "GSI's shelter and evacuation site data" }, parts: {
-    'EvacuationSite/gsi-emergency-site': { ja: '指定緊急避難場所データ', en: 'Designated emergency evacuation sites' },
+    'DesignatedEmergencyEvacuationSite/gsi-emergency-site': { ja: '指定緊急避難場所データ', en: 'Designated emergency evacuation sites' },
     'DesignatedShelter/gsi-designated-shelter': { ja: '指定避難所データ', en: 'Designated shelters' },
     'JapaneseAddress/gsi-address': { ja: '住所の列', en: 'Address column' },
   } },
   { id: 'national-shelter-id', name: { ja: '全国共通避難所・避難場所ID（内閣府・国土地理院）', en: 'Nationwide common shelter and evacuation site ID (Cabinet Office, GSI)' }, parts: {
-    'EvacuationShelter/gsi-national-shelter-id': { ja: 'ID の採番と収録', en: 'How the ID is assigned and published' },
+    'ShelterOperation/gsi-national-shelter-id': { ja: 'ID の採番と収録', en: 'How the ID is assigned and published' },
   } },
   { id: 'gif', name: { ja: 'デジタル庁 GIF コアデータモデル', en: 'Digital Agency GIF core data model' }, parts: {
     'JapaneseAddress/gif-address': { ja: '住所', en: 'Address' },
@@ -81,7 +81,7 @@ export const STANDARDS = [
     'JapaneseAddress/abr': { ja: '町字・街区・住居・地番', en: 'Towns, blocks, residences and lots' },
   } },
   { id: 'cao-hinanjo-guideline', name: { ja: '避難所運営等避難生活支援のためのガイドライン（内閣府）', en: 'Guideline for shelter operation and evacuation-life support (Cabinet Office)' }, parts: {
-    'EvacuationShelter/cao-hinanjo-guideline': { ja: 'チェックリスト（令和6年12月改定）', en: 'Checklist (revised December 2024)' },
+    'ShelterOperation/cao-hinanjo-guideline': { ja: 'チェックリスト（令和6年12月改定）', en: 'Checklist (revised December 2024)' },
   } },
   { id: 'npa-traffic-regulation', name: { ja: '交通規制情報 拡張版標準フォーマット（警察庁）', en: 'Traffic regulation information, extended standard format (National Police Agency)' }, parts: {
     'RoadRestriction/npa-traffic-regulation-format': { ja: '説明書 Ver: k_2.1', en: 'Manual, version k_2.1' },

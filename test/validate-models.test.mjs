@@ -512,7 +512,7 @@ test('an entity schema that rejects @context in key-values data fails', () =>
     /Task\/schema\.json: rejects example\.json with "@context"/));
 
 test('a model folder without ADOPTERS.yaml fails; an empty list is fine (#156)', () =>
-  withMutatedModels((d) => rm(join(d, 'disaster', 'EvacuationSite', 'ADOPTERS.yaml')), /EvacuationSite\/ADOPTERS\.yaml: file is required/));
+  withMutatedModels((d) => rm(join(d, 'disaster', 'DesignatedEmergencyEvacuationSite', 'ADOPTERS.yaml')), /DesignatedEmergencyEvacuationSite\/ADOPTERS\.yaml: file is required/));
 
 // NGSI-LD 1.8 JsonProperty and VocabProperty: the schema describes the value;
 // the examples carry the json / vocab member, also in key-values form.

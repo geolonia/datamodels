@@ -20,7 +20,7 @@ npx @geolonia/datamodels@0.4.5 search road closure --json
 
 ```text
 disaster/DesignatedShelter  指定避難所 / Designated shelter  datamodels.jp  https://datamodels.jp/models/disaster/DesignatedShelter/
-disaster/EvacuationShelter  避難所の運用状況 / Evacuation shelter operation  datamodels.jp  https://datamodels.jp/models/disaster/EvacuationShelter/
+disaster/ShelterOperation  避難所の運用状況 / Shelter operation  datamodels.jp  https://datamodels.jp/models/disaster/ShelterOperation/
 …
 4 of 18 models in 3 node(s) match
 ```

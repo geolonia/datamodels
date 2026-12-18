@@ -11,11 +11,11 @@ The data is Utsunomiya City's list of designated emergency evacuation sites (指
 
 ## First: entities and models {#model}
 
-Each record of data is an **entity**: one evacuation site is one entity. An entity has an **id** (a unique name), a **type** (`EvacuationSite`) and **attributes** (its name, its location, the hazards it is designated for).
+Each record of data is an **entity**: one evacuation site is one entity. An entity has an **id** (a unique name), a **type** (`DesignatedEmergencyEvacuationSite`) and **attributes** (its name, its location, the hazards it is designated for).
 
 A datamodels.jp **model** is the agreed list of attributes for a type, with the meaning of each. When two cities use the same model, their data fits together, and the same app works for both.
 
-<svg class="flow-diagram" viewBox="0 0 460 412" role="img" aria-label="The CSV file from Utsunomiya is converted into 198 entities of the model EvacuationSite (sites.json). In the optional second part, they are loaded into an NGSI-LD broker, queried and shown on a map." xmlns="http://www.w3.org/2000/svg"><defs><marker id="tut-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ah"/></marker></defs><rect class="box" x="20" y="8" width="420" height="58" rx="10"/><text class="t" x="230.0" y="33">sites.csv</text><text class="s" x="230.0" y="53">Utsunomiya's list, one row per site</text><rect class="box main" x="20" y="121" width="420" height="58" rx="10"/><text class="t" x="230.0" y="146">198 entities</text><text class="s" x="230.0" y="166">sites.json, in the model EvacuationSite</text><rect class="box d" x="20" y="234" width="420" height="58" rx="10"/><text class="t" x="230.0" y="259">NGSI-LD broker (e.g. GeonicDB)</text><text class="s" x="230.0" y="279">optional: stores and checks them</text><rect class="box d" x="20" y="347" width="420" height="58" rx="10"/><text class="t" x="230.0" y="372">Questions and a map</text><text class="s" x="230.0" y="392">optional: "sites for floods", "near the station"</text><line class="a" x1="230" y1="68" x2="230" y2="119" marker-end="url(#tut-ah)"/><text class="l" x="240" y="98">① convert</text><line class="a d" x1="230" y1="181" x2="230" y2="232" marker-end="url(#tut-ah)"/><text class="l" x="240" y="211">② load</text><line class="a d" x1="230" y1="294" x2="230" y2="345" marker-end="url(#tut-ah)"/><text class="l" x="240" y="324">③ query, ④ map</text></svg>
+<svg class="flow-diagram" viewBox="0 0 460 412" role="img" aria-label="The CSV file from Utsunomiya is converted into 198 entities of the model DesignatedEmergencyEvacuationSite (sites.json). In the optional second part, they are loaded into an NGSI-LD broker, queried and shown on a map." xmlns="http://www.w3.org/2000/svg"><defs><marker id="tut-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ah"/></marker></defs><rect class="box" x="20" y="8" width="420" height="58" rx="10"/><text class="t" x="230.0" y="33">sites.csv</text><text class="s" x="230.0" y="53">Utsunomiya's list, one row per site</text><rect class="box main" x="20" y="121" width="420" height="58" rx="10"/><text class="t" x="230.0" y="146">198 entities</text><text class="s" x="230.0" y="166">sites.json, in the model DesignatedEmergencyEvacuationSite</text><rect class="box d" x="20" y="234" width="420" height="58" rx="10"/><text class="t" x="230.0" y="259">NGSI-LD broker (e.g. GeonicDB)</text><text class="s" x="230.0" y="279">optional: stores and checks them</text><rect class="box d" x="20" y="347" width="420" height="58" rx="10"/><text class="t" x="230.0" y="372">Questions and a map</text><text class="s" x="230.0" y="392">optional: "sites for floods", "near the station"</text><line class="a" x1="230" y1="68" x2="230" y2="119" marker-end="url(#tut-ah)"/><text class="l" x="240" y="98">① convert</text><line class="a d" x1="230" y1="181" x2="230" y2="232" marker-end="url(#tut-ah)"/><text class="l" x="240" y="211">② load</text><line class="a d" x1="230" y1="294" x2="230" y2="345" marker-end="url(#tut-ah)"/><text class="l" x="240" y="324">③ query, ④ map</text></svg>
 
 ## What you need {#before}
 
@@ -40,19 +40,20 @@ Open it in a spreadsheet if you like. Each row is one site, with columns such as
 
 ## 2. Convert it into the catalog model {#convert}
 
-Converting turns each row of the CSV into one entity that follows the model. The catalog's model for these sites is [EvacuationSite](/en/models/disaster/EvacuationSite/), and it comes with a **mapping file** (`jichitai-opendata-site`) that says which column becomes which attribute. So the converter needs no code from you:
+Converting turns each row of the CSV into one entity that follows the model. The catalog's model for these sites is [DesignatedEmergencyEvacuationSite](/en/models/disaster/DesignatedEmergencyEvacuationSite/), and it comes with a **mapping file** (`jichitai-opendata-site`) that says which column becomes which attribute. So the converter needs no code from you:
 
 ```bash
 npx @geolonia/datamodels@0.4.5 convert \
-  disaster/EvacuationSite jichitai-opendata-site sites.csv --out sites.json
+  disaster/DesignatedEmergencyEvacuationSite jichitai-opendata-site sites.csv \
+  --out sites.json
 ```
 
 **What happened:** each row became one entity, and each entity was checked against the model. The converter lists what it repaired, for example local government codes that lost their leading zero in the spreadsheet (`92011 → 092011`). It also leaves out the column 所在地_市区町村, because it holds a full address, not a city name; the full address is still kept. All 198 sites are valid. Look at the first one in `sites.json`, shortened here (the address, the telephone number and a few more attributes are left out):
 
 ```json
 {
-  "id": "urn:ngsi-ld:EvacuationSite:092011-1",
-  "type": "EvacuationSite",
+  "id": "urn:ngsi-ld:DesignatedEmergencyEvacuationSite:092011-1",
+  "type": "DesignatedEmergencyEvacuationSite",
   "name": "中央小学校",
   "location": { "type": "Point", "coordinates": [139.8847723, 36.55925966] },
   "hazardTypes": ["flood", "landslide", "earthquake"],
@@ -100,17 +101,18 @@ First convert the data once more, into the form a broker takes:
 
 ```bash
 npx @geolonia/datamodels@0.4.5 convert \
-  disaster/EvacuationSite jichitai-opendata-site sites.csv \
+  disaster/DesignatedEmergencyEvacuationSite jichitai-opendata-site sites.csv \
   --normalized --out sites.jsonld
 ```
 
 `--normalized` writes the same data in the normalized form, the form the NGSI-LD standard uses to send it, and adds an **@context**. The @context works like a dictionary: it tells the broker that `name` here means `https://uri.etsi.org/ngsi-ld/name` and `hazardTypes` means `https://datamodels.jp/ns/disaster/hazardTypes`. These full names (**IRIs**) are unique on the whole web, so two systems never mix up two different meanings of "name".
 
-Then tell the broker about the model. From then on it checks every EvacuationSite it receives against the model, and refuses those that do not fit. Then load the file:
+Then tell the broker about the model. From then on it checks every DesignatedEmergencyEvacuationSite it receives against the model, and refuses those that do not fit. Then load the file:
 
 ```bash
 BASE=https://datamodels.jp
-curl -sSf -o model.json "$BASE/adapters/geonicdb/disaster/EvacuationSite.json"
+curl -sSf -o model.json \
+  "$BASE/adapters/geonicdb/disaster/DesignatedEmergencyEvacuationSite.json"
 geonic models create @model.json
 geonic import sites.jsonld --input-format json
 ```
@@ -125,35 +127,35 @@ The broker stored the full names (IRIs) from the @context. When you ask, give it
 C=https://datamodels.jp/context/disaster/v1.jsonld
 
 # How many sites?                                              → 198
-geonic entities list --type EvacuationSite --context $C --count-only
+geonic entities list --type DesignatedEmergencyEvacuationSite --context $C --count-only
 
 # Sites for floods                                             → 79
-geonic entities list --type EvacuationSite --context $C --count-only \
+geonic entities list --type DesignatedEmergencyEvacuationSite --context $C --count-only \
   --query 'hazardTypes=="flood"'
 
 # ... that are also designated shelters                       → 69
-geonic entities list --type EvacuationSite --context $C --count-only \
+geonic entities list --type DesignatedEmergencyEvacuationSite --context $C --count-only \
   --query 'hazardTypes=="flood";alsoDesignatedShelter==true'
 ```
 
 `--query` filters by attribute (`;` means "and"). Now by place, the sites within 1 km of Utsunomiya Station, with their names:
 
 ```bash
-geonic entities list --type EvacuationSite --context $C --key-values \
+geonic entities list --type DesignatedEmergencyEvacuationSite --context $C --key-values \
   --georel 'near;maxDistance==1000' --geometry Point \
   --coords '[139.8986,36.5592]' --attrs name
 ```
 
 Five sites, among them 東小学校 and 駅東公園. `--key-values` asks for the key-values form, the simple form you saw first in step 2.
 
-**Try without `--context`:** the same question finds nothing. Without the dictionary, the broker does not know that `EvacuationSite` means `https://datamodels.jp/ns/disaster/EvacuationSite`.
+**Try without `--context`:** the same question finds nothing. Without the dictionary, the broker does not know that `DesignatedEmergencyEvacuationSite` means `https://datamodels.jp/ns/disaster/DesignatedEmergencyEvacuationSite`.
 
 ### 5. Show it on a map {#map}
 
 Map tools read **GeoJSON**. Get all sites in the key-values form and turn them into GeoJSON with jq:
 
 ```bash
-geonic entities list --type EvacuationSite --context $C --key-values \
+geonic entities list --type DesignatedEmergencyEvacuationSite --context $C --key-values \
   --limit 1000 > sites-kv.json
 jq '{type: "FeatureCollection", features: map({type: "Feature",
   geometry: .location, properties: {id, name, hazardTypes,
@@ -179,7 +181,7 @@ geonic entities create @no-name.json
 jq '.[2] | .id += "-test" | .capacity = {type: "Property", value: 500}' \
   sites.jsonld > extra.json
 geonic entities create @extra.json
-# → Attribute 'capacity' is not defined in data model 'EvacuationSite'
+# → Attribute 'capacity' is not defined in data model 'DesignatedEmergencyEvacuationSite'
 ```
 
 This is what keeps the data clean when many people and apps write to the same broker.

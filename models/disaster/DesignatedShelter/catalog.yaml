@@ -2,8 +2,8 @@ title:
   ja: 指定避難所
   en: Designated shelter
 description:
-  ja: "指定避難所（災害対策基本法第 49 条の 7）1 か所のデータです。避難した人が一定期間滞在する施設の基本情報（名称、所在地など）を持ちます。市町村が登録し、国土地理院が公開しています。開設状況や避難者数は、このモデルではなく EvacuationShelter で表し、その shelter からここを参照します。"
-  en: One designated shelter (指定避難所, Basic Act on Disaster Management Art. 49-7), the master record of a facility where evacuees stay for a while, as municipalities register it and GSI publishes it. Opening status and evacuee counts are not here (that is EvacuationShelter, which links here with shelter).
+  ja: "指定避難所（災害対策基本法第 49 条の 7）1 か所のデータです。避難した人が一定期間滞在する施設の基本情報（名称、所在地など）を持ちます。市町村が登録し、国土地理院が公開しています。開設状況や避難者数は、このモデルではなく ShelterOperation で表し、その shelter からここを参照します。"
+  en: One designated shelter (指定避難所, Basic Act on Disaster Management Art. 49-7), the master record of a facility where evacuees stay for a while, as municipalities register it and GSI publishes it. Opening status and evacuee counts are not here (that is ShelterOperation, which links here with shelter).
 status: draft
 tags:
   - disaster-response
@@ -19,8 +19,8 @@ attributes:
     ja: "市町村の避難所一覧での ID（市町村の中で一意）。nationalShelterId が無いときは必須です。"
     en: The shelter's ID in the municipality's own list (unique within it). Required when nationalShelterId is not given
   nationalShelterId:
-    ja: "全国共通避難所・避難場所 ID（14 文字。国土地理院のデータの「共通 ID」）。このモデルで使えるのは、種別コード 11（一般の指定避難所）と 12（福祉避難所）だけです。ID の構造と出典は、EvacuationShelter の対応表「全国共通避難所・避難場所 ID」（gsi-national-shelter-id）にまとめています。externalShelterId が無いときは必須です。"
-    en: "The nationwide common shelter/evacuation-site ID (14 characters, the '共通ID' of GSI's data). Only type codes 11 (general designated shelter) and 12 (welfare shelter) are valid on this model. Its structure and source are described once, in EvacuationShelter's mapping 'nationwide common shelter/evacuation-site ID' (gsi-national-shelter-id). Required when externalShelterId is not given"
+    ja: "全国共通避難所・避難場所 ID（14 文字。国土地理院のデータの「共通 ID」）。このモデルで使えるのは、種別コード 11（一般の指定避難所）と 12（福祉避難所）だけです。ID の構造と出典は、ShelterOperation の対応表「全国共通避難所・避難場所 ID」（gsi-national-shelter-id）にまとめています。externalShelterId が無いときは必須です。"
+    en: "The nationwide common shelter/evacuation-site ID (14 characters, the '共通ID' of GSI's data). Only type codes 11 (general designated shelter) and 12 (welfare shelter) are valid on this model. Its structure and source are described once, in ShelterOperation's mapping 'nationwide common shelter/evacuation-site ID' (gsi-national-shelter-id). Required when externalShelterId is not given"
   localGovernmentCode:
     ja: "指定する市町村の全国地方公共団体コード（検査数字を含む 6 桁）"
     en: Local government code (6 digits including the check digit) of the municipality that designates the shelter
@@ -43,8 +43,8 @@ attributes:
     ja: "同じ住所に指定緊急避難場所があるとき true"
     en: true when a designated emergency evacuation site has the same address
   site:
-    ja: 同じ場所の指定緊急避難場所（EvacuationSite）
-    en: The designated emergency evacuation site (EvacuationSite) at the same place
+    ja: 同じ場所の指定緊急避難場所（DesignatedEmergencyEvacuationSite）
+    en: The designated emergency evacuation site (DesignatedEmergencyEvacuationSite) at the same place
   designationNotes:
     ja: その他市町村長が必要と認める事項
     en: Other matters the mayor considers necessary

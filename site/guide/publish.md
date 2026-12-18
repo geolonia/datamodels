@@ -9,7 +9,7 @@ description: 自治体が CSV で公開している一覧（避難場所、AED �
 
 同じモデルの JSON なら、アプリを作る人は、どの自治体の一覧も同じプログラムで読めます。
 
-<svg class="flow-diagram" viewBox="0 0 460 370" role="img" aria-label="宇都宮市の CSV の 1 行（名称が中央小学校、災害種別_洪水が 1）を、対応表を使う convert で変換すると、モデル EvacuationSite のエンティティが 1 つできる。key-values の形の JSON で、災害種別_洪水の 1 は hazardTypes の flood になる。" xmlns="http://www.w3.org/2000/svg"><defs><marker id="pub-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="ah"/></marker></defs><rect class="box" x="20" y="8" width="420" height="100" rx="10"/><text class="t" x="230" y="32">宇都宮市の CSV（1 行）</text><text class="l" x="32" y="60">名称</text><text class="c" x="32" y="90">中央小学校</text><text class="l" x="124" y="60">緯度</text><text class="c" x="124" y="90">36.55925966</text><text class="l" x="214" y="60">経度</text><text class="c" x="214" y="90">139.8847723</text><text class="l hl" x="310" y="60">災害種別_洪水</text><text class="c hl" x="310" y="90">1</text><text class="l" x="420" y="60">…</text><text class="c" x="420" y="90">…</text><line class="a" x1="32" y1="70" x2="428" y2="70"/><line class="a" x1="230" y1="108" x2="230" y2="150" marker-end="url(#pub-ah)"/><text class="l" x="240" y="134">convert（対応表を使う）</text><rect class="box main" x="20" y="152" width="420" height="210" rx="10"/><text class="t" x="230" y="176">エンティティ（key-values の形）</text><text class="s" x="230" y="196">モデル EvacuationSite の JSON（一部を省略）</text><text class="c" x="40.0" y="222">{</text><text class="c" x="54.4" y="240">"type": "EvacuationSite",</text><text class="c" x="54.4" y="258">"name": "中央小学校",</text><text class="c" x="54.4" y="276">"location": { "type": "Point",</text><text class="c" x="68.8" y="294">"coordinates": [139.8847723, 36.55925966] },</text><text class="c" x="54.4" y="312">"hazardTypes": [<tspan class="hl">"flood"</tspan>, "landslide", "earthquake"]</text><text class="c" x="54.4" y="330">…</text><text class="c" x="40.0" y="348">}</text></svg>
+<svg class="flow-diagram" viewBox="0 0 460 370" role="img" aria-label="宇都宮市の CSV の 1 行（名称が中央小学校、災害種別_洪水が 1）を、対応表を使う convert で変換すると、モデル DesignatedEmergencyEvacuationSite のエンティティが 1 つできる。key-values の形の JSON で、災害種別_洪水の 1 は hazardTypes の flood になる。" xmlns="http://www.w3.org/2000/svg"><defs><marker id="pub-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="ah"/></marker></defs><rect class="box" x="20" y="8" width="420" height="100" rx="10"/><text class="t" x="230" y="32">宇都宮市の CSV（1 行）</text><text class="l" x="32" y="60">名称</text><text class="c" x="32" y="90">中央小学校</text><text class="l" x="124" y="60">緯度</text><text class="c" x="124" y="90">36.55925966</text><text class="l" x="214" y="60">経度</text><text class="c" x="214" y="90">139.8847723</text><text class="l hl" x="310" y="60">災害種別_洪水</text><text class="c hl" x="310" y="90">1</text><text class="l" x="420" y="60">…</text><text class="c" x="420" y="90">…</text><line class="a" x1="32" y1="70" x2="428" y2="70"/><line class="a" x1="230" y1="108" x2="230" y2="150" marker-end="url(#pub-ah)"/><text class="l" x="240" y="134">convert（対応表を使う）</text><rect class="box main" x="20" y="152" width="420" height="210" rx="10"/><text class="t" x="230" y="176">エンティティ（key-values の形）</text><text class="s" x="230" y="196">モデル DesignatedEmergencyEvacuationSite の JSON（一部を省略）</text><text class="c" x="40.0" y="222">{</text><text class="c" x="54.4" y="240">"type": "DesignatedEmergencyEvacuationSite",</text><text class="c" x="54.4" y="258">"name": "中央小学校",</text><text class="c" x="54.4" y="276">"location": { "type": "Point",</text><text class="c" x="68.8" y="294">"coordinates": [139.8847723, 36.55925966] },</text><text class="c" x="54.4" y="312">"hazardTypes": [<tspan class="hl">"flood"</tspan>, "landslide", "earthquake"]</text><text class="c" x="54.4" y="330">…</text><text class="c" x="40.0" y="348">}</text></svg>
 
 - **モデル**：避難場所や AED などの種類ごとに、属性の名前と意味を決めたものです。
 - **エンティティ**：データの 1 件です。CSV の 1 行が、1 つのエンティティになります。
@@ -25,7 +25,7 @@ description: 自治体が CSV で公開している一覧（避難場所、AED �
 
 多くの自治体は、デジタル庁の自治体標準オープンデータセットに従って一覧を公開しています。従っている一覧は、カタログの対応表でそのまま変換できます。変換できるのは、データ項目定義書 A の次のシートの一覧です。
 
-- **03 指定緊急避難場所一覧**：モデル [`disaster/EvacuationSite`](/models/disaster/EvacuationSite/)、対応表 `jichitai-opendata-site`
+- **03 指定緊急避難場所一覧**：モデル [`disaster/DesignatedEmergencyEvacuationSite`](/models/disaster/DesignatedEmergencyEvacuationSite/)、対応表 `jichitai-opendata-site`
 - **08 AED設置箇所一覧**：モデル [`facility/AEDLocation`](/models/facility/AEDLocation/)、対応表 `jichitai-opendata-aed`
 - **10 医療機関一覧**：モデル [`facility/MedicalInstitution`](/models/facility/MedicalInstitution/)、対応表 `jichitai-opendata-medical`
 - **13 公衆トイレ一覧**：モデル [`facility/PublicToilet`](/models/facility/PublicToilet/)、対応表 `jichitai-opendata-toilet`
@@ -40,7 +40,8 @@ description: 自治体が CSV で公開している一覧（避難場所、AED �
 
 ```bash
 npx @geolonia/datamodels@0.4.5 convert \
-  disaster/EvacuationSite jichitai-opendata-site sites.csv --out sites.json
+  disaster/DesignatedEmergencyEvacuationSite jichitai-opendata-site sites.csv \
+  --out sites.json
 ```
 
 行末の `\` は、コマンドが次の行に続くという印です。Windows のコマンドプロンプトや PowerShell では、1 行にまとめて書きます。引数は、モデル、対応表、CSV ファイルの順です。自分の一覧では、上に挙げたシートから、合うモデルと対応表を選びます。`--out` は、書き出す JSON ファイルです。JSON は、CSV が Shift_JIS でも UTF-8 で書き出されます。1 件目の中身は、[チュートリアルの手順 2](/guide/tutorial#convert)で見られます。
@@ -48,7 +49,7 @@ npx @geolonia/datamodels@0.4.5 convert \
 2026-10-12 に実行したときの出力です。省略はしていません（標準エラー出力）。
 
 ```text
-sites.csv: shift_jis, 198 row(s), 198 valid EvacuationSite, 0 invalid
+sites.csv: shift_jis, 198 row(s), 198 valid DesignatedEmergencyEvacuationSite, 0 invalid
   repaired 396×: localGovernmentCode: restored the leading zero (e.g. 92011 → 092011)
   repaired 198×: addressLocality: left out 所在地_市区町村: not a municipality name (e.g. 宇都宮市中央本町1-29)
 ```
@@ -70,9 +71,9 @@ sites.csv: shift_jis, 198 row(s), 198 valid EvacuationSite, 0 invalid
 
 <!-- languages: own code -->
 ```text
-上の CSV を、datamodels.jp のモデル EvacuationSite に変換した JSON です（key-values の形）。
-モデル：https://datamodels.jp/models/disaster/EvacuationSite/
-JSON Schema：https://datamodels.jp/schema/disaster/EvacuationSite/v1.json
+上の CSV を、datamodels.jp のモデル DesignatedEmergencyEvacuationSite に変換した JSON です（key-values の形）。
+モデル：https://datamodels.jp/models/disaster/DesignatedEmergencyEvacuationSite/
+JSON Schema：https://datamodels.jp/schema/disaster/DesignatedEmergencyEvacuationSite/v1.json
 @context：https://datamodels.jp/context/disaster/v1.jsonld
 ```
 

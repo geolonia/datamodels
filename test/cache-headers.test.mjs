@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { ROOT } from '../scripts/lib/models.mjs';
 import { exactVersionHeaderRules, exactCacheControl, IMMUTABLE_CACHE, PRERELEASE_CACHE } from '../scripts/lib/cache.mjs';
 
-const paths = ['/context/disaster/v1.0.0.jsonld', '/schema/disaster/EvacuationSite/v1.0.0.json', '/context/disaster/v1.0.0.jsonld'];
+const paths = ['/context/disaster/v1.0.0.jsonld', '/schema/disaster/DesignatedEmergencyEvacuationSite/v1.0.0.json', '/context/disaster/v1.0.0.jsonld'];
 
 // Rules as Cloudflare reads them: path -> the Cache-Control it ends up with
 // (a `! Header` line detaches what earlier matching rules set).
@@ -23,7 +23,7 @@ function parse(lines) {
 
 test('pre-release: exact versions get the short cache, detached from the glob rule', () => {
   const rules = parse(exactVersionHeaderRules(paths, { prerelease: true }));
-  assert.deepEqual([...rules.keys()], ['/context/disaster/v1.0.0.jsonld', '/schema/disaster/EvacuationSite/v1.0.0.json']);
+  assert.deepEqual([...rules.keys()], ['/context/disaster/v1.0.0.jsonld', '/schema/disaster/DesignatedEmergencyEvacuationSite/v1.0.0.json']);
   for (const lines of rules.values()) assert.deepEqual(lines, ['! Cache-Control', `Cache-Control: ${PRERELEASE_CACHE}`]);
   assert.doesNotMatch(exactVersionHeaderRules(paths, { prerelease: true }).join('\n'), /immutable|31536000/);
 });

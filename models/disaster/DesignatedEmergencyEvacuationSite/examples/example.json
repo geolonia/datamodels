@@ -1,6 +1,6 @@
 {
-  "id": "urn:ngsi-ld:EvacuationSite:0012",
-  "type": "EvacuationSite",
+  "id": "urn:ngsi-ld:DesignatedEmergencyEvacuationSite:0012",
+  "type": "DesignatedEmergencyEvacuationSite",
   "name": "都立一橋高校",
   "nameKana": "トリツヒトツバシコウコウ",
   "externalSiteId": "13101-0012",

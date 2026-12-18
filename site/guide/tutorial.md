@@ -11,11 +11,11 @@ description: 実際のオープンデータを、カタログのモデルに変�
 
 ## はじめに：エンティティとモデル {#model}
 
-データの 1 件 1 件を**エンティティ**と呼びます。避難場所 1 か所が、1 つのエンティティです。エンティティには、**id**（一意の名前）、**型**（ここでは `EvacuationSite`）、**属性**（名称、位置、対象となる災害の種別など）があります。
+データの 1 件 1 件を**エンティティ**と呼びます。避難場所 1 か所が、1 つのエンティティです。エンティティには、**id**（一意の名前）、**型**（ここでは `DesignatedEmergencyEvacuationSite`）、**属性**（名称、位置、対象となる災害の種別など）があります。
 
 datamodels.jp の**モデル**は、型ごとに、どんな属性をどんな意味で持つかを決めたものです。2 つの市が同じモデルを使えば、データの形がそろい、同じアプリを両方の市で使えます。
 
-<svg class="flow-diagram" viewBox="0 0 460 412" role="img" aria-label="宇都宮市の CSV ファイルを、モデル EvacuationSite の 198 のエンティティ（sites.json）に変換する。後半は任意で、NGSI-LD ブローカーに入れ、検索して地図に表示する" xmlns="http://www.w3.org/2000/svg"><defs><marker id="tut-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ah"/></marker></defs><rect class="box" x="20" y="8" width="420" height="58" rx="10"/><text class="t" x="230.0" y="33">sites.csv</text><text class="s" x="230.0" y="53">宇都宮市の一覧（1 行が 1 か所）</text><rect class="box main" x="20" y="121" width="420" height="58" rx="10"/><text class="t" x="230.0" y="146">198 のエンティティ</text><text class="s" x="230.0" y="166">sites.json（モデル EvacuationSite）</text><rect class="box d" x="20" y="234" width="420" height="58" rx="10"/><text class="t" x="230.0" y="259">NGSI-LD ブローカー（例：GeonicDB）</text><text class="s" x="230.0" y="279">任意：保存し、モデルで検証する</text><rect class="box d" x="20" y="347" width="420" height="58" rx="10"/><text class="t" x="230.0" y="372">検索と地図</text><text class="s" x="230.0" y="392">任意：「洪水の避難場所」「駅の近く」</text><line class="a" x1="230" y1="68" x2="230" y2="119" marker-end="url(#tut-ah)"/><text class="l" x="240" y="98">① 変換</text><line class="a d" x1="230" y1="181" x2="230" y2="232" marker-end="url(#tut-ah)"/><text class="l" x="240" y="211">② 投入</text><line class="a d" x1="230" y1="294" x2="230" y2="345" marker-end="url(#tut-ah)"/><text class="l" x="240" y="324">③ 検索、④ 地図</text></svg>
+<svg class="flow-diagram" viewBox="0 0 460 412" role="img" aria-label="宇都宮市の CSV ファイルを、モデル DesignatedEmergencyEvacuationSite の 198 のエンティティ（sites.json）に変換する。後半は任意で、NGSI-LD ブローカーに入れ、検索して地図に表示する" xmlns="http://www.w3.org/2000/svg"><defs><marker id="tut-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ah"/></marker></defs><rect class="box" x="20" y="8" width="420" height="58" rx="10"/><text class="t" x="230.0" y="33">sites.csv</text><text class="s" x="230.0" y="53">宇都宮市の一覧（1 行が 1 か所）</text><rect class="box main" x="20" y="121" width="420" height="58" rx="10"/><text class="t" x="230.0" y="146">198 のエンティティ</text><text class="s" x="230.0" y="166">sites.json（モデル DesignatedEmergencyEvacuationSite）</text><rect class="box d" x="20" y="234" width="420" height="58" rx="10"/><text class="t" x="230.0" y="259">NGSI-LD ブローカー（例：GeonicDB）</text><text class="s" x="230.0" y="279">任意：保存し、モデルで検証する</text><rect class="box d" x="20" y="347" width="420" height="58" rx="10"/><text class="t" x="230.0" y="372">検索と地図</text><text class="s" x="230.0" y="392">任意：「洪水の避難場所」「駅の近く」</text><line class="a" x1="230" y1="68" x2="230" y2="119" marker-end="url(#tut-ah)"/><text class="l" x="240" y="98">① 変換</text><line class="a d" x1="230" y1="181" x2="230" y2="232" marker-end="url(#tut-ah)"/><text class="l" x="240" y="211">② 投入</text><line class="a d" x1="230" y1="294" x2="230" y2="345" marker-end="url(#tut-ah)"/><text class="l" x="240" y="324">③ 検索、④ 地図</text></svg>
 
 ## 用意するもの {#before}
 
@@ -40,19 +40,20 @@ curl -sSfL -o sites.csv "$HOST/$SET/$FILE/092011_evacuation_space_sanitized_new.
 
 ## 2. カタログのモデルに変換する {#convert}
 
-変換すると、CSV の 1 行が、モデルに合った 1 つのエンティティになります。この避難場所に当たるカタログのモデルは [EvacuationSite](/models/disaster/EvacuationSite/) です。このモデルには、どの列をどの属性にするかを書いた**対応表**（`jichitai-opendata-site`）が用意されています。そのため、変換のコードを自分で書く必要はありません。
+変換すると、CSV の 1 行が、モデルに合った 1 つのエンティティになります。この避難場所に当たるカタログのモデルは [DesignatedEmergencyEvacuationSite](/models/disaster/DesignatedEmergencyEvacuationSite/) です。このモデルには、どの列をどの属性にするかを書いた**対応表**（`jichitai-opendata-site`）が用意されています。そのため、変換のコードを自分で書く必要はありません。
 
 ```bash
 npx @geolonia/datamodels@0.4.5 convert \
-  disaster/EvacuationSite jichitai-opendata-site sites.csv --out sites.json
+  disaster/DesignatedEmergencyEvacuationSite jichitai-opendata-site sites.csv \
+  --out sites.json
 ```
 
 **何が起きたか：** CSV の 1 行が 1 つのエンティティになり、1 件ずつモデルで検証されました。変換ツールは、自動で直した箇所も表示します。たとえば、表計算ソフトで先頭の 0 が落ちた地方公共団体コード（`92011 → 092011`）です。列 `所在地_市区町村` は使わずに省きます。市区町村名ではなく住所が入っているためです。住所そのものは残ります。198 か所すべてが有効でした。`sites.json` の最初の 1 件を見てみましょう。ここでは、住所や電話番号など、一部の属性を省いています。
 
 ```json
 {
-  "id": "urn:ngsi-ld:EvacuationSite:092011-1",
-  "type": "EvacuationSite",
+  "id": "urn:ngsi-ld:DesignatedEmergencyEvacuationSite:092011-1",
+  "type": "DesignatedEmergencyEvacuationSite",
   "name": "中央小学校",
   "location": { "type": "Point", "coordinates": [139.8847723, 36.55925966] },
   "hazardTypes": ["flood", "landslide", "earthquake"],
@@ -100,17 +101,18 @@ geonic auth login --tenant "<your-tenant>"
 
 ```bash
 npx @geolonia/datamodels@0.4.5 convert \
-  disaster/EvacuationSite jichitai-opendata-site sites.csv \
+  disaster/DesignatedEmergencyEvacuationSite jichitai-opendata-site sites.csv \
   --normalized --out sites.jsonld
 ```
 
 `--normalized` を付けると、同じデータを、ブローカーが受け取る NGSI-LD の normalized の形で書き出し、**@context** を付けます。@context は辞書のようなものです。たとえば、`name` が `https://uri.etsi.org/ngsi-ld/name` を指すことをブローカーに伝えます。`hazardTypes` は `https://datamodels.jp/ns/disaster/hazardTypes` を指します。この完全な名前（**IRI**）は Web 全体で一意なので、別々のシステムが、意味の違う「name」を取り違えることはありません。
 
-次に、ブローカーにモデルを登録します。登録すると、ブローカーは EvacuationSite を受け取るたびにモデルで検証し、合わないデータを受け付けなくなります。そのあとで、ファイルのデータを入れます。
+次に、ブローカーにモデルを登録します。登録すると、ブローカーは DesignatedEmergencyEvacuationSite を受け取るたびにモデルで検証し、合わないデータを受け付けなくなります。そのあとで、ファイルのデータを入れます。
 
 ```bash
 BASE=https://datamodels.jp
-curl -sSf -o model.json "$BASE/adapters/geonicdb/disaster/EvacuationSite.json"
+curl -sSf -o model.json \
+  "$BASE/adapters/geonicdb/disaster/DesignatedEmergencyEvacuationSite.json"
 geonic models create @model.json
 geonic import sites.jsonld --input-format json
 ```
@@ -125,35 +127,35 @@ geonic import sites.jsonld --input-format json
 C=https://datamodels.jp/context/disaster/v1.jsonld
 
 # 全部で何か所？                                               → 198
-geonic entities list --type EvacuationSite --context $C --count-only
+geonic entities list --type DesignatedEmergencyEvacuationSite --context $C --count-only
 
 # 洪水の避難場所                                               → 79
-geonic entities list --type EvacuationSite --context $C --count-only \
+geonic entities list --type DesignatedEmergencyEvacuationSite --context $C --count-only \
   --query 'hazardTypes=="flood"'
 
 # そのうち指定避難所も兼ねるもの                               → 69
-geonic entities list --type EvacuationSite --context $C --count-only \
+geonic entities list --type DesignatedEmergencyEvacuationSite --context $C --count-only \
   --query 'hazardTypes=="flood";alsoDesignatedShelter==true'
 ```
 
 `--query` は属性で絞り込みます（`;` は「かつ」）。次は場所で絞り込みます。宇都宮駅から 1 km 以内の避難場所を、名称付きで取り出します。
 
 ```bash
-geonic entities list --type EvacuationSite --context $C --key-values \
+geonic entities list --type DesignatedEmergencyEvacuationSite --context $C --key-values \
   --georel 'near;maxDistance==1000' --geometry Point \
   --coords '[139.8986,36.5592]' --attrs name
 ```
 
 東小学校や駅東公園など、5 か所が見つかります。`--key-values` は、手順 2 で最初に見た単純な形（key-values の形）で返すように指定するオプションです。
 
-**`--context` を外して試してみてください：** 同じ検索でも、何も見つかりません。辞書が無いと、`EvacuationSite` が `https://datamodels.jp/ns/disaster/EvacuationSite` のことだと、ブローカーには分からないからです。
+**`--context` を外して試してみてください：** 同じ検索でも、何も見つかりません。辞書が無いと、ブローカーには `DesignatedEmergencyEvacuationSite` の意味が分からないからです。辞書は、この名前を `https://datamodels.jp/ns/disaster/DesignatedEmergencyEvacuationSite` に置き換えます。
 
 ### 5. 地図に表示する {#map}
 
 地図のツールは **GeoJSON** を読み込みます。すべての避難場所を key-values の形で取り出し、jq で GeoJSON に変換します。
 
 ```bash
-geonic entities list --type EvacuationSite --context $C --key-values \
+geonic entities list --type DesignatedEmergencyEvacuationSite --context $C --key-values \
   --limit 1000 > sites-kv.json
 jq '{type: "FeatureCollection", features: map({type: "Feature",
   geometry: .location, properties: {id, name, hazardTypes,
@@ -179,7 +181,7 @@ geonic entities create @no-name.json
 jq '.[2] | .id += "-test" | .capacity = {type: "Property", value: 500}' \
   sites.jsonld > extra.json
 geonic entities create @extra.json
-# → Attribute 'capacity' is not defined in data model 'EvacuationSite'
+# → Attribute 'capacity' is not defined in data model 'DesignatedEmergencyEvacuationSite'
 ```
 
 大勢の人や多くのアプリが同じブローカーに書き込んでも、これでデータの品質が保たれます。

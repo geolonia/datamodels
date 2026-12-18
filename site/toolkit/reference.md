@@ -221,7 +221,7 @@ datamodels convert <subject>/<Type> <mapping> <file.csv> [options]
 
 | 引数・オプション | 既定値 | 内容 |
 |---|---|---|
-| `<subject>/<Type>` | | モデル。ページにあるとおりに書く（`disaster/EvacuationSite` など） |
+| `<subject>/<Type>` | | モデル。ページにあるとおりに書く（`disaster/DesignatedEmergencyEvacuationSite` など） |
 | `<mapping>` | | モデルの対応表の名前、自分の対応表（パス、または `.yaml` か `.yml` で終わる名前）、またはモデルの CSV テンプレートの列を持つ CSV のための `csv-template` |
 | `<file.csv>` | | 一覧。UTF-8 か Shift_JIS |
 | `--set <attribute=value>` | | 一覧に無い値。複数あれば繰り返す。対応表が値を入れる項目だけに使える |
@@ -245,7 +245,7 @@ datamodels mapping <subject>/<Type> <file.csv> [options]
 
 | 引数・オプション | 既定値 | 内容 |
 |---|---|---|
-| `<subject>/<Type>` | | モデル。ページにあるとおりに書く（`disaster/EvacuationSite` など） |
+| `<subject>/<Type>` | | モデル。ページにあるとおりに書く（`disaster/DesignatedEmergencyEvacuationSite` など） |
 | `<file.csv>` | | 一覧。UTF-8 か Shift_JIS |
 | `--out <file.yaml>` | 標準出力 | 新しいファイルに書き出す。既にあるファイルには書き込まない |
 | `--site <URL\|dir>` | `https://datamodels.jp` | カタログを読むところ。サイトと同じ構成のフォルダーでもよい |
@@ -262,7 +262,7 @@ datamodels export <subject>/<Type> [dir] --to <adapters> [options]
 
 | 引数・オプション | 既定値 | 内容 |
 |---|---|---|
-| `<subject>/<Type>` | | モデル（`disaster/EvacuationSite` など）、またはその型の IRI |
+| `<subject>/<Type>` | | モデル（`disaster/DesignatedEmergencyEvacuationSite` など）、またはその型の IRI |
 | `[dir]` | `.` | ノード。`--index` が無く、ノードにそのモデルがあれば、それを使う |
 | `--to <adapters>` | （必須） | `csv`、`table-schema`、`ai`、`postgis` の 1 つ以上。カンマ区切り |
 | `--out <dir>` | `.` | ファイルを書き出すところ。ファイル名は `<Type>.<ext>` |
