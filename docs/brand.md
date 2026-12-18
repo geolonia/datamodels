@@ -82,7 +82,7 @@ tip, deprecated = danger); `tip` is green (custom.css).
 - Code, URLs, type names, versions: IBM Plex Mono 400 / 500 / 600
 
 Headings in Japanese use `font-feature-settings: 'palt'`. Type names
-(`EvacuationSite`) are always monospace, also in prose.
+(`DesignatedEmergencyEvacuationSite`) are always monospace, also in prose.
 
 ## 6. Voice
 

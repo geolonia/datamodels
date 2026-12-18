@@ -201,7 +201,7 @@ test('an unknown method, an unknown tool and bad arguments are errors, not crash
 test('an unknown model is a tool error that suggests close models', async () => {
   const r = await call('get_model', { model: 'Shelter' });
   assert.match(r.error, /No model "Shelter"/);
-  assert.match(r.error, /disaster\/(DesignatedShelter|EvacuationShelter)/);
+  assert.match(r.error, /disaster\/(DesignatedShelter|ShelterOperation)/);
   assert.match((await call('validate', { model: 'Nope', entity: {} })).error, /No model "Nope"/);
 });
 

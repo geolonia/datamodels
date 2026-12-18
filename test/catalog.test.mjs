@@ -80,7 +80,7 @@ test('every model lists its attributes with type, NGSI-LD type and required, as 
       if (p['x-iri']) assert.equal(a.iri, p['x-iri']);
     }
   }
-  const site = models.find((x) => x.m.type === 'EvacuationSite').entry;
+  const site = models.find((x) => x.m.type === 'DesignatedEmergencyEvacuationSite').entry;
   const address = site.attributes.find((a) => a.name === 'address');
   assert.equal(address.valueModel, 'https://datamodels.jp/ns/common/JapaneseAddress');
   // Every valueModel is a catalog value type; a point-restricted location still names Geometry.

@@ -5,7 +5,7 @@ description: モデルの CSV テンプレートに入力し、Table Schema に�
 
 # 表計算ソフト（CSV）で使う
 
-エンティティのモデルのページの**ダウンロード**の行には、**CSV テンプレート**とその **Table Schema** があります（Geometry などの値型にはありません）。これを使うと、表計算ソフトで作業する人も、JSON を書かずにモデルの形のデータを作れます。このページでは、[指定緊急避難場所（EvacuationSite）](/models/disaster/EvacuationSite/)のテンプレートに入力して検証し、NGSI-LD のエンティティに変換します。
+エンティティのモデルのページの**ダウンロード**の行には、**CSV テンプレート**とその **Table Schema** があります（Geometry などの値型にはありません）。これを使うと、表計算ソフトで作業する人も、JSON を書かずにモデルの形のデータを作れます。このページでは、[指定緊急避難場所（DesignatedEmergencyEvacuationSite）](/models/disaster/DesignatedEmergencyEvacuationSite/)のテンプレートに入力して検証し、NGSI-LD のエンティティに変換します。
 
 <svg class="flow-diagram" viewBox="0 0 460 398" role="img" aria-label="モデルのページから CSV テンプレートを取り、表計算ソフトで埋め、frictionless validate で検証し、datamodels convert で NGSI-LD のエンティティにします。" xmlns="http://www.w3.org/2000/svg"><defs><marker id="csv-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ah"/></marker></defs><rect class="box" x="20" y="8" width="420" height="58" rx="10"/><text class="t" x="230" y="33">CSV テンプレート</text><text class="s" x="230" y="53">モデルのページの「ダウンロード」</text><line class="a" x1="230" y1="68" x2="230" y2="114" marker-end="url(#csv-ah)"/><text class="l" x="242" y="95">① 表計算ソフトで埋める</text><rect class="box" x="20" y="116" width="420" height="58" rx="10"/><text class="t m" x="230" y="141">sites.csv</text><text class="s" x="230" y="161">1 行に 1 か所</text><line class="a" x1="230" y1="176" x2="230" y2="222" marker-end="url(#csv-ah)"/><text class="l" x="242" y="203">② frictionless validate</text><rect class="box" x="20" y="224" width="420" height="58" rx="10"/><text class="t" x="230" y="249">検証した sites.csv</text><text class="s" x="230" y="269">Table Schema で各セルを確認</text><line class="a" x1="230" y1="284" x2="230" y2="330" marker-end="url(#csv-ah)"/><text class="l" x="242" y="311">③ datamodels convert</text><rect class="box main" x="20" y="332" width="420" height="58" rx="10"/><text class="t" x="230" y="357">NGSI-LD のエンティティ</text><text class="s" x="230" y="377">JSON Schema でも検証済み</text></svg>
 
@@ -17,17 +17,18 @@ description: モデルの CSV テンプレートに入力し、Table Schema に�
 
 ```bash
 BASE=https://datamodels.jp/adapters
-curl -sSfO "$BASE/csv/disaster/EvacuationSite.csv"
-curl -sSfO "$BASE/table-schema/disaster/EvacuationSite.tableschema.json"
+curl -sSfO "$BASE/csv/disaster/DesignatedEmergencyEvacuationSite.csv"
+curl -sSfO \
+  "$BASE/table-schema/disaster/DesignatedEmergencyEvacuationSite.tableschema.json"
 ```
 
 ## 2. テンプレートに入力する {#fill}
 
-`EvacuationSite.csv` を表計算ソフトで開きます。1 行目には、属性ごとに 1 つの列があります。各列の意味は、モデルのページの属性の表にあります。避難場所 1 か所につき 1 行を足し、分からないセルは空のままにします。`sites.csv` という名前で、UTF-8 で保存してください（Excel では「CSV UTF-8」）。次の行には、後の手順で見つけるために、わざと誤りを 2 つ入れています。名称、住所、位置、災害の種別は、国土地理院の指定緊急避難場所データ（千代田区）の都立一橋高校の行と同じです。区の番号 `13101-0012` は、例のために作った値です。
+`DesignatedEmergencyEvacuationSite.csv` を表計算ソフトで開きます。1 行目には、属性ごとに 1 つの列があります。各列の意味は、モデルのページの属性の表にあります。避難場所 1 か所につき 1 行を足し、分からないセルは空のままにします。`sites.csv` という名前で、UTF-8 で保存してください（Excel では「CSV UTF-8」）。次の行には、後の手順で見つけるために、わざと誤りを 2 つ入れています。名称、住所、位置、災害の種別は、国土地理院の指定緊急避難場所データ（千代田区）の都立一橋高校の行と同じです。区の番号 `13101-0012` は、例のために作った値です。
 
 | 列 | 値 |
 |---|---|
-| `id` | `urn:ngsi-ld:EvacuationSite:0012` |
+| `id` | `urn:ngsi-ld:DesignatedEmergencyEvacuationSite:0012` |
 | `name` | 都立一橋高校 |
 | `externalSiteId` | `13101-0012` |
 | `localGovernmentCode` | `13101` |
@@ -45,7 +46,8 @@ curl -sSfO "$BASE/table-schema/disaster/EvacuationSite.tableschema.json"
 ```bash
 pipx install frictionless
 # または uvx frictionless …、仮想環境（python -m venv）の中なら pip install
-frictionless validate sites.csv --schema EvacuationSite.tableschema.json
+frictionless validate sites.csv \
+  --schema DesignatedEmergencyEvacuationSite.tableschema.json
 ```
 
 結果の一部です。
@@ -71,18 +73,18 @@ frictionless validate sites.csv --schema EvacuationSite.tableschema.json
 
 ```bash
 npx @geolonia/datamodels@0.4.5 convert \
-  disaster/EvacuationSite csv-template sites.csv --out entities.json
+  disaster/DesignatedEmergencyEvacuationSite csv-template sites.csv --out entities.json
 ```
 
 ```text
-sites.csv: utf-8, 1 row(s), 0 valid EvacuationSite, 1 invalid
+sites.csv: utf-8, 1 row(s), 0 valid DesignatedEmergencyEvacuationSite, 1 invalid
   line 2: data/hazardTypes/2 must be equal to one of the allowed values
 ```
 
 JSON Schema は、Table Schema では確かめられないことも検証します。複数の値の中身と、「externalSiteId か nationalShelterId」のような複数の列にまたがる決まりです。災害の種別は、属性の表にある英語の値で書きます。日本語の `内水氾濫` は使えません。`inlandFlood` に直して、`convert` をもう一度実行します。
 
 ```text
-sites.csv: utf-8, 1 row(s), 1 valid EvacuationSite, 0 invalid
+sites.csv: utf-8, 1 row(s), 1 valid DesignatedEmergencyEvacuationSite, 0 invalid
 ```
 
 `entities.json` にエンティティができました。空のセルの属性は入りません。
@@ -90,8 +92,8 @@ sites.csv: utf-8, 1 row(s), 1 valid EvacuationSite, 0 invalid
 ```json
 [
   {
-    "id": "urn:ngsi-ld:EvacuationSite:0012",
-    "type": "EvacuationSite",
+    "id": "urn:ngsi-ld:DesignatedEmergencyEvacuationSite:0012",
+    "type": "DesignatedEmergencyEvacuationSite",
     "name": "都立一橋高校",
     "externalSiteId": "13101-0012",
     "localGovernmentCode": "131016",

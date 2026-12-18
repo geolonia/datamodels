@@ -34,8 +34,8 @@ test('a subject with no links gets no graph; the others get one', () => {
 });
 
 test('an evacuation shelter links to the site at the same place', () => {
-  assert.deepEqual(edge('disaster/EvacuationShelter', 'disaster/EvacuationSite', 'rel')?.labels, ['site']);
-  assert.deepEqual(edge('disaster/EvacuationSite', 'common/JapaneseAddress', 'value')?.labels, ['address']);
+  assert.deepEqual(edge('disaster/ShelterOperation', 'disaster/DesignatedEmergencyEvacuationSite', 'rel')?.labels, ['site']);
+  assert.deepEqual(edge('disaster/DesignatedEmergencyEvacuationSite', 'common/JapaneseAddress', 'value')?.labels, ['address']);
 });
 
 test('the common graph shows who uses its value types, marked as other subjects', () => {

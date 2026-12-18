@@ -49,13 +49,13 @@ test('a model whose $ref is not a schema in models/ fails the build: no other si
 
 test('the files use the catalog\'s URLs and both languages', () => {
   const s = subjects.find((x) => x.name === 'disaster');
-  const m = s.models.find((x) => x.type === 'EvacuationSite');
+  const m = s.models.find((x) => x.type === 'DesignatedEmergencyEvacuationSite');
   assert.equal(csv.content(s, m).split('\n')[0].split(',')[0], 'id');
   const schema = JSON.parse(tableSchema.content(s, m));
   assert.equal(schema['x-context'], `${BASE_URL}/context/disaster/v1.jsonld`);
   assert.ok(schema.fields.some((f) => f['x-translations']?.en), 'English texts under x-translations');
-  assert.match(postgis.content(s, m), /CREATE TABLE evacuation_site/);
-  assert.equal(JSON.parse(ai.content(s, m)).name, 'EvacuationSite');
+  assert.match(postgis.content(s, m), /CREATE TABLE designated_emergency_evacuation_site/);
+  assert.equal(JSON.parse(ai.content(s, m)).name, 'DesignatedEmergencyEvacuationSite');
 });
 
 test('a model page\'s Download row has a button per generic file and links /adapters/, never a product; value types have none', () => {

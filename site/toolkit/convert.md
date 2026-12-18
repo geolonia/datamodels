@@ -23,11 +23,11 @@ description: datamodels-toolkit の convert で、手元の CSV の一覧をカ�
 
 ```bash
 npx @geolonia/datamodels@0.4.5 convert \
-  disaster/EvacuationSite jichitai-opendata-site \
+  disaster/DesignatedEmergencyEvacuationSite jichitai-opendata-site \
   092011_evacuation_space.csv --out sites.json
 ```
 
-この例は、市町村の指定緊急避難場所一覧（自治体標準オープンデータセット 03）を EvacuationSite のエンティティに変換します。CSV は宇都宮市の一覧で、[チュートリアル](/guide/tutorial#data)の手順 1 で取得するファイルです。引数は、モデル（`<subject>/<Type>`）、対応表の名前、CSV ファイルの順です。対応表の名前は、モデルのページの**参照している標準**と、`catalog.json` の `mappingUrls` にあります。対応表が `via` で別の対応表を指していれば、`convert` はそれも読みます。たとえば住所の列は `common/JapaneseAddress/jichitai-opendata-address` で変換します。
+この例は、市町村の指定緊急避難場所一覧（自治体標準オープンデータセット 03）を DesignatedEmergencyEvacuationSite のエンティティに変換します。CSV は宇都宮市の一覧で、[チュートリアル](/guide/tutorial#data)の手順 1 で取得するファイルです。引数は、モデル（`<subject>/<Type>`）、対応表の名前、CSV ファイルの順です。対応表の名前は、モデルのページの**参照している標準**と、`catalog.json` の `mappingUrls` にあります。対応表が `via` で別の対応表を指していれば、`convert` はそれも読みます。たとえば住所の列は `common/JapaneseAddress/jichitai-opendata-address` で変換します。
 
 変換の規則（`column`、`transform`）があるのは、一部の対応表だけです。ほかの対応表は、モデルと標準の関係を説明するもので、そのままでは変換できません（[対応表を置く標準](/guide/rules#mapping)）。そのときは、[次の方法](#your-own-list)で自分の対応表を作ります。`to` だけの行も説明のための行です。その項目は、注記に沿って自分で変換してください。
 
@@ -35,7 +35,7 @@ npx @geolonia/datamodels@0.4.5 convert \
 
 ```bash
 npx @geolonia/datamodels@0.4.5 convert \
-  disaster/EvacuationSite gsi-emergency-site \
+  disaster/DesignatedEmergencyEvacuationSite gsi-emergency-site \
   13101_2.csv --set localGovernmentCode=131016
 ```
 
@@ -53,13 +53,13 @@ npx @geolonia/datamodels@0.4.5 convert \
 ```bash
 # 1. 下書きを作る
 npx @geolonia/datamodels@0.4.5 mapping \
-  disaster/EvacuationSite my-list.csv --out my-list.yaml
+  disaster/DesignatedEmergencyEvacuationSite my-list.csv --out my-list.yaml
 # 3. 最初の行を検証する
 npx @geolonia/datamodels@0.4.5 convert \
-  disaster/EvacuationSite my-list.yaml my-list.csv --check
+  disaster/DesignatedEmergencyEvacuationSite my-list.yaml my-list.csv --check
 # 4. 変換する
 npx @geolonia/datamodels@0.4.5 convert \
-  disaster/EvacuationSite my-list.yaml my-list.csv --out entities.json
+  disaster/DesignatedEmergencyEvacuationSite my-list.yaml my-list.csv --out entities.json
 ```
 
 `convert` には、自分の対応表をパス（`./my-list.yaml`）として渡すか、`.yaml` か `.yml` で終わる名前を付けて渡します。それ以外の名前は、カタログの対応表の名前として読みます。書き方は、カタログの対応表の[変換の規則](/guide/mapping#convert)と同じです。`via` には、カタログの対応表も、自分の別のファイルも書けます。自分のファイルは、対応表のあるフォルダーからの相対パスで書きます（`address.yaml`）。`.yaml` や `.yml` で終わる `via` は、ファイルとして読みます。
@@ -100,7 +100,7 @@ TODO を埋める作業は、AI エージェントにも頼めます。datamodel
 
 依頼の例です。
 
-> my-list.csv を datamodels.jp の disaster/EvacuationSite に変換したい。`datamodels mapping` で対応表を作り、CSV の先頭の行を見て TODO を埋めて、CSV の行数を `--rows` に指定した `--check` で、すべての行が有効になるまで直して。一覧に無い値は作らず、意味のはっきりしない列は私に聞いて。
+> my-list.csv を datamodels.jp の disaster/DesignatedEmergencyEvacuationSite に変換したい。`datamodels mapping` で対応表を作り、CSV の先頭の行を見て TODO を埋めて、CSV の行数を `--rows` に指定した `--check` で、すべての行が有効になるまで直して。一覧に無い値は作らず、意味のはっきりしない列は私に聞いて。
 
 できた対応表は、変換の記録として残しておきます。
 
@@ -110,7 +110,7 @@ TODO を埋める作業は、AI エージェントにも頼めます。datamodel
 
 ```bash
 npx @geolonia/datamodels@0.4.5 convert \
-  disaster/EvacuationSite csv-template sites.csv --out entities.json
+  disaster/DesignatedEmergencyEvacuationSite csv-template sites.csv --out entities.json
 ```
 
 各列は、同じ名前の属性になります。

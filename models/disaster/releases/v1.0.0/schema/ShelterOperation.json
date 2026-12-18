@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://datamodels.jp/schema/disaster/EvacuationShelter/v1.0.0.json",
-  "title": "EvacuationShelter",
-  "description": "Operational overlay for one evacuation shelter. The shelter master data (name, location) is not included: the designated shelter is referenced by shelter (DesignatedShelter) or by externalShelterId / nationalShelterId, and one of the three is required. Only opening status and evacuee counts live here. When the shelter is also a designated emergency evacuation site, site links to its EvacuationSite. Models the operation of a 指定避難所 (designated shelter, Basic Act on Disaster Management Art. 49-7), a distinct legal concept from the 指定緊急避難場所 (designated emergency evacuation site, Art. 49-4).",
+  "$id": "https://datamodels.jp/schema/disaster/ShelterOperation/v1.0.0.json",
+  "title": "ShelterOperation",
+  "description": "Operational overlay for one evacuation shelter. The shelter master data (name, location) is not included: the designated shelter is referenced by shelter (DesignatedShelter) or by externalShelterId / nationalShelterId, and one of the three is required. Only opening status and evacuee counts live here. When the shelter is also a designated emergency evacuation site, site links to its DesignatedEmergencyEvacuationSite. Models the operation of a 指定避難所 (designated shelter, Basic Act on Disaster Management Art. 49-7), a distinct legal concept from the 指定緊急避難場所 (designated emergency evacuation site, Art. 49-4).",
   "x-version": "1.0.0",
   "x-license-url": "https://datamodels.jp/LICENSE-CONTENT",
   "x-model-tags": "disaster-response, Japan",
@@ -15,7 +15,7 @@
     },
     "type": {
       "type": "string",
-      "const": "EvacuationShelter",
+      "const": "ShelterOperation",
       "description": "Entity type"
     },
     "@context": {
@@ -44,7 +44,7 @@
       "x-iri": "https://datamodels.jp/ns/disaster/externalShelterId"
     },
     "nationalShelterId": {
-      "description": "The nationwide common shelter/evacuation-site ID (14 characters, the '共通ID' of GSI's data). Only type codes 11 (general designated shelter) and 12 (welfare shelter) are valid on this model. When none is assigned, leave the property out rather than send an empty string. Its structure and source are described once, in EvacuationShelter's mapping 'nationwide common shelter/evacuation-site ID' (gsi-national-shelter-id). One of shelter, externalShelterId and nationalShelterId is required",
+      "description": "The nationwide common shelter/evacuation-site ID (14 characters, the '共通ID' of GSI's data). Only type codes 11 (general designated shelter) and 12 (welfare shelter) are valid on this model. When none is assigned, leave the property out rather than send an empty string. Its structure and source are described once, in ShelterOperation's mapping 'nationwide common shelter/evacuation-site ID' (gsi-national-shelter-id). One of shelter, externalShelterId and nationalShelterId is required",
       "type": "string",
       "pattern": "^E[0-9]{10}1[12][1-9A-Za-z]$",
       "x-ngsi": {
@@ -74,10 +74,10 @@
     "site": {
       "type": "string",
       "format": "uri",
-      "description": "The designated emergency evacuation site (EvacuationSite) at the same place, when the shelter is also one",
+      "description": "The designated emergency evacuation site (DesignatedEmergencyEvacuationSite) at the same place, when the shelter is also one",
       "x-ngsi": {
         "type": "Relationship",
-        "target": "https://datamodels.jp/ns/disaster/EvacuationSite"
+        "target": "https://datamodels.jp/ns/disaster/DesignatedEmergencyEvacuationSite"
       },
       "x-iri": "https://datamodels.jp/ns/disaster/site"
     },

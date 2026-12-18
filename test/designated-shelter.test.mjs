@@ -46,7 +46,7 @@ test('shelterType agrees with the type digit of nationalShelterId', () => {
 
 test('the shelter and the site at the same school share the facility code, and the examples link them', () => {
   const ex = (t) => disaster.models.find((m) => m.type === t).examples['example.json'];
-  const shelter = ex('DesignatedShelter'), site = ex('EvacuationSite'), operation = ex('EvacuationShelter');
+  const shelter = ex('DesignatedShelter'), site = ex('DesignatedEmergencyEvacuationSite'), operation = ex('ShelterOperation');
   assert.equal(shelter.nationalShelterId.slice(6, 11), site.nationalShelterId.slice(6, 11));
   assert.equal(shelter.site, site.id);
   assert.equal(operation.shelter, shelter.id);
@@ -54,9 +54,9 @@ test('the shelter and the site at the same school share the facility code, and t
   assert.equal(operation.nationalShelterId, shelter.nationalShelterId);
 });
 
-test('an EvacuationShelter names its shelter by shelter, externalShelterId or nationalShelterId, and still needs a status (#118)', () => {
-  const validateOp = ajv.compile(disaster.models.find((m) => m.type === 'EvacuationShelter').schema);
-  const op = disaster.models.find((m) => m.type === 'EvacuationShelter').examples['example.json'];
+test('a ShelterOperation names its shelter by shelter, externalShelterId or nationalShelterId, and still needs a status (#118)', () => {
+  const validateOp = ajv.compile(disaster.models.find((m) => m.type === 'ShelterOperation').schema);
+  const op = disaster.models.find((m) => m.type === 'ShelterOperation').examples['example.json'];
   const { shelter, externalShelterId, nationalShelterId, ...bare } = op;
   assert.ok(validateOp(op), ajv.errorsText(validateOp.errors));
   for (const [what, one] of [['shelter', { shelter }], ['externalShelterId', { externalShelterId }], ['nationalShelterId', { nationalShelterId }]]) {

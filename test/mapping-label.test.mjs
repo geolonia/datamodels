@@ -8,7 +8,7 @@ import { renderModelPage } from '../scripts/lib/site.mjs';
 
 const subjects = await loadSubjects();
 const disaster = subjects.find((s) => s.name === 'disaster');
-const site = disaster.models.find((m) => m.type === 'EvacuationSite');
+const site = disaster.models.find((m) => m.type === 'DesignatedEmergencyEvacuationSite');
 const doc = { name: 'doc-only', standard: { name: { ja: '文書', en: 'Doc' } }, fields: { name: { to: '名称' } } };
 const rule = (r) => ({ name: 'with-rules', standard: { name: { ja: '変換', en: 'Rules' } }, fields: { name: { to: '名称', ...r } } });
 const page = (mappings, lang = 'en') => renderModelPage(lang, lang === 'en' ? '/en' : '', subjects, disaster, { ...site, mappings });

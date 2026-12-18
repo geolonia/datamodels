@@ -23,5 +23,5 @@
     ]
   },
   "alsoEmergencyEvacuationSite": true,
-  "site": "urn:ngsi-ld:EvacuationSite:0012"
+  "site": "urn:ngsi-ld:DesignatedEmergencyEvacuationSite:0012"
 }

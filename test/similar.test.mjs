@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { words, modelIndex, similarModels, proposalText, comment, MARKER } from '../scripts/lib/similar.mjs';
 
 const CATALOG = { models: [
-  { type: 'EvacuationSite', kind: 'entity', pageUrlEn: 'https://datamodels.jp/en/models/disaster/EvacuationSite/', title: { ja: '指定緊急避難場所', en: 'Designated emergency evacuation site' }, description: { en: 'A place people flee to in a disaster.' }, attributes: [{ name: 'capacity' }, { name: 'hazardTypes' }] },
+  { type: 'DesignatedEmergencyEvacuationSite', kind: 'entity', pageUrlEn: 'https://datamodels.jp/en/models/disaster/DesignatedEmergencyEvacuationSite/', title: { ja: '指定緊急避難場所', en: 'Designated emergency evacuation site' }, description: { en: 'A place people flee to in a disaster.' }, attributes: [{ name: 'capacity' }, { name: 'hazardTypes' }] },
   { type: 'RoadRestriction', kind: 'entity', pageUrlEn: 'https://datamodels.jp/en/models/transportation/RoadRestriction/', title: { ja: '道路規制', en: 'Road restriction' }, description: { en: 'A closure or restriction of a road.' }, attributes: [{ name: 'roadName' }, { name: 'restrictionStatus' }] },
   { type: 'Task', kind: 'entity', pageUrlEn: 'https://datamodels.jp/en/models/task/Task/', title: { ja: 'タスク', en: 'Task' }, description: { en: 'A tracked unit of work.' }, attributes: [{ name: 'progress' }, { name: 'assignee' }] },
   { type: 'Geometry', kind: 'value', pageUrlEn: 'x', title: { en: 'Geometry' } },
@@ -29,7 +29,7 @@ test('a proposal finds the models it may duplicate, best first, and only those',
   assert.equal(r[0].entry.type, 'RoadRestriction');
   assert.ok(r[0].matched.includes('road'));
   r = similarModels(proposalText(BODY('避難場所の一覧（指定緊急避難場所）')), index);
-  assert.equal(r[0].entry.type, 'EvacuationSite');
+  assert.equal(r[0].entry.type, 'DesignatedEmergencyEvacuationSite');
   // Words from other parts of the form (here "road ledger" under real data) do not count.
   assert.deepEqual(similarModels(proposalText(BODY('Beehives in the city park')), index), []);
   // A model of a known node is found too.

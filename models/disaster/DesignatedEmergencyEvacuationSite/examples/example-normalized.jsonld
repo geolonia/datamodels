@@ -3,8 +3,8 @@
     "https://datamodels.jp/context/disaster/v1.jsonld",
     "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context-v1.8.jsonld"
   ],
-  "id": "urn:ngsi-ld:EvacuationSite:0012",
-  "type": "EvacuationSite",
+  "id": "urn:ngsi-ld:DesignatedEmergencyEvacuationSite:0012",
+  "type": "DesignatedEmergencyEvacuationSite",
   "name": {
     "type": "Property",
     "value": "都立一橋高校"
