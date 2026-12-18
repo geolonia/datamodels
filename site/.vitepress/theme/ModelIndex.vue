@@ -17,7 +17,8 @@ interface Row {
 interface Card { name: string; title: string; summary: string; href: string; models: { type: string; href: string }[] }
 const props = defineProps<{ models: Row[]; cards: Card[]; lang: 'ja' | 'en' }>()
 // A long type name may break where a word starts (DesignatedEmergency|EvacuationSite), never inside an acronym (AEDLocation).
-const words = (type: string) => type.split(/(?<=[a-z0-9])(?=[A-Z])/)
+// No lookbehind: Safari before 16.4 cannot parse one.
+const words = (type: string) => type.replace(/([a-z0-9])(?=[A-Z])/g, '$1\n').split('\n')
 
 const L = {
   ja: {
