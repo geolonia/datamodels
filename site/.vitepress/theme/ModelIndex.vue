@@ -16,6 +16,8 @@ interface Row {
 }
 interface Card { name: string; title: string; summary: string; href: string; models: { type: string; href: string }[] }
 const props = defineProps<{ models: Row[]; cards: Card[]; lang: 'ja' | 'en' }>()
+// A long type name may break where a word starts (DesignatedEmergency|EvacuationSite), never inside an acronym (AEDLocation).
+const words = (type: string) => type.split(/(?<=[a-z0-9])(?=[A-Z])/)
 
 const L = {
   ja: {
@@ -76,7 +78,7 @@ const badgeType = (s: Row['status']) => (s === 'stable' ? 'tip' : s === 'depreca
       <section v-for="s in cards" :key="s.name" class="card">
         <h2 :id="s.name"><a :href="s.href">{{ s.title }}</a></h2>
         <p class="summary">{{ s.summary }}</p>
-        <p class="types"><a v-for="m in s.models" :key="m.href" :href="m.href"><code>{{ m.type }}</code></a></p>
+        <p class="types"><a v-for="m in s.models" :key="m.href" :href="m.href"><code><template v-for="(w, i) in words(m.type)" :key="i"><wbr v-if="i" />{{ w }}</template></code></a></p>
         <p class="n">{{ L.models(s.models.length) }}</p>
       </section>
     </div>
@@ -112,7 +114,7 @@ const badgeType = (s: Row['status']) => (s === 'stable' ? 'tip' : s === 'depreca
 .card h2 a:hover { color: var(--vp-c-brand-1); }
 .card .summary { margin: 0 0 12px; font-size: 14px; line-height: 1.6; color: var(--vp-c-text-2); }
 .card .types { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
-.card .types a { text-decoration: none; }
+.card .types a { min-width: 0; max-width: 100%; text-wrap: balance; text-decoration: none; }
 .card .types code { font-size: 13px; }
 .card .n { margin: auto 0 0; font-size: 12px; color: var(--vp-c-text-3); }
 .count { margin: 0; font-size: 14px; color: var(--vp-c-text-2); }
