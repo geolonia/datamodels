@@ -9,8 +9,8 @@ notes:
     en: "Standard and crisis-management gauges are one type, told apart by gaugeType: MLIT treats both as water level gauges and EEI has one item. Whether a prefecture or a municipality runs the gauge is dataProvider, not a type (types are not split by organisation)."
   - ja: "危機管理型水位計の危険水位（dangerLevel）は、国の仕様には無く、香川県などが設定しています。設定の無い観測所もあるので任意です。市町村が水路のセンサーに独自に決めた閾値（例：警戒水位、冠水発生水位）は、定義を確かめられる公開の資料が無いので、このモデルには入れていません。使う側の拡張にしてください。"
     en: "The 危険水位 (dangerLevel) of crisis-management gauges is not in the national specification; prefectures such as Kagawa set it, and not every gauge has one, so it is optional. Thresholds a municipality sets for its own channel sensors (such as 警戒水位 or 冠水発生水位) are not included, because no public document defines them; add them as an extension."
-  - ja: "欠測：測れなかった時刻は、値を書かずに省きます。危機管理型水位計が観測モードでない間は、値がありません。欠測を表す特別な数値（-10 など）は書きません。"
-    en: "Missing values: leave the time out rather than write a value. A crisis-management gauge has no value while it is not in observation mode. Do not write a special number (such as -10) for a missing value."
+  - ja: "値は、観測所から取得したまま書きます。取得元が欠測などを特別な数値（例：ある自治体の危機管理型水位計の -10）で返す場合も、置き換えたり省いたりせず、そのまま書きます。その数値の意味は取得元の資料に従い、このモデルでは決めません。危機管理型水位計は、観測モードでない間は値を送らないことがあります（国交省「危機管理型水位計の観測基準・仕様」）。"
+    en: "Write each value as it was obtained from the gauge. When a source returns a special number, for example for a missing value (such as -10 from one city's crisis-management gauges), write it unchanged rather than replace or drop it. Its meaning follows the source's documents; this model does not define it. A crisis-management gauge may send no value while it is not in observation mode (MLIT specification for crisis-management water level gauges)."
   - ja: "例の値（基準水位、零点高、水位）は架空です。昌平橋の位置は実在の場所ですが、この地点の観測所とその値を表すものではありません。"
     en: "The values in the example (reference levels, zero point, water level) are fictional. 昌平橋 is a real place, but the example does not describe a real gauge there or its values."
 license: CC0 1.0 (machine-readable files), CC BY 4.0 (prose); see /LICENSE-CONTENT.md
