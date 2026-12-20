@@ -1,0 +1,28 @@
+{
+  "id": "urn:ngsi-ld:RainGauge:131016-0001",
+  "type": "RainGauge",
+  "name": "千代田",
+  "nameKana": "ちよだ",
+  "location": {
+    "type": "Point",
+    "coordinates": [
+      139.7536,
+      35.694
+    ]
+  },
+  "address": {
+    "addressCountry": "JP",
+    "addressRegion": "東京都",
+    "addressLocality": "千代田区",
+    "machiaza": "九段南",
+    "chome": "1",
+    "localGovernmentCode": "131016",
+    "addressText": "東京都千代田区九段南1-2-1"
+  },
+  "localGovernmentCode": "131016",
+  "accumulationPeriod": "PT10M",
+  "precipitation": 12.5,
+  "dateObserved": "2026-07-08T09:10:00+09:00",
+  "dataProvider": "千代田区",
+  "source": "https://river.example.jp/rain/0001"
+}

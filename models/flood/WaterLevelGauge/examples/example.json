@@ -1,0 +1,37 @@
+{
+  "id": "urn:ngsi-ld:WaterLevelGauge:131016-0003",
+  "type": "WaterLevelGauge",
+  "name": "昌平橋",
+  "nameKana": "しょうへいばし",
+  "location": {
+    "type": "Point",
+    "coordinates": [
+      139.7689,
+      35.699
+    ]
+  },
+  "address": {
+    "addressCountry": "JP",
+    "addressRegion": "東京都",
+    "addressLocality": "千代田区",
+    "machiaza": "外神田",
+    "chome": "1",
+    "localGovernmentCode": "131016",
+    "addressText": "東京都千代田区外神田1丁目"
+  },
+  "localGovernmentCode": "131016",
+  "riverSystemName": "荒川水系",
+  "riverName": "神田川",
+  "gaugeType": "standard",
+  "waterLevelReference": "zeroPoint",
+  "zeroPointElevation": -1.2,
+  "verticalDatum": "A.P.",
+  "floodFightingStandbyLevel": 2.0,
+  "floodWarningLevel": 2.8,
+  "evacuationJudgmentLevel": 3.5,
+  "floodDangerLevel": 4.0,
+  "waterLevel": 3.12,
+  "dateObserved": "2026-07-08T09:10:00+09:00",
+  "dataProvider": "千代田区",
+  "source": "https://river.example.jp/gauges/0003"
+}

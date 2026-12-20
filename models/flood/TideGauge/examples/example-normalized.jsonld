@@ -1,0 +1,65 @@
+{
+  "@context": [
+    "https://datamodels.jp/context/flood/v1.jsonld",
+    "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context-v1.8.jsonld"
+  ],
+  "id": "urn:ngsi-ld:TideGauge:jma-TK",
+  "type": "TideGauge",
+  "name": {
+    "type": "Property",
+    "value": "東京"
+  },
+  "nameKana": {
+    "type": "Property",
+    "value": "とうきょう"
+  },
+  "location": {
+    "type": "GeoProperty",
+    "value": {
+      "type": "Point",
+      "coordinates": [
+        139.77,
+        35.6489
+      ]
+    }
+  },
+  "localGovernmentCode": {
+    "type": "Property",
+    "value": "131024"
+  },
+  "portName": {
+    "type": "Property",
+    "value": "東京港"
+  },
+  "jmaStationCode": {
+    "type": "Property",
+    "value": "TK"
+  },
+  "verticalDatum": {
+    "type": "Property",
+    "value": "T.P."
+  },
+  "tideLevel": {
+    "type": "Property",
+    "value": 1.05
+  },
+  "astronomicalTideLevel": {
+    "type": "Property",
+    "value": 0.82
+  },
+  "dateObserved": {
+    "type": "Property",
+    "value": {
+      "@type": "DateTime",
+      "@value": "2026-07-08T09:00:00+09:00"
+    }
+  },
+  "dataProvider": {
+    "type": "Property",
+    "value": "気象庁"
+  },
+  "source": {
+    "type": "Property",
+    "value": "https://www.data.jma.go.jp/kaiyou/db/tide/suisan/suisan.php?stn=TK"
+  }
+}

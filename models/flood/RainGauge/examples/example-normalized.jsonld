@@ -1,0 +1,65 @@
+{
+  "@context": [
+    "https://datamodels.jp/context/flood/v1.jsonld",
+    "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context-v1.8.jsonld"
+  ],
+  "id": "urn:ngsi-ld:RainGauge:131016-0001",
+  "type": "RainGauge",
+  "name": {
+    "type": "Property",
+    "value": "千代田"
+  },
+  "nameKana": {
+    "type": "Property",
+    "value": "ちよだ"
+  },
+  "location": {
+    "type": "GeoProperty",
+    "value": {
+      "type": "Point",
+      "coordinates": [
+        139.7536,
+        35.694
+      ]
+    }
+  },
+  "address": {
+    "type": "Property",
+    "value": {
+      "addressCountry": "JP",
+      "addressRegion": "東京都",
+      "addressLocality": "千代田区",
+      "machiaza": "九段南",
+      "chome": "1",
+      "localGovernmentCode": "131016",
+      "addressText": "東京都千代田区九段南1-2-1"
+    }
+  },
+  "localGovernmentCode": {
+    "type": "Property",
+    "value": "131016"
+  },
+  "accumulationPeriod": {
+    "type": "Property",
+    "value": "PT10M"
+  },
+  "precipitation": {
+    "type": "Property",
+    "value": 12.5
+  },
+  "dateObserved": {
+    "type": "Property",
+    "value": {
+      "@type": "DateTime",
+      "@value": "2026-07-08T09:10:00+09:00"
+    }
+  },
+  "dataProvider": {
+    "type": "Property",
+    "value": "千代田区"
+  },
+  "source": {
+    "type": "Property",
+    "value": "https://river.example.jp/rain/0001"
+  }
+}

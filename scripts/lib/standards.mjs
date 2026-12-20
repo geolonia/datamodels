@@ -62,6 +62,7 @@ export const STANDARDS = [
     'DesignatedEmergencyEvacuationSite/eei': { ja: '21 避難場所', en: '21 Evacuation sites' },
     'ShelterOperation/eei': { ja: '21 避難所（災害時に取得する属性）', en: '21 Shelters, attributes collected during a disaster' },
     'DesignatedShelter/eei': { ja: '21 避難所（平時に整備する属性）', en: '21 Shelters, attributes kept in normal times' },
+    'WaterLevelGauge/eei': { ja: '25 河川水位および危険度情報', en: '25 River water level and risk' },
   } },
   { id: 'gsi-shelters', name: { ja: '国土地理院 避難所等データ', en: "GSI's shelter and evacuation site data" }, parts: {
     'DesignatedEmergencyEvacuationSite/gsi-emergency-site': { ja: '指定緊急避難場所データ', en: 'Designated emergency evacuation sites' },

@@ -1,0 +1,17 @@
+# Subject metadata. One context per subject, versioned; the version below is the
+# version of context.jsonld and of every schema in this subject.
+name: flood
+version: 1.0.0
+title:
+  ja: 水防
+  en: Flood fighting
+# One line for the subject card on the model list.
+summary:
+  ja: 水防のための観測所：水位計、潮位計、雨量計と、その基準水位・基準潮位
+  en: "Gauges for flood fighting: water level, tide and rain gauges with their reference levels"
+description:
+  ja: "洪水と高潮に備えるための観測所のデータです。水防法と都道府県の水防計画が「雨量・水位・潮位の観測」としてまとめる観測所を、水位観測所、潮位観測所、雨量観測所の 3 つの型で表します。観測所の名前、位置、基準水位（水防団待機水位、氾濫注意水位、避難判断水位、氾濫危険水位など）のような変わらない情報を属性に持ち、測った値（水位、潮位、雨量）は観測日時（observedAt）付きの値として、履歴に書いていきます。内閣府の災害対応基本共有情報（EEI）の「河川水位および危険度情報」に対応しています。"
+  en: "Gauges kept for floods and storm surges. The gauges that the Flood Fighting Act and prefectural flood fighting plans group as the observation of rainfall, water level and tide are three types: water level gauges, tide gauges and rain gauges. The attributes hold what stays the same, such as the name, the position and the reference levels (水防団待機水位, 氾濫注意水位, 避難判断水位, 氾濫危険水位 and others); measured values (water level, tide level, rainfall) are written over time with their observation time (observedAt). It corresponds to the river water level item (河川水位および危険度情報) of the Cabinet Office's Essential Elements of Information (EEI)."
+source: minted            # minted | profile | global
+origin:
+  note: Proposed on 2026-12-20 from the Flood Fighting Act, MLIT's reference-level and crisis-management water level gauge documents, a prefectural flood fighting plan and JMA's tide terms, with a municipal disaster-response application as the first planned user. The new subject needs the group's decision.

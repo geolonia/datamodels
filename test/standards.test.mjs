@@ -52,7 +52,7 @@ test('a standard is one heading with its parts as rows, and a pipe in a name can
   const page = standardsPage('en', '/en', subjects);
   assert.equal(page.match(/^### Essential Elements of Information/gm)?.length, 1, 'EEI is one heading');
   const eei = page.slice(page.indexOf('### Essential Elements of Information')).split('\n### ')[0];
-  assert.equal(eei.match(/^\| \[/gm)?.length, 4, 'with its four parts');
+  assert.equal(eei.match(/^\| \[/gm)?.length, 5, 'with its five parts');
   const odd = { name: 'odd', version: '1.0.0', title: { en: 'Odd' }, models: [{ type: 'X', catalog: {}, mappings: [{ name: 'x', standard: { name: { en: 'A | B' }, url: 'https://www.rfc-editor.org/rfc/rfc0000' }, fields: { a: { to: null } } }] }] };
   const odd2 = standardsPage('en', '/en', [odd]);
   assert.match(odd2, /^### A \\\| B \{#/m);
