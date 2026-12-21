@@ -34,25 +34,25 @@
         "en": "Flood fighting"
       },
       "comment": {
-        "ja": "洪水と高潮に備えるための観測所のデータです。水防法と都道府県の水防計画が「雨量・水位・潮位の観測」としてまとめる観測所を、水位観測所、潮位観測所、雨量観測所の 3 つの型で表します。観測所の名前、位置、基準水位（水防団待機水位、氾濫注意水位、避難判断水位、氾濫危険水位など）のような変わらない情報を属性に持ち、測った値（水位、潮位、雨量）は観測日時（observedAt）付きの値として、履歴に書いていきます。内閣府の災害対応基本共有情報（EEI）の「河川水位および危険度情報」に対応しています。",
-        "en": "Gauges kept for floods and storm surges. The gauges that the Flood Fighting Act and prefectural flood fighting plans group as the observation of rainfall, water level and tide are three types: water level gauges, tide gauges and rain gauges. The attributes hold what stays the same, such as the name, the position and the reference levels (水防団待機水位, 氾濫注意水位, 避難判断水位, 氾濫危険水位 and others); measured values (water level, tide level, rainfall) are written over time with their observation time (observedAt). It corresponds to the river water level item (河川水位および危険度情報) of the Cabinet Office's Essential Elements of Information (EEI)."
+        "ja": "洪水、高潮と浸水に備えるための観測のデータです。水位観測所、潮位観測所、浸水センサの 3 つの型で表します。観測所やセンサの名前、位置、基準水位（水防団待機水位、氾濫注意水位、避難判断水位、氾濫危険水位など）のような変わらない情報を属性に持ち、測った値（水位、潮位、天文潮位、浸水状況）は観測日時（observedAt）付きの値として、履歴に書いていきます。浸水センサは、国土交通省の浸水センサ共通仕様に基づきます。内閣府の災害対応基本共有情報（EEI）の「河川水位および危険度情報」に対応しています。",
+        "en": "Observation kept for floods, storm surges and inundation, as three types: water level gauges, tide gauges and flood sensors. The attributes hold what stays the same, such as the name, the position and the reference levels (水防団待機水位, 氾濫注意水位, 避難判断水位, 氾濫危険水位 and others); measured values (water level, tide level, astronomical tide, flood status) are written over time with their observation time (observedAt). Flood sensors follow MLIT's common specification for flood sensors. It corresponds to the river water level item (河川水位および危険度情報) of the Cabinet Office's Essential Elements of Information (EEI)."
       },
       "versionInfo": "1.0.0",
       "seeAlso": "https://datamodels.jp/context/flood/v1.0.0.jsonld"
     },
     {
-      "@id": "https://datamodels.jp/ns/flood/RainGauge",
+      "@id": "https://datamodels.jp/ns/flood/FloodSensor",
       "@type": "rdfs:Class",
       "label": {
-        "ja": "雨量観測所",
-        "en": "Rain gauge"
+        "ja": "浸水センサ",
+        "en": "Flood sensor"
       },
       "comment": {
-        "ja": "雨量観測所 1 か所のデータです。名前、位置、雨量の集計期間は、変わらない情報としてエンティティに持ちます。測った雨量（precipitation）は、日時付きの値として履歴に書きます。",
-        "en": "One rain gauge. The name, position and accumulation period stay on the entity; the measured rainfall (precipitation) is written over time with its time."
+        "ja": "道路や低い土地に置き、浸水しているかどうかを知らせるセンサ 1 台のデータです。国土交通省の「浸水センサ共通仕様（改定案）」（ワンコイン浸水センサ実証実験、令和 8 年 3 月）に基づきます。名前、位置、センサID、浸水判定高さは、変わらない情報としてエンティティに持ちます。浸水状況（floodStatus）と機器状態（deviceStatus）は、観測日時付きの値として履歴に書きます。",
+        "en": "One sensor placed on a road or in low-lying land that reports whether there is flooding. Based on MLIT's common specification for flood sensors (浸水センサ共通仕様, the one-coin flood sensor trial, March 2026). The name, position, sensor ID and detection height stay on the entity; the flood status (floodStatus) and the device status (deviceStatus) are written over time with their observation time."
       },
       "isDefinedBy": "https://datamodels.jp/ns/flood/",
-      "seeAlso": "https://datamodels.jp/models/flood/RainGauge/"
+      "seeAlso": "https://datamodels.jp/models/flood/FloodSensor/"
     },
     {
       "@id": "https://datamodels.jp/ns/flood/TideGauge",
@@ -81,19 +81,6 @@
       },
       "isDefinedBy": "https://datamodels.jp/ns/flood/",
       "seeAlso": "https://datamodels.jp/models/flood/WaterLevelGauge/"
-    },
-    {
-      "@id": "https://datamodels.jp/ns/flood/accumulationPeriod",
-      "@type": "rdf:Property",
-      "label": {
-        "en": "accumulationPeriod"
-      },
-      "comment": {
-        "ja": "precipitation の 1 つの値が何分・何時間の雨量か。ISO 8601 の期間で書きます（例：PT10M は 10 分間雨量、PT1H は 1 時間雨量）。気象庁は、雨量を観測した時間を明確にするよう求めています。",
-        "en": "The period one precipitation value is accumulated over, as an ISO 8601 duration, for example PT10M (10-minute rainfall) or PT1H (hourly rainfall). JMA asks that the period of a rainfall amount always be stated"
-      },
-      "isDefinedBy": "https://datamodels.jp/ns/flood/",
-      "seeAlso": "https://datamodels.jp/models/flood/RainGauge/#accumulationPeriod"
     },
     {
       "@id": "https://datamodels.jp/ns/flood/alertTideLevel",
@@ -161,6 +148,19 @@
       "seeAlso": "https://datamodels.jp/models/flood/WaterLevelGauge/#dangerLevel"
     },
     {
+      "@id": "https://datamodels.jp/ns/flood/deviceStatus",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "deviceStatus"
+      },
+      "comment": {
+        "ja": "機器状態コード。観測データと一緒に送る値で、例えば 0 は正常、1 はセンサ異常です。仕様はこれを例として示し、詳しくはセンサ固有状態コードで確かめるとしています（国土交通省「浸水センサ共通仕様（改定案）」4.）。floodStatus と同じく履歴に書きます。",
+        "en": "Device status code (機器状態コード) sent with each observation, for example 0 normal (正常) and 1 sensor failure (センサ異常); the specification gives these as examples, and the details are in the sensor's own status code (MLIT, 浸水センサ共通仕様, 4.). Written over time like floodStatus"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/flood/",
+      "seeAlso": "https://datamodels.jp/models/flood/FloodSensor/#deviceStatus"
+    },
+    {
       "@id": "https://datamodels.jp/ns/flood/evacuationJudgmentLevel",
       "@type": "rdf:Property",
       "label": {
@@ -187,6 +187,19 @@
       "seeAlso": "https://datamodels.jp/models/flood/WaterLevelGauge/#floodDangerLevel"
     },
     {
+      "@id": "https://datamodels.jp/ns/flood/floodDetectionHeight",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "floodDetectionHeight"
+      },
+      "comment": {
+        "ja": "浸水判定高さ。センサの位置の地面から、浸水と判定する水の高さで、単位はメートルです。これを超えるとセンサは floodStatus を 1 で送り、下回ると 0 を送ります（国土交通省「浸水センサ共通仕様（改定案）」1.(2)）。仕様は単位を定めていないので、このモデルではメートルにしています。",
+        "en": "浸水判定高さ: the height of water above the ground at the sensor at which it judges that flooding has occurred, in metres. Above it the sensor sends floodStatus 1, and 0 once the water is below it again (MLIT, 浸水センサ共通仕様, 1.(2)). The specification does not fix the unit; this model uses metres"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/flood/",
+      "seeAlso": "https://datamodels.jp/models/flood/FloodSensor/#floodDetectionHeight"
+    },
+    {
       "@id": "https://datamodels.jp/ns/flood/floodFightingStandbyLevel",
       "@type": "rdf:Property",
       "label": {
@@ -211,6 +224,19 @@
       },
       "isDefinedBy": "https://datamodels.jp/ns/flood/",
       "seeAlso": "https://datamodels.jp/models/flood/WaterLevelGauge/#floodStartLevel"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/flood/floodStatus",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "floodStatus"
+      },
+      "comment": {
+        "ja": "浸水状況。0 は浸水なし、1 は浸水ありで、国土交通省「浸水センサ共通仕様（改定案）」（4. 送信内容）の値です。観測のたびに変わる値です。NGSI-LD では observedAt に日時を書き、履歴は Temporal API に残します。",
+        "en": "Whether the sensor detects flooding (浸水状況): 0 no flooding (浸水なし), 1 flooding (浸水あり), the codes of MLIT's 浸水センサ共通仕様 (4. 送信内容). It changes with every observation: in NGSI-LD give its time in observedAt, and keep its history in the temporal API"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/flood/",
+      "seeAlso": "https://datamodels.jp/models/flood/FloodSensor/#floodStatus"
     },
     {
       "@id": "https://datamodels.jp/ns/flood/floodWarningLevel",
@@ -263,6 +289,19 @@
       },
       "isDefinedBy": "https://datamodels.jp/ns/flood/",
       "seeAlso": "https://datamodels.jp/models/flood/WaterLevelGauge/#kilometerPost"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/flood/manufacturerCode",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "manufacturerCode"
+      },
+      "comment": {
+        "ja": "センサメーカーコード（3 桁）。共有サーバに送る観測データの項目です（国土交通省「浸水センサ共通仕様（改定案）」4.）。",
+        "en": "Three-digit code of the sensor's manufacturer (センサメーカーコード) in the data it sends (MLIT, 浸水センサ共通仕様, 4.)"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/flood/",
+      "seeAlso": "https://datamodels.jp/models/flood/FloodSensor/#manufacturerCode"
     },
     {
       "@id": "https://datamodels.jp/ns/flood/observationStartLevel",
@@ -341,6 +380,32 @@
       },
       "isDefinedBy": "https://datamodels.jp/ns/flood/",
       "seeAlso": "https://datamodels.jp/models/flood/WaterLevelGauge/#riverSystemName"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/flood/sensorId",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "sensorId"
+      },
+      "comment": {
+        "ja": "センサID。共有サーバに送る観測データの項目で、機器のラベルにも書きます（国土交通省「浸水センサ共通仕様（改定案）」1. と 4.）。",
+        "en": "ID of the sensor (センサID) in the data it sends, also written on the label of the device (MLIT, 浸水センサ共通仕様, 1. and 4.)"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/flood/",
+      "seeAlso": "https://datamodels.jp/models/flood/FloodSensor/#sensorId"
+    },
+    {
+      "@id": "https://datamodels.jp/ns/flood/sensorManagerCode",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "sensorManagerCode"
+      },
+      "comment": {
+        "ja": "センサ管理者コード（5 桁）。浸水センサが共有サーバに送る観測データの項目です（国土交通省「浸水センサ共通仕様（改定案）」令和 8 年 3 月、4. 送信内容）。",
+        "en": "Five-digit code of the sensor's manager (センサ管理者コード) in the data a sensor sends to the shared server (MLIT, 浸水センサ共通仕様, March 2026, 4. 送信内容)"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/flood/",
+      "seeAlso": "https://datamodels.jp/models/flood/FloodSensor/#sensorManagerCode"
     },
     {
       "@id": "https://datamodels.jp/ns/flood/stormSurgeSpecialWarningLevel",

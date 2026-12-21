@@ -64,6 +64,9 @@ export const STANDARDS = [
     'DesignatedShelter/eei': { ja: '21 避難所（平時に整備する属性）', en: '21 Shelters, attributes kept in normal times' },
     'WaterLevelGauge/eei': { ja: '25 河川水位および危険度情報', en: '25 River water level and risk' },
   } },
+  { id: 'mlit-flood-sensor', name: { ja: '浸水センサ共通仕様（国土交通省）', en: "MLIT's common specification for flood sensors" }, parts: {
+    'FloodSensor/mlit-flood-sensor': { ja: '4. 送信内容（観測データ）', en: '4. Data sent (observation data)' },
+  } },
   { id: 'gsi-shelters', name: { ja: '国土地理院 避難所等データ', en: "GSI's shelter and evacuation site data" }, parts: {
     'DesignatedEmergencyEvacuationSite/gsi-emergency-site': { ja: '指定緊急避難場所データ', en: 'Designated emergency evacuation sites' },
     'DesignatedShelter/gsi-designated-shelter': { ja: '指定避難所データ', en: 'Designated shelters' },

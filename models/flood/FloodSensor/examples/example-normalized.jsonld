@@ -3,23 +3,23 @@
     "https://datamodels.jp/context/flood/v1.jsonld",
     "https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context-v1.8.jsonld"
   ],
-  "id": "urn:ngsi-ld:RainGauge:131016-0001",
-  "type": "RainGauge",
+  "id": "urn:ngsi-ld:FloodSensor:131016-0007",
+  "type": "FloodSensor",
   "name": {
     "type": "Property",
-    "value": "千代田"
+    "value": "神田川沿い 外神田"
   },
   "nameKana": {
     "type": "Property",
-    "value": "ちよだ"
+    "value": "かんだがわぞい そとかんだ"
   },
   "location": {
     "type": "GeoProperty",
     "value": {
       "type": "Point",
       "coordinates": [
-        139.7536,
-        35.694
+        139.7703,
+        35.6996
       ]
     }
   },
@@ -29,37 +29,49 @@
       "addressCountry": "JP",
       "addressRegion": "東京都",
       "addressLocality": "千代田区",
-      "machiaza": "九段南",
+      "machiaza": "外神田",
       "chome": "1",
       "localGovernmentCode": "131016",
-      "addressText": "東京都千代田区九段南1-2-1"
+      "addressText": "東京都千代田区外神田1丁目"
     }
   },
   "localGovernmentCode": {
     "type": "Property",
     "value": "131016"
   },
-  "accumulationPeriod": {
+  "sensorManagerCode": {
     "type": "Property",
-    "value": "PT10M"
+    "value": "13101"
   },
-  "precipitation": {
+  "sensorId": {
     "type": "Property",
-    "value": 12.5
+    "value": "CHY-0007"
+  },
+  "manufacturerCode": {
+    "type": "Property",
+    "value": "042"
+  },
+  "floodDetectionHeight": {
+    "type": "Property",
+    "value": 0.05
+  },
+  "floodStatus": {
+    "type": "Property",
+    "value": 1
+  },
+  "deviceStatus": {
+    "type": "Property",
+    "value": 0
   },
   "dateObserved": {
     "type": "Property",
     "value": {
       "@type": "DateTime",
-      "@value": "2026-07-08T09:10:00+09:00"
+      "@value": "2026-07-08T09:15:00+09:00"
     }
-  },
-  "dataProvider": {
-    "type": "Property",
-    "value": "千代田区"
   },
   "source": {
     "type": "Property",
-    "value": "https://river.example.jp/rain/0001"
+    "value": "https://river.example.jp/sensors/0007"
   }
 }

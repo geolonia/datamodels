@@ -1,0 +1,51 @@
+title:
+  ja: "浸水センサ"
+  en: "Flood sensor"
+description:
+  ja: "道路や低い土地に置き、浸水しているかどうかを知らせるセンサ 1 台のデータです。国土交通省の「浸水センサ共通仕様（改定案）」（ワンコイン浸水センサ実証実験、令和 8 年 3 月）に基づきます。名前、位置、センサID、浸水判定高さは、変わらない情報としてエンティティに持ちます。浸水状況（floodStatus）と機器状態（deviceStatus）は、観測日時付きの値として履歴に書きます。"
+  en: "One sensor placed on a road or in low-lying land that reports whether there is flooding. Based on MLIT's common specification for flood sensors (浸水センサ共通仕様, the one-coin flood sensor trial, March 2026). The name, position, sensor ID and detection height stay on the entity; the flood status (floodStatus) and the device status (deviceStatus) are written over time with their observation time."
+status: draft
+tags:
+  - flood
+  - disaster-response
+  - municipality
+attributes:
+  name:
+    ja: "浸水センサの名前（管理者が公表している名前）"
+    en: "Name of the flood sensor as its operator publishes it"
+  nameKana:
+    ja: "浸水センサの名前の読み（ふりがな）"
+    en: "Reading of the flood sensor's name in kana (ふりがな)"
+  location:
+    ja: "浸水センサの位置（点）"
+    en: "Where the flood sensor is, as a point"
+  address:
+    ja: "浸水センサの所在地（common の JapaneseAddress）"
+    en: "Address of the flood sensor (所在地), as a JapaneseAddress value (common subject)"
+  localGovernmentCode:
+    ja: "観測所がある市区町村の全国地方公共団体コード（検査数字を含む 6 桁）"
+    en: "Local government code (全国地方公共団体コード, 6 digits) of the municipality where the gauge is"
+  sensorManagerCode:
+    ja: "センサ管理者コード（5 桁）。浸水センサが共有サーバに送る観測データの項目です（国土交通省「浸水センサ共通仕様（改定案）」令和 8 年 3 月、4. 送信内容）。"
+    en: "Five-digit code of the sensor's manager (センサ管理者コード) in the data a sensor sends to the shared server (MLIT, 浸水センサ共通仕様, March 2026, 4. 送信内容)"
+  sensorId:
+    ja: "センサID。共有サーバに送る観測データの項目で、機器のラベルにも書きます（国土交通省「浸水センサ共通仕様（改定案）」1. と 4.）。"
+    en: "ID of the sensor (センサID) in the data it sends, also written on the label of the device (MLIT, 浸水センサ共通仕様, 1. and 4.)"
+  manufacturerCode:
+    ja: "センサメーカーコード（3 桁）。共有サーバに送る観測データの項目です（国土交通省「浸水センサ共通仕様（改定案）」4.）。"
+    en: "Three-digit code of the sensor's manufacturer (センサメーカーコード) in the data it sends (MLIT, 浸水センサ共通仕様, 4.)"
+  floodDetectionHeight:
+    ja: "浸水判定高さ。センサの位置の地面から、浸水と判定する水の高さで、単位はメートルです。これを超えるとセンサは floodStatus を 1 で送り、下回ると 0 を送ります（国土交通省「浸水センサ共通仕様（改定案）」1.(2)）。仕様は単位を定めていないので、このモデルではメートルにしています。"
+    en: "浸水判定高さ: the height of water above the ground at the sensor at which it judges that flooding has occurred, in metres. Above it the sensor sends floodStatus 1, and 0 once the water is below it again (MLIT, 浸水センサ共通仕様, 1.(2)). The specification does not fix the unit; this model uses metres"
+  floodStatus:
+    ja: "浸水状況。0 は浸水なし、1 は浸水ありで、国土交通省「浸水センサ共通仕様（改定案）」（4. 送信内容）の値です。観測のたびに変わる値です。NGSI-LD では observedAt に日時を書き、履歴は Temporal API に残します。"
+    en: "Whether the sensor detects flooding (浸水状況): 0 no flooding (浸水なし), 1 flooding (浸水あり), the codes of MLIT's 浸水センサ共通仕様 (4. 送信内容). It changes with every observation: in NGSI-LD give its time in observedAt, and keep its history in the temporal API"
+  deviceStatus:
+    ja: "機器状態コード。観測データと一緒に送る値で、例えば 0 は正常、1 はセンサ異常です。仕様はこれを例として示し、詳しくはセンサ固有状態コードで確かめるとしています（国土交通省「浸水センサ共通仕様（改定案）」4.）。floodStatus と同じく履歴に書きます。"
+    en: "Device status code (機器状態コード) sent with each observation, for example 0 normal (正常) and 1 sensor failure (センサ異常); the specification gives these as examples, and the details are in the sensor's own status code (MLIT, 浸水センサ共通仕様, 4.). Written over time like floodStatus"
+  dateObserved:
+    ja: "測った値の日時（Smart Data Models の dateObserved）。observedAt の無い key-values で読む利用者のための属性です。NGSI-LD では測った値に observedAt を付けます。観測所の変わらない情報をエンティティに、測った値を Temporal API だけに書く場合は、この属性は要りません。"
+    en: "Time of the measured value, for clients that read key-values without observedAt (Smart Data Models' dateObserved). In NGSI-LD, the measured values carry observedAt instead, and a broker that keeps the gauge's static attributes in the entity and the measurements only in the temporal API needs neither"
+  source:
+    ja: "管理者がこの観測所のデータを公表しているページの URL（Smart Data Models の source）"
+    en: "URL of the page where the operator publishes the gauge's data (Smart Data Models' source)"

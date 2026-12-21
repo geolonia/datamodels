@@ -169,15 +169,6 @@
       },
       "x-iri": "https://smartdatamodels.org/dateObserved"
     },
-    "dataProvider": {
-      "type": "string",
-      "minLength": 1,
-      "description": "Who runs the gauge and provides its data, for example a prefecture or a municipality (Smart Data Models' dataProvider). Gauges run by different bodies are the same type; this attribute tells them apart",
-      "x-ngsi": {
-        "type": "Property"
-      },
-      "x-iri": "https://smartdatamodels.org/dataProvider"
-    },
     "source": {
       "type": "string",
       "format": "uri",

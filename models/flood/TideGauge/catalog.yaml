@@ -55,9 +55,6 @@ attributes:
   dateObserved:
     ja: "測った値の日時（Smart Data Models の dateObserved）。observedAt の無い key-values で読む利用者のための属性です。NGSI-LD では測った値に observedAt を付けます。観測所の変わらない情報をエンティティに、測った値を Temporal API だけに書く場合は、この属性は要りません。"
     en: "Time of the measured value, for clients that read key-values without observedAt (Smart Data Models' dateObserved). In NGSI-LD, the measured values carry observedAt instead, and a broker that keeps the gauge's static attributes in the entity and the measurements only in the temporal API needs neither"
-  dataProvider:
-    ja: "観測所を管理し、データを提供する組織（例：香川県、高松市）。Smart Data Models の dataProvider です。管理者が違っても型は同じで、この属性で区別します。"
-    en: "Who runs the gauge and provides its data, for example a prefecture or a municipality (Smart Data Models' dataProvider). Gauges run by different bodies are the same type; this attribute tells them apart"
   source:
     ja: "管理者がこの観測所のデータを公表しているページの URL（Smart Data Models の source）"
     en: "URL of the page where the operator publishes the gauge's data (Smart Data Models' source)"

@@ -43,5 +43,4 @@ fields:
   observationStopLevel: { to: null }
   floodStartLevel: { to: null }
   dangerLevel: { to: null }
-  dataProvider: { to: null }
   source: { to: null }

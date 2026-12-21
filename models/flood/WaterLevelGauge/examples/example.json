@@ -32,6 +32,5 @@
   "floodDangerLevel": 4.0,
   "waterLevel": 3.12,
   "dateObserved": "2026-07-08T09:10:00+09:00",
-  "dataProvider": "千代田区",
   "source": "https://river.example.jp/gauges/0003"
 }
