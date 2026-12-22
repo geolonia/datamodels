@@ -37,27 +37,35 @@
     "value": {
       "type": "Point",
       "coordinates": [139.75302, 35.69655]
-    }
+    },
+    "observedAt": "2026-07-15T08:22:35+09:00"
   },
   "bearing": {
     "type": "Property",
-    "value": 225
+    "value": 225,
+    "observedAt": "2026-07-15T08:22:35+09:00",
+    "unitCode": "DD"
   },
   "speed": {
     "type": "Property",
-    "value": 4.2
+    "value": 4.2,
+    "observedAt": "2026-07-15T08:22:35+09:00",
+    "unitCode": "MTS"
   },
   "currentStopSequence": {
     "type": "Property",
-    "value": 6
+    "value": 6,
+    "observedAt": "2026-07-15T08:22:35+09:00"
   },
   "stop": {
     "type": "Relationship",
-    "object": "urn:ngsi-ld:Stop:8000020131016-kazaguruma:12_1"
+    "object": "urn:ngsi-ld:Stop:8000020131016-kazaguruma:12_1",
+    "observedAt": "2026-07-15T08:22:35+09:00"
   },
   "currentStatus": {
     "type": "Property",
-    "value": "INCOMING_AT"
+    "value": "INCOMING_AT",
+    "observedAt": "2026-07-15T08:22:35+09:00"
   },
   "timestamp": {
     "type": "Property",
@@ -68,6 +76,7 @@
   },
   "occupancyStatus": {
     "type": "Property",
-    "value": "MANY_SEATS_AVAILABLE"
+    "value": "MANY_SEATS_AVAILABLE",
+    "observedAt": "2026-07-15T08:22:35+09:00"
   }
 }
