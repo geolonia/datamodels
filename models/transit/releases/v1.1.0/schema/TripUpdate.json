@@ -131,7 +131,8 @@
       "type": "integer",
       "description": "Current delay of the trip in seconds (delay, experimental in GTFS Realtime; used by Google); negative when early. Given in addition to stopTimeUpdates, which take precedence",
       "x-ngsi": {
-        "type": "Property"
+        "type": "Property",
+        "observedAt": "timestamp"
       },
       "x-iri": "https://datamodels.jp/ns/transit/delay"
     },
