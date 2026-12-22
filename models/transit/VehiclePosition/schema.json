@@ -128,7 +128,8 @@
       "description": "Position of the vehicle (position.longitude and position.latitude, WGS84); required unless the position is unknown",
       "x-ngsi": {
         "type": "GeoProperty",
-        "model": "https://datamodels.jp/ns/common/Geometry"
+        "model": "https://datamodels.jp/ns/common/Geometry",
+        "observedAt": "timestamp"
       },
       "x-iri": "https://uri.etsi.org/ngsi-ld/location"
     },
@@ -138,7 +139,9 @@
       "maximum": 360,
       "description": "Direction the vehicle faces, in degrees clockwise from true north (position.bearing)",
       "x-ngsi": {
-        "type": "Property"
+        "type": "Property",
+        "observedAt": "timestamp",
+        "unitCode": "DD"
       },
       "x-iri": "https://datamodels.jp/ns/transit/bearing"
     },
@@ -147,7 +150,9 @@
       "minimum": 0,
       "description": "Odometer reading in metres (position.odometer)",
       "x-ngsi": {
-        "type": "Property"
+        "type": "Property",
+        "observedAt": "timestamp",
+        "unitCode": "MTR"
       },
       "x-iri": "https://datamodels.jp/ns/transit/odometer"
     },
@@ -156,7 +161,9 @@
       "minimum": 0,
       "description": "Speed in metres per second, not km/h (position.speed)",
       "x-ngsi": {
-        "type": "Property"
+        "type": "Property",
+        "observedAt": "timestamp",
+        "unitCode": "MTS"
       },
       "x-iri": "https://datamodels.jp/ns/transit/speed"
     },
@@ -165,7 +172,8 @@
       "minimum": 0,
       "description": "stop_sequence of the vehicle's stop on its trip (current_stop_sequence): the next stop when currentStatus is IN_TRANSIT_TO or INCOMING_AT, the stop it is at when STOPPED_AT; required with trip",
       "x-ngsi": {
-        "type": "Property"
+        "type": "Property",
+        "observedAt": "timestamp"
       },
       "x-iri": "https://datamodels.jp/ns/transit/currentStopSequence"
     },
@@ -175,7 +183,8 @@
       "description": "The stop at currentStopSequence (stop_id)",
       "x-ngsi": {
         "type": "Relationship",
-        "target": "https://datamodels.jp/ns/transit/Stop"
+        "target": "https://datamodels.jp/ns/transit/Stop",
+        "observedAt": "timestamp"
       },
       "x-iri": "https://datamodels.jp/ns/transit/stop"
     },
@@ -188,7 +197,8 @@
       ],
       "description": "Where the vehicle is relative to that stop (current_status): INCOMING_AT about to arrive, STOPPED_AT standing at it, IN_TRANSIT_TO on the way to it; IN_TRANSIT_TO when not given",
       "x-ngsi": {
-        "type": "Property"
+        "type": "Property",
+        "observedAt": "timestamp"
       },
       "x-iri": "https://datamodels.jp/ns/transit/currentStatus"
     },
@@ -212,7 +222,8 @@
       ],
       "description": "Road congestion that affects the vehicle (congestion_level)",
       "x-ngsi": {
-        "type": "Property"
+        "type": "Property",
+        "observedAt": "timestamp"
       },
       "x-iri": "https://datamodels.jp/ns/transit/congestionLevel"
     },
@@ -231,7 +242,8 @@
       ],
       "description": "How full the vehicle is (occupancy_status, experimental in GTFS Realtime; used by MLIT's congestion guideline and Google)",
       "x-ngsi": {
-        "type": "Property"
+        "type": "Property",
+        "observedAt": "timestamp"
       },
       "x-iri": "https://datamodels.jp/ns/transit/occupancyStatus"
     },
@@ -240,7 +252,9 @@
       "minimum": 0,
       "description": "Occupancy in percent of the vehicle's capacity (occupancy_percentage, experimental in GTFS Realtime); may exceed 100",
       "x-ngsi": {
-        "type": "Property"
+        "type": "Property",
+        "observedAt": "timestamp",
+        "unitCode": "P1"
       },
       "x-iri": "https://datamodels.jp/ns/transit/occupancyPercentage"
     }
