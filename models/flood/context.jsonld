@@ -42,6 +42,7 @@
       "stationCode": "flood:stationCode",
       "stormSurgeSpecialWarningLevel": "flood:stormSurgeSpecialWarningLevel",
       "tideLevel": "flood:tideLevel",
+      "tideTableDatumElevation": "flood:tideTableDatumElevation",
       "verticalDatum": "flood:verticalDatum",
       "waterLevel": "sdm:dataModel.Environment/waterLevel",
       "waterLevelReference": "flood:waterLevelReference",

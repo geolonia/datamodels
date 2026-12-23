@@ -110,6 +110,14 @@
       },
       "x-iri": "https://datamodels.jp/ns/flood/verticalDatum"
     },
+    "tideTableDatumElevation": {
+      "type": "number",
+      "description": "Elevation of the tide table datum (潮位表基準面の標高) from JMA's list of tide table stations, in metres. A tide table value (centimetres above that datum), turned into metres, plus this value is the astronomical tide as an elevation (T.P.). Leave it out where the list gives no elevation",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://datamodels.jp/ns/flood/tideTableDatumElevation"
+    },
     "cautionTideLevel": {
       "type": "number",
       "description": "通報潮位 (高潮注意報基準潮位): the 通報水位 of Art. 12(1) of the Flood Fighting Act for a tide gauge; the tide where flooding of roads begins, set in the prefectural flood fighting plan. In metres, on the same reference as the measured values",
@@ -146,7 +154,7 @@
     },
     "astronomicalTideLevel": {
       "type": "number",
-      "description": "Astronomical tide (天文潮位, 推算潮位): the tide predicted from past observations at the station (JMA), in metres (unitCode MTR) on verticalDatum. JMA's tide tables give it in centimetres on the tide table datum: convert before writing. observedAt is the time the prediction is for",
+      "description": "Astronomical tide (天文潮位, 推算潮位): the tide predicted from past observations at the station (JMA), in metres (unitCode MTR) on verticalDatum. JMA's tide tables give it in centimetres on the tide table datum: convert before writing (see tideTableDatumElevation). It is the prediction for the time in dateObserved, which is also its observedAt, so it can be compared with tideLevel",
       "x-ngsi": {
         "type": "Property",
         "observedAt": "dateObserved",

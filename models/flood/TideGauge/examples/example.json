@@ -14,6 +14,7 @@
   "portName": "東京港",
   "jmaStationCode": "TK",
   "verticalDatum": "T.P.",
+  "tideTableDatumElevation": -1.141,
   "tideLevel": 1.05,
   "astronomicalTideLevel": 0.82,
   "dateObserved": "2026-07-08T09:00:00+09:00",
