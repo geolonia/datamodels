@@ -102,7 +102,6 @@
     },
     "kilometerPost": {
       "type": "number",
-      "minimum": 0,
       "description": "Kilometre post of the gauge (キロポスト): distance along the river from its mouth or from the river administrator's origin, in kilometres",
       "x-ngsi": {
         "type": "Property"
