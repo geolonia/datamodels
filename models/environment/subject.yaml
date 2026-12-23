@@ -3,15 +3,15 @@
 name: environment
 version: 1.0.0
 title:
-  ja: 水防
-  en: Flood fighting
+  ja: 環境観測
+  en: Environmental observation
 # One line for the subject card on the model list.
 summary:
-  ja: 水防のための観測：水位計、潮位計、浸水センサと、その基準水位・基準潮位
-  en: "Observation for flood fighting: water level gauges, tide gauges and flood sensors with their reference levels"
+  ja: 水位と潮位、浸水の観測：水位計、潮位計、浸水センサと、その基準水位・基準潮位
+  en: "Observation of water levels, tides and inundation: water level gauges, tide gauges and flood sensors with their reference levels"
 description:
-  ja: "洪水、高潮と浸水に備えるための観測のデータです。水位観測所、潮位観測所、浸水センサの 3 つの型で表します。観測所やセンサの名前、位置、基準水位（水防団待機水位、氾濫注意水位、避難判断水位、氾濫危険水位など）のような変わらない情報を属性に持ち、測った値（水位、潮位、天文潮位、浸水状況）は観測日時（observedAt）付きの値として、履歴に書いていきます。浸水センサは、国土交通省の浸水センサ共通仕様に基づきます。内閣府の災害対応基本共有情報（EEI）の「河川水位および危険度情報」に対応しています。"
-  en: "Observation kept for floods, storm surges and inundation, as three types: water level gauges, tide gauges and flood sensors. The attributes hold what stays the same, such as the name, the position and the reference levels (水防団待機水位, 氾濫注意水位, 避難判断水位, 氾濫危険水位 and others); measured values (water level, tide level, astronomical tide, flood status) are written over time with their observation time (observedAt). Flood sensors follow MLIT's common specification for flood sensors. It corresponds to the river water level item (河川水位および危険度情報) of the Cabinet Office's Essential Elements of Information (EEI)."
+  ja: "身のまわりの環境を測る観測のデータです。いまは、河川などの水位、潮位、道路などの浸水を、水位観測所、潮位観測所、浸水センサの 3 つの型で表します。観測所やセンサの名前、位置、基準水位（水防団待機水位、氾濫注意水位、避難判断水位、氾濫危険水位など）のような変わらない情報を属性に持ち、測った値（水位、潮位、天文潮位、浸水状況）は観測日時（observedAt）付きの値として、履歴に書いていきます。浸水センサは、国土交通省の浸水センサ共通仕様に基づきます。内閣府の災害対応基本共有情報（EEI）の「河川水位および危険度情報」に対応しています。"
+  en: "Observation of the environment. For now it covers water levels, tides and inundation, as three types: water level gauges, tide gauges and flood sensors. The attributes hold what stays the same, such as the name, the position and the reference levels (水防団待機水位, 氾濫注意水位, 避難判断水位, 氾濫危険水位 and others); measured values (water level, tide level, astronomical tide, flood status) are written over time with their observation time (observedAt). Flood sensors follow MLIT's common specification for flood sensors. It corresponds to the river water level item (河川水位および危険度情報) of the Cabinet Office's Essential Elements of Information (EEI)."
 source: minted            # minted | profile | global
 origin:
-  note: Proposed on 2026-12-20 from the Flood Fighting Act, MLIT's reference-level and crisis-management water level gauge documents and its common specification for flood sensors, a prefectural flood fighting plan and JMA's tide terms, with a municipal disaster-response application as the first planned user. The new subject needs the group's decision.
+  note: Proposed on 2026-12-20 from the Flood Fighting Act, MLIT's reference-level and crisis-management water level gauge documents and its common specification for flood sensors, a prefectural flood fighting plan and JMA's tide terms, with a municipal disaster-response application as the first planned user. Proposed as the subject flood and moved to environment on 2026-12-23, before the merge (#393), because the gauges measure all year.
