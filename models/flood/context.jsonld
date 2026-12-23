@@ -39,6 +39,7 @@
       "sensorId": "flood:sensorId",
       "sensorManagerCode": "flood:sensorManagerCode",
       "source": "sdm:source",
+      "stationCode": "flood:stationCode",
       "stormSurgeSpecialWarningLevel": "flood:stormSurgeSpecialWarningLevel",
       "tideLevel": "flood:tideLevel",
       "verticalDatum": "flood:verticalDatum",

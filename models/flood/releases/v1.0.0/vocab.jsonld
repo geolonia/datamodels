@@ -434,6 +434,19 @@
       "seeAlso": "https://datamodels.jp/models/flood/FloodSensor/#sensorManagerCode"
     },
     {
+      "@id": "https://datamodels.jp/ns/flood/stationCode",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "stationCode"
+      },
+      "comment": {
+        "ja": "国土交通省の水文水質データベースの観測所記号。データベースに無い観測所（市町村の水路の水位計など）では省きます。",
+        "en": "Code of the station in MLIT's hydrology database (水文水質データベース, 観測所記号). Leave it out for a gauge that is not in the database, such as a municipal channel gauge"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/flood/",
+      "seeAlso": "https://datamodels.jp/models/flood/WaterLevelGauge/#stationCode"
+    },
+    {
       "@id": "https://datamodels.jp/ns/flood/stormSurgeSpecialWarningLevel",
       "@type": "rdf:Property",
       "label": {

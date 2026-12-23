@@ -25,6 +25,9 @@ attributes:
   localGovernmentCode:
     ja: "観測所がある市区町村の全国地方公共団体コード（検査数字を含む 6 桁）"
     en: "Local government code (全国地方公共団体コード, 6 digits) of the municipality where the gauge is"
+  stationCode:
+    ja: "国土交通省の水文水質データベースの観測所記号。データベースに無い観測所（市町村の水路の水位計など）では省きます。"
+    en: "Code of the station in MLIT's hydrology database (水文水質データベース, 観測所記号). Leave it out for a gauge that is not in the database, such as a municipal channel gauge"
   riverSystemName:
     ja: "水系名（例：土器川水系）。水系のコードは、riverCode の先頭の 6 桁です。"
     en: "Name of the river system (水系名), for example 土器川水系. Its code is the first 6 digits of riverCode"

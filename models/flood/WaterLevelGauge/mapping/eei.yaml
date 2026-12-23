@@ -33,6 +33,7 @@ fields:
       en: in NGSI-LD, the observedAt of waterLevel
   nameKana: { to: null }
   localGovernmentCode: { to: null }
+  stationCode: { to: null }
   riverSystemName: { to: null }
   riverCode: { to: null }
   gaugeType: { to: null }

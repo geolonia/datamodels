@@ -84,6 +84,15 @@
       },
       "x-iri": "https://datamodels.jp/ns/common/localGovernmentCode"
     },
+    "stationCode": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Code of the station in MLIT's hydrology database (水文水質データベース, 観測所記号). Leave it out for a gauge that is not in the database, such as a municipal channel gauge",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://datamodels.jp/ns/flood/stationCode"
+    },
     "riverSystemName": {
       "type": "string",
       "description": "Name of the river system (水系名), for example 土器川水系. Its code is the first 6 digits of riverCode",
