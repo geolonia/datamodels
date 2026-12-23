@@ -23,8 +23,8 @@ attributes:
     ja: "浸水センサの所在地（common の JapaneseAddress）"
     en: "Address of the flood sensor (所在地), as a JapaneseAddress value (common subject)"
   localGovernmentCode:
-    ja: "観測所がある市区町村の全国地方公共団体コード（検査数字を含む 6 桁）"
-    en: "Local government code (全国地方公共団体コード, 6 digits) of the municipality where the gauge is"
+    ja: "浸水センサがある市区町村の全国地方公共団体コード（検査数字を含む 6 桁）"
+    en: "Local government code (全国地方公共団体コード, 6 digits) of the municipality where the sensor is"
   sensorManagerCode:
     ja: "センサ管理者コード（5 桁）。浸水センサが共有サーバに送る観測データの項目です（国土交通省「浸水センサ共通仕様（改定案）」令和 8 年 3 月、4. 送信内容）。"
     en: "Five-digit code of the sensor's manager (センサ管理者コード) in the data a sensor sends to the shared server (MLIT, 浸水センサ共通仕様, March 2026, 4. 送信内容)"
@@ -44,8 +44,8 @@ attributes:
     ja: "機器状態コード。観測データと一緒に送る値で、例えば 0 は正常、1 はセンサ異常です。仕様はこれを例として示し、詳しくはセンサ固有状態コードで確かめるとしています（国土交通省「浸水センサ共通仕様（改定案）」4.）。floodStatus と同じく履歴に書きます。"
     en: "Device status code (機器状態コード) sent with each observation, for example 0 normal (正常) and 1 sensor failure (センサ異常); the specification gives these as examples, and the details are in the sensor's own status code (MLIT, 浸水センサ共通仕様, 4.). Written over time like floodStatus"
   dateObserved:
-    ja: "測った値の日時（Smart Data Models の dateObserved）。observedAt の無い key-values で読む利用者のための属性です。NGSI-LD では測った値に observedAt を付けます。観測所の変わらない情報をエンティティに、測った値を Temporal API だけに書く場合は、この属性は要りません。"
-    en: "Time of the measured value, for clients that read key-values without observedAt (Smart Data Models' dateObserved). In NGSI-LD, the measured values carry observedAt instead, and a broker that keeps the gauge's static attributes in the entity and the measurements only in the temporal API needs neither"
+    ja: "測った値の日時（Smart Data Models の dateObserved）。observedAt の無い key-values で読む利用者のための属性です。NGSI-LD では測った値に observedAt を付けます。浸水センサの変わらない情報をエンティティに、測った値を Temporal API だけに書く場合は、この属性は要りません。"
+    en: "Time of the measured value, for clients that read key-values without observedAt (Smart Data Models' dateObserved). In NGSI-LD, the measured values carry observedAt instead, and a broker that keeps the sensor's static attributes in the entity and the measurements only in the temporal API needs neither"
   source:
-    ja: "管理者がこの観測所のデータを公表しているページの URL（Smart Data Models の source）"
-    en: "URL of the page where the operator publishes the gauge's data (Smart Data Models' source)"
+    ja: "管理者がこの浸水センサのデータを公表しているページの URL（Smart Data Models の source）"
+    en: "URL of the page where the operator publishes the sensor's data (Smart Data Models' source)"
