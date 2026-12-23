@@ -24,8 +24,8 @@ fields:
   deviceStatus:
     to: センサステータス：機器状態コード
     note:
-      ja: "仕様は「0:正常,1:センサ異常」等を例として示す"
-      en: "the specification gives 0 normal, 1 sensor failure and so on as examples"
+      ja: "仕様は「0:正常,1:センサ異常」等を例として示す。本モデルでは文字列"
+      en: "the specification gives 0 normal, 1 sensor failure and so on as examples; a string in this model"
   floodDetectionHeight:
     to: 浸水判定高さ（1.(2) 浸水検知方法）
     note:

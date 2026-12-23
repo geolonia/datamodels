@@ -41,8 +41,8 @@ attributes:
     ja: "浸水状況。0 は浸水なし、1 は浸水ありで、国土交通省「浸水センサ共通仕様（改定案）」（4. 送信内容）の値です。観測のたびに変わる値です。NGSI-LD では observedAt に日時を書き、履歴は Temporal API に残します。"
     en: "Whether the sensor detects flooding (浸水状況): 0 no flooding (浸水なし), 1 flooding (浸水あり), the codes of MLIT's 浸水センサ共通仕様 (4. 送信内容). It changes with every observation: in NGSI-LD give its time in observedAt, and keep its history in the temporal API"
   deviceStatus:
-    ja: "機器状態コード。観測データと一緒に送る値で、例えば 0 は正常、1 はセンサ異常です。仕様はこれを例として示し、詳しくはセンサ固有状態コードで確かめるとしています（国土交通省「浸水センサ共通仕様（改定案）」4.）。floodStatus と同じく履歴に書きます。"
-    en: "Device status code (機器状態コード) sent with each observation, for example 0 normal (正常) and 1 sensor failure (センサ異常); the specification gives these as examples, and the details are in the sensor's own status code (MLIT, 浸水センサ共通仕様, 4.). Written over time like floodStatus"
+    ja: "機器状態コード。観測データと一緒に送る値で、文字列で書きます。例えば 0 は正常、1 はセンサ異常です。仕様はこれを例として示し、詳しくはセンサ固有状態コードで確かめるとしています（国土交通省「浸水センサ共通仕様（改定案）」4.）。floodStatus と同じく履歴に書きます。"
+    en: "Device status code (機器状態コード) sent with each observation, as a string, for example 0 normal (正常) and 1 sensor failure (センサ異常); the specification gives these as examples, and the details are in the sensor's own status code (MLIT, 浸水センサ共通仕様, 4.). Written over time like floodStatus"
   dateObserved:
     ja: "測った値の日時（Smart Data Models の dateObserved）。observedAt の無い key-values で読む利用者のための属性です。NGSI-LD では測った値に observedAt を付けます。浸水センサの変わらない情報をエンティティに、測った値を Temporal API だけに書く場合は、この属性は要りません。"
     en: "Time of the measured value, for clients that read key-values without observedAt (Smart Data Models' dateObserved). In NGSI-LD, the measured values carry observedAt instead, and a broker that keeps the sensor's static attributes in the entity and the measurements only in the temporal API needs neither"

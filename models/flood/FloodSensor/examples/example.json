@@ -25,7 +25,7 @@
   "manufacturerCode": "042",
   "floodDetectionHeight": 0.05,
   "floodStatus": 1,
-  "deviceStatus": 0,
+  "deviceStatus": "0",
   "dateObserved": "2026-07-08T09:15:00+09:00",
   "source": "https://river.example.jp/sensors/0007"
 }

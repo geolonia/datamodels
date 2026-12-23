@@ -154,8 +154,8 @@
         "en": "deviceStatus"
       },
       "comment": {
-        "ja": "機器状態コード。観測データと一緒に送る値で、例えば 0 は正常、1 はセンサ異常です。仕様はこれを例として示し、詳しくはセンサ固有状態コードで確かめるとしています（国土交通省「浸水センサ共通仕様（改定案）」4.）。floodStatus と同じく履歴に書きます。",
-        "en": "Device status code (機器状態コード) sent with each observation, for example 0 normal (正常) and 1 sensor failure (センサ異常); the specification gives these as examples, and the details are in the sensor's own status code (MLIT, 浸水センサ共通仕様, 4.). Written over time like floodStatus"
+        "ja": "機器状態コード。観測データと一緒に送る値で、文字列で書きます。例えば 0 は正常、1 はセンサ異常です。仕様はこれを例として示し、詳しくはセンサ固有状態コードで確かめるとしています（国土交通省「浸水センサ共通仕様（改定案）」4.）。floodStatus と同じく履歴に書きます。",
+        "en": "Device status code (機器状態コード) sent with each observation, as a string, for example 0 normal (正常) and 1 sensor failure (センサ異常); the specification gives these as examples, and the details are in the sensor's own status code (MLIT, 浸水センサ共通仕様, 4.). Written over time like floodStatus"
       },
       "isDefinedBy": "https://datamodels.jp/ns/flood/",
       "seeAlso": "https://datamodels.jp/models/flood/FloodSensor/#deviceStatus"

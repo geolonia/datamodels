@@ -134,9 +134,9 @@
       "x-iri": "https://datamodels.jp/ns/flood/floodStatus"
     },
     "deviceStatus": {
-      "type": "integer",
-      "minimum": 0,
-      "description": "Device status code (機器状態コード) sent with each observation, for example 0 normal (正常) and 1 sensor failure (センサ異常); the specification gives these as examples, and the details are in the sensor's own status code (MLIT, 浸水センサ共通仕様, 4.). Written over time like floodStatus",
+      "type": "string",
+      "minLength": 1,
+      "description": "Device status code (機器状態コード) sent with each observation, as a string, for example 0 normal (正常) and 1 sensor failure (センサ異常); the specification gives these as examples, and the details are in the sensor's own status code (MLIT, 浸水センサ共通仕様, 4.). Written over time like floodStatus",
       "x-ngsi": {
         "type": "Property",
         "observedAt": "dateObserved"
