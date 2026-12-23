@@ -41,11 +41,15 @@
   },
   "tideLevel": {
     "type": "Property",
-    "value": 1.05
+    "value": 1.05,
+    "observedAt": "2026-07-08T09:00:00+09:00",
+    "unitCode": "MTR"
   },
   "astronomicalTideLevel": {
     "type": "Property",
-    "value": 0.82
+    "value": 0.82,
+    "observedAt": "2026-07-08T09:00:00+09:00",
+    "unitCode": "MTR"
   },
   "dateObserved": {
     "type": "Property",

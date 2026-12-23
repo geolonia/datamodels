@@ -138,7 +138,9 @@
       "type": "number",
       "description": "Measured tide level (潮位): the height of the sea surface above verticalDatum with short-period variations such as waves smoothed out (JMA), in metres (unitCode MTR). It changes with every measurement: in NGSI-LD give its time in observedAt, and keep its history in the temporal API",
       "x-ngsi": {
-        "type": "Property"
+        "type": "Property",
+        "observedAt": "dateObserved",
+        "unitCode": "MTR"
       },
       "x-iri": "https://datamodels.jp/ns/flood/tideLevel"
     },
@@ -146,7 +148,9 @@
       "type": "number",
       "description": "Astronomical tide (天文潮位, 推算潮位): the tide predicted from past observations at the station (JMA), in metres (unitCode MTR) on verticalDatum. JMA's tide tables give it in centimetres on the tide table datum: convert before writing. observedAt is the time the prediction is for",
       "x-ngsi": {
-        "type": "Property"
+        "type": "Property",
+        "observedAt": "dateObserved",
+        "unitCode": "MTR"
       },
       "x-iri": "https://datamodels.jp/ns/flood/astronomicalTideLevel"
     },

@@ -128,7 +128,8 @@
       ],
       "description": "Whether the sensor detects flooding (浸水状況): 0 no flooding (浸水なし), 1 flooding (浸水あり), the codes of MLIT's 浸水センサ共通仕様 (4. 送信内容). It changes with every observation: in NGSI-LD give its time in observedAt, and keep its history in the temporal API",
       "x-ngsi": {
-        "type": "Property"
+        "type": "Property",
+        "observedAt": "dateObserved"
       },
       "x-iri": "https://datamodels.jp/ns/flood/floodStatus"
     },
@@ -137,7 +138,8 @@
       "minimum": 0,
       "description": "Device status code (機器状態コード) sent with each observation, for example 0 normal (正常) and 1 sensor failure (センサ異常); the specification gives these as examples, and the details are in the sensor's own status code (MLIT, 浸水センサ共通仕様, 4.). Written over time like floodStatus",
       "x-ngsi": {
-        "type": "Property"
+        "type": "Property",
+        "observedAt": "dateObserved"
       },
       "x-iri": "https://datamodels.jp/ns/flood/deviceStatus"
     },

@@ -226,7 +226,9 @@
       "type": "number",
       "description": "Measured water level, in metres (unitCode MTR), on the reference given by waterLevelReference (Smart Data Models' waterLevel of WaterObserved). It changes with every measurement: in NGSI-LD give its time in observedAt, and keep its history in the temporal API",
       "x-ngsi": {
-        "type": "Property"
+        "type": "Property",
+        "observedAt": "dateObserved",
+        "unitCode": "MTR"
       },
       "x-iri": "https://smartdatamodels.org/dataModel.Environment/waterLevel"
     },

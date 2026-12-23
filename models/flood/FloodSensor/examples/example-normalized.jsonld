@@ -57,11 +57,13 @@
   },
   "floodStatus": {
     "type": "Property",
-    "value": 1
+    "value": 1,
+    "observedAt": "2026-07-08T09:15:00+09:00"
   },
   "deviceStatus": {
     "type": "Property",
-    "value": 0
+    "value": 0,
+    "observedAt": "2026-07-08T09:15:00+09:00"
   },
   "dateObserved": {
     "type": "Property",

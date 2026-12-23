@@ -81,7 +81,9 @@
   },
   "waterLevel": {
     "type": "Property",
-    "value": 3.12
+    "value": 3.12,
+    "observedAt": "2026-07-08T09:10:00+09:00",
+    "unitCode": "MTR"
   },
   "dateObserved": {
     "type": "Property",
