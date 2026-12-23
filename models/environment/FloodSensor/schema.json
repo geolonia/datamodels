@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://datamodels.jp/schema/environment/FloodSensor/v1.0.0.json",
+  "title": "FloodSensor",
+  "description": "One sensor placed on a road or in low-lying land that reports whether there is flooding. Based on MLIT's common specification for flood sensors (浸水センサ共通仕様, the one-coin flood sensor trial, March 2026). The name, position, sensor ID and detection height stay on the entity; the flood status (floodStatus) and the device status (deviceStatus) are written over time with their observation time.",
+  "x-version": "1.0.0",
+  "x-license-url": "https://datamodels.jp/LICENSE-CONTENT",
+  "x-model-tags": "environment, flood, disaster-response, Japan",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uri",
+      "description": "Entity id (URN)"
+    },
+    "type": {
+      "type": "string",
+      "const": "FloodSensor",
+      "description": "Entity type"
+    },
+    "@context": {
+      "description": "JSON-LD context of the entity, optional: a context URL or a list of context URLs",
+      "oneOf": [
+        {
+          "type": "string",
+          "format": "uri"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          },
+          "minItems": 1
+        }
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Name of the flood sensor as its operator publishes it",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://uri.etsi.org/ngsi-ld/name"
+    },
+    "nameKana": {
+      "type": "string",
+      "description": "Reading of the flood sensor's name in kana (ふりがな)",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://datamodels.jp/ns/disaster/nameKana"
+    },
+    "location": {
+      "$ref": "https://datamodels.jp/schema/common/Geometry/v1.0.0.json",
+      "properties": {
+        "type": {
+          "const": "Point"
+        }
+      },
+      "description": "Where the flood sensor is, as a point",
+      "x-ngsi": {
+        "type": "GeoProperty",
+        "model": "https://datamodels.jp/ns/common/Geometry"
+      },
+      "x-iri": "https://uri.etsi.org/ngsi-ld/location"
+    },
+    "address": {
+      "$ref": "https://datamodels.jp/schema/common/JapaneseAddress/v1.0.0.json",
+      "description": "Address of the flood sensor (所在地), as a JapaneseAddress value (common subject)",
+      "x-ngsi": {
+        "type": "Property",
+        "model": "https://datamodels.jp/ns/common/JapaneseAddress"
+      },
+      "x-iri": "https://schema.org/address"
+    },
+    "localGovernmentCode": {
+      "type": "string",
+      "pattern": "^\\d{6}$",
+      "description": "Local government code (全国地方公共団体コード, 6 digits) of the municipality where the sensor is",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://datamodels.jp/ns/common/localGovernmentCode"
+    },
+    "sensorManagerCode": {
+      "type": "string",
+      "pattern": "^[0-9]{5}$",
+      "description": "Five-digit code of the sensor's manager (センサ管理者コード) in the data a sensor sends to the shared server (MLIT, 浸水センサ共通仕様, March 2026, 4. 送信内容)",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://datamodels.jp/ns/environment/sensorManagerCode"
+    },
+    "sensorId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "ID of the sensor (センサID) in the data it sends, also written on the label of the device (MLIT, 浸水センサ共通仕様, 1. and 4.)",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://datamodels.jp/ns/environment/sensorId"
+    },
+    "manufacturerCode": {
+      "type": "string",
+      "pattern": "^[0-9]{3}$",
+      "description": "Three-digit code of the sensor's manufacturer (センサメーカーコード) in the data it sends (MLIT, 浸水センサ共通仕様, 4.)",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://datamodels.jp/ns/environment/manufacturerCode"
+    },
+    "floodDetectionHeight": {
+      "type": "number",
+      "minimum": 0,
+      "description": "浸水判定高さ: the height of water above the ground at the sensor at which it judges that flooding has occurred, in metres. Above it the sensor sends floodStatus 1, and 0 once the water is below it again (MLIT, 浸水センサ共通仕様, 1.(2)). The specification does not fix the unit; this model uses metres",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://datamodels.jp/ns/environment/floodDetectionHeight"
+    },
+    "floodStatus": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ],
+      "description": "Whether the sensor detects flooding (浸水状況): 0 no flooding (浸水なし), 1 flooding (浸水あり), the codes of MLIT's 浸水センサ共通仕様 (4. 送信内容). It changes with every observation: in NGSI-LD give its time in observedAt, and keep its history in the temporal API",
+      "x-ngsi": {
+        "type": "Property",
+        "observedAt": "dateObserved"
+      },
+      "x-iri": "https://datamodels.jp/ns/environment/floodStatus"
+    },
+    "deviceStatus": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Device status code (機器状態コード) sent with each observation, as a string, for example 0 normal (正常) and 1 sensor failure (センサ異常); the specification gives these as examples, and the details are in the sensor's own status code (MLIT, 浸水センサ共通仕様, 4.). Written over time like floodStatus",
+      "x-ngsi": {
+        "type": "Property",
+        "observedAt": "dateObserved"
+      },
+      "x-iri": "https://datamodels.jp/ns/environment/deviceStatus"
+    },
+    "dateObserved": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Time of the measured value, for clients that read key-values without observedAt (Smart Data Models' dateObserved). In NGSI-LD, the measured values carry observedAt instead, and a broker that keeps the sensor's static attributes in the entity and the measurements only in the temporal API does not need the dateObserved attribute",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://smartdatamodels.org/dateObserved"
+    },
+    "source": {
+      "type": "string",
+      "format": "uri",
+      "description": "URL of the page where the operator publishes the sensor's data (Smart Data Models' source)",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://smartdatamodels.org/source"
+    }
+  },
+  "required": [
+    "id",
+    "type",
+    "name",
+    "location"
+  ],
+  "additionalProperties": false
+}

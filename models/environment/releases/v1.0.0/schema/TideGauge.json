@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://datamodels.jp/schema/environment/TideGauge/v1.0.0.json",
+  "title": "TideGauge",
+  "description": "One tide gauge at a port or on a coast. The name, position, datum and reference tide levels (通報潮位, 警戒潮位, 高潮特別警戒水位) stay on the entity; the measured tide level (tideLevel) and the astronomical tide (astronomicalTideLevel) are written over time with their time. A JMA tide station that only provides the astronomical tide is this type too.",
+  "x-version": "1.0.0",
+  "x-license-url": "https://datamodels.jp/LICENSE-CONTENT",
+  "x-model-tags": "environment, flood, disaster-response, Japan",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uri",
+      "description": "Entity id (URN)"
+    },
+    "type": {
+      "type": "string",
+      "const": "TideGauge",
+      "description": "Entity type"
+    },
+    "@context": {
+      "description": "JSON-LD context of the entity, optional: a context URL or a list of context URLs",
+      "oneOf": [
+        {
+          "type": "string",
+          "format": "uri"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          },
+          "minItems": 1
+        }
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Name of the tide gauge as its operator publishes it",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://uri.etsi.org/ngsi-ld/name"
+    },
+    "nameKana": {
+      "type": "string",
+      "description": "Reading of the tide gauge's name in kana (ふりがな)",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://datamodels.jp/ns/disaster/nameKana"
+    },
+    "location": {
+      "$ref": "https://datamodels.jp/schema/common/Geometry/v1.0.0.json",
+      "properties": {
+        "type": {
+          "const": "Point"
+        }
+      },
+      "description": "Where the tide gauge is, as a point",
+      "x-ngsi": {
+        "type": "GeoProperty",
+        "model": "https://datamodels.jp/ns/common/Geometry"
+      },
+      "x-iri": "https://uri.etsi.org/ngsi-ld/location"
+    },
+    "address": {
+      "$ref": "https://datamodels.jp/schema/common/JapaneseAddress/v1.0.0.json",
+      "description": "Address of the tide gauge (所在地), as a JapaneseAddress value (common subject)",
+      "x-ngsi": {
+        "type": "Property",
+        "model": "https://datamodels.jp/ns/common/JapaneseAddress"
+      },
+      "x-iri": "https://schema.org/address"
+    },
+    "localGovernmentCode": {
+      "type": "string",
+      "pattern": "^\\d{6}$",
+      "description": "Local government code (全国地方公共団体コード, 6 digits) of the municipality where the gauge is",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://datamodels.jp/ns/common/localGovernmentCode"
+    },
+    "portName": {
+      "type": "string",
+      "description": "Name of the port the gauge is in (港湾名), as in the prefectural flood fighting plan",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://datamodels.jp/ns/environment/portName"
+    },
+    "jmaStationCode": {
+      "type": "string",
+      "pattern": "^[A-Z0-9]{2}$",
+      "description": "Two-character code of the Japan Meteorological Agency tide station (the stn parameter of JMA's tide tables, for example TK for 東京, TA for 高松), when the gauge is one of JMA's or its astronomical tide comes from one",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://datamodels.jp/ns/environment/jmaStationCode"
+    },
+    "verticalDatum": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The datum the tide levels and reference levels are measured from, as the operator writes it. JMA gives tide levels for disaster information as elevations on T.P. (Tokyo Bay mean sea level); the observation datum (DL) of each station and the tide table datum are different datums, so values on them are not comparable without conversion",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://datamodels.jp/ns/environment/verticalDatum"
+    },
+    "tideTableDatumElevation": {
+      "type": "number",
+      "description": "Elevation of the tide table datum (潮位表基準面の標高) from JMA's list of tide table stations, in metres. A tide table value (centimetres above that datum), turned into metres, plus this value is the astronomical tide as an elevation (T.P.). Leave it out where the list gives no elevation",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://datamodels.jp/ns/environment/tideTableDatumElevation"
+    },
+    "cautionTideLevel": {
+      "type": "number",
+      "description": "通報潮位 (高潮注意報基準潮位): the 通報水位 of Art. 12(1) of the Flood Fighting Act for a tide gauge; the tide where flooding of roads begins, set in the prefectural flood fighting plan. In metres, on the same reference as the measured values",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://datamodels.jp/ns/environment/cautionTideLevel"
+    },
+    "alertTideLevel": {
+      "type": "number",
+      "description": "警戒潮位 (高潮警報基準潮位): the 警戒水位 of Art. 12(2) of the Flood Fighting Act for a tide gauge; a tide municipalities refer to when issuing 避難指示. In metres, on the same reference as the measured values",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://datamodels.jp/ns/environment/alertTideLevel"
+    },
+    "stormSurgeSpecialWarningLevel": {
+      "type": "number",
+      "description": "高潮特別警戒水位 (storm surge special warning level) of a coast designated for water level notification (水位周知海岸) under the Flood Fighting Act. In metres, on the same reference as the measured values",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://datamodels.jp/ns/environment/stormSurgeSpecialWarningLevel"
+    },
+    "tideLevel": {
+      "type": "number",
+      "description": "Measured tide level (潮位): the height of the sea surface above verticalDatum with short-period variations such as waves smoothed out (JMA), in metres (unitCode MTR). It changes with every measurement: in NGSI-LD give its time in observedAt, and keep its history in the temporal API",
+      "x-ngsi": {
+        "type": "Property",
+        "observedAt": "dateObserved",
+        "unitCode": "MTR"
+      },
+      "x-iri": "https://datamodels.jp/ns/environment/tideLevel"
+    },
+    "astronomicalTideLevel": {
+      "type": "number",
+      "description": "Astronomical tide (天文潮位, 推算潮位): the tide predicted from past observations at the station (JMA), in metres (unitCode MTR) on verticalDatum. JMA's tide tables give it in centimetres on the tide table datum: convert before writing (see tideTableDatumElevation). It is the prediction for the time in dateObserved, which is also its observedAt, so it can be compared with tideLevel",
+      "x-ngsi": {
+        "type": "Property",
+        "observedAt": "dateObserved",
+        "unitCode": "MTR"
+      },
+      "x-iri": "https://datamodels.jp/ns/environment/astronomicalTideLevel"
+    },
+    "astronomicalTideStation": {
+      "type": "string",
+      "format": "uri",
+      "description": "The tide gauge (TideGauge) whose astronomicalTideLevel this gauge is compared with, usually the nearest JMA tide station, when the gauge has no astronomical tide of its own",
+      "x-ngsi": {
+        "type": "Relationship",
+        "target": "https://datamodels.jp/ns/environment/TideGauge"
+      },
+      "x-iri": "https://datamodels.jp/ns/environment/astronomicalTideStation"
+    },
+    "dateObserved": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Time of the measured value, for clients that read key-values without observedAt (Smart Data Models' dateObserved). In NGSI-LD, the measured values carry observedAt instead, and a broker that keeps the gauge's static attributes in the entity and the measurements only in the temporal API does not need the dateObserved attribute",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://smartdatamodels.org/dateObserved"
+    },
+    "source": {
+      "type": "string",
+      "format": "uri",
+      "description": "URL of the page where the operator publishes the gauge's data (Smart Data Models' source)",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://smartdatamodels.org/source"
+    }
+  },
+  "required": [
+    "id",
+    "type",
+    "name",
+    "location"
+  ],
+  "additionalProperties": false
+}

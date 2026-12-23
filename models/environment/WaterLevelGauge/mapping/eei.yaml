@@ -1,0 +1,49 @@
+# Correspondence between WaterLevelGauge and the Cabinet Office's EEI
+# (災害対応基本共有情報) version 1.1, item 25 気象・地震・水位等情報: 河川水位および危険度情報.
+standard:
+  name:
+    ja: 災害対応基本共有情報（EEI）第1.1版（内閣府（防災担当）、2025年6月）「25 気象・地震・水位等情報：河川水位および危険度情報」
+    en: "Essential Elements of Information (EEI, 災害対応基本共有情報) version 1.1 (Cabinet Office, June 2025), item 25 気象・地震・水位等情報: 河川水位および危険度情報 (river water level and risk)"
+  url: https://www.bousai.go.jp/kaigirep/kentokai/dataplatform/pdf/jitsumu/r7/dai2kai/siryo1.pdf
+  license:
+    ja: "内閣府ホームページ利用規約による公共データ利用規約（第1.0版）（PDL1.0、CC BY 4.0 と互換）"
+    en: "Public Data License (Version 1.0) (PDL1.0) under the Cabinet Office website terms of use (内閣府ホームページ利用規約), compatible with CC BY 4.0"
+  note:
+    ja: "EEI の説明と「基本」「特定」の区分は DesignatedEmergencyEvacuationSite の対応表を参照。この項目の属性はすべて基本共有データ属性で、平時整備（河川名、局名、所在地、キロポスト、緯度経度、4 つの基準水位）と災害時取得（最新観測時刻、河川水位、警報値）に分かれる。本モデルは平時整備の項目をエンティティの属性に、河川水位を観測日時付きの値にしている。警報値は本モデルに無い（EEI に説明が無く、何の値か確かめられないため）。同じ「25」のダム水位、ため池水位は別のものとして本モデルに含めない。"
+    en: "For what EEI is and its 基本 (basic) and 特定 (specific) classes, see the DesignatedEmergencyEvacuationSite table. Every attribute of this item is basic. They split into those kept in normal times (river, station name, address, kilometre post, latitude and longitude, the four reference levels) and those collected during a disaster (latest observation time, water level, 警報値). This model keeps the normal-time ones as attributes and the water level as a value with its observation time. 警報値 (warning value) has no field: EEI does not explain it. Dam and reservoir water levels of the same item 25 are not part of this model."
+fields:
+  riverName: { to: 河川名（基本） }
+  name: { to: 局名（基本） }
+  address: { to: 所在地（住所）（基本） }
+  kilometerPost: { to: キロポスト（基本） }
+  location:
+    to: 緯度、経度（基本）
+    note:
+      ja: "[経度, 緯度] の点"
+      en: "a point [longitude, latitude]"
+  floodFightingStandbyLevel: { to: 水防団待機水位（基本） }
+  floodWarningLevel: { to: 氾濫注意水位（基本） }
+  evacuationJudgmentLevel: { to: 避難判断水位（基本） }
+  floodDangerLevel: { to: 氾濫危険水位（基本） }
+  waterLevel: { to: 河川水位（基本） }
+  dateObserved:
+    to: 最新観測時刻（基本）
+    note:
+      ja: NGSI-LD では waterLevel の observedAt
+      en: in NGSI-LD, the observedAt of waterLevel
+  nameKana: { to: null }
+  localGovernmentCode: { to: null }
+  stationCode: { to: null }
+  riverSystemName: { to: null }
+  riverCode: { to: null }
+  gaugeType: { to: null }
+  waterLevelReference: { to: null }
+  zeroPointElevation: { to: null }
+  floodStartHeightElevation: { to: null }
+  verticalDatum: { to: null }
+  plannedHighWaterLevel: { to: null }
+  observationStartLevel: { to: null }
+  observationStopLevel: { to: null }
+  floodStartLevel: { to: null }
+  crisisGaugeDangerLevel: { to: null }
+  source: { to: null }

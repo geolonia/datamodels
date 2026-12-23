@@ -1,0 +1,64 @@
+title:
+  ja: "潮位観測所"
+  en: "Tide gauge"
+description:
+  ja: "港や海岸の潮位観測所 1 か所のデータです。名前、位置、基準面、基準潮位（通報潮位、警戒潮位、高潮特別警戒水位）は、変わらない情報としてエンティティに持ちます。測った潮位（tideLevel）と天文潮位（astronomicalTideLevel）は、日時付きの値として履歴に書きます。気象庁の検潮所も、天文潮位だけを持つこの型で表せます。"
+  en: "One tide gauge at a port or on a coast. The name, position, datum and reference tide levels (通報潮位, 警戒潮位, 高潮特別警戒水位) stay on the entity; the measured tide level (tideLevel) and the astronomical tide (astronomicalTideLevel) are written over time with their time. A JMA tide station that only provides the astronomical tide is this type too."
+status: draft
+tags:
+  - environment
+  - flood
+  - disaster-response
+  - municipality
+attributes:
+  name:
+    ja: "潮位観測所の名前（管理者が公表している名前）"
+    en: "Name of the tide gauge as its operator publishes it"
+  nameKana:
+    ja: "潮位観測所の名前の読み（ふりがな）"
+    en: "Reading of the tide gauge's name in kana (ふりがな)"
+  location:
+    ja: "潮位観測所の位置（点）"
+    en: "Where the tide gauge is, as a point"
+  address:
+    ja: "潮位観測所の所在地（common の JapaneseAddress）"
+    en: "Address of the tide gauge (所在地), as a JapaneseAddress value (common subject)"
+  localGovernmentCode:
+    ja: "観測所がある市区町村の全国地方公共団体コード（検査数字を含む 6 桁）"
+    en: "Local government code (全国地方公共団体コード, 6 digits) of the municipality where the gauge is"
+  portName:
+    ja: "観測所がある港湾の名前（港湾名）。都道府県の水防計画の書き方です。"
+    en: "Name of the port the gauge is in (港湾名), as in the prefectural flood fighting plan"
+  jmaStationCode:
+    ja: "気象庁の検潮所の 2 文字の地点記号（気象庁の潮位表の stn。例：東京は TK、高松は TA）。気象庁の検潮所であるか、天文潮位を気象庁の検潮所から取るときに書きます。"
+    en: "Two-character code of the Japan Meteorological Agency tide station (the stn parameter of JMA's tide tables, for example TK for 東京, TA for 高松), when the gauge is one of JMA's or its astronomical tide comes from one"
+  verticalDatum:
+    ja: "潮位と基準潮位の基準面。管理者の書き方のまま書きます。気象庁は、防災気象情報の潮位を東京湾平均海面（T.P.）からの標高で表します。検潮所ごとの観測基準面（DL）や潮位表基準面は別の基準面なので、換算しないと比べられません。"
+    en: "The datum the tide levels and reference levels are measured from, as the operator writes it. JMA gives tide levels for disaster information as elevations on T.P. (Tokyo Bay mean sea level); the observation datum (DL) of each station and the tide table datum are different datums, so values on them are not comparable without conversion"
+  tideTableDatumElevation:
+    ja: "潮位表基準面の標高（気象庁「潮位表掲載地点一覧表」の値をメートルにしたもの）。潮位表の天文潮位（cm、潮位表基準面から）をメートルにしてこの値を足すと、標高（T.P.）の天文潮位になります。一覧表に標高の無い地点では省きます。"
+    en: "Elevation of the tide table datum (潮位表基準面の標高) from JMA's list of tide table stations, in metres. A tide table value (centimetres above that datum), turned into metres, plus this value is the astronomical tide as an elevation (T.P.). Leave it out where the list gives no elevation"
+  cautionTideLevel:
+    ja: "通報潮位（高潮注意報基準潮位）。潮位観測所での水防法第 12 条第 1 項の通報水位で、道路冠水などの浸水被害が始まる潮位として、都道府県の水防計画が定めます。単位はメートルで、測った値と同じ基準で表します。"
+    en: "通報潮位 (高潮注意報基準潮位): the 通報水位 of Art. 12(1) of the Flood Fighting Act for a tide gauge; the tide where flooding of roads begins, set in the prefectural flood fighting plan. In metres, on the same reference as the measured values"
+  alertTideLevel:
+    ja: "警戒潮位（高潮警報基準潮位）。潮位観測所での水防法第 12 条第 2 項の警戒水位で、市町村が避難指示の発令で参考にする潮位です。単位はメートルで、測った値と同じ基準で表します。"
+    en: "警戒潮位 (高潮警報基準潮位): the 警戒水位 of Art. 12(2) of the Flood Fighting Act for a tide gauge; a tide municipalities refer to when issuing 避難指示. In metres, on the same reference as the measured values"
+  stormSurgeSpecialWarningLevel:
+    ja: "高潮特別警戒水位。水防法に基づく水位周知海岸の基準潮位観測所に定めます。単位はメートルで、測った値と同じ基準で表します。"
+    en: "高潮特別警戒水位 (storm surge special warning level) of a coast designated for water level notification (水位周知海岸) under the Flood Fighting Act. In metres, on the same reference as the measured values"
+  tideLevel:
+    ja: "測った潮位。基準面から測った海面の高さで、波浪のような短い周期の変動を除いたものです（気象庁の用語）。単位はメートル（unitCode は MTR）です。測るたびに変わる値です。NGSI-LD では observedAt に日時を書き、履歴は Temporal API に残します。"
+    en: "Measured tide level (潮位): the height of the sea surface above verticalDatum with short-period variations such as waves smoothed out (JMA), in metres (unitCode MTR). It changes with every measurement: in NGSI-LD give its time in observedAt, and keep its history in the temporal API"
+  astronomicalTideLevel:
+    ja: "天文潮位（推算潮位）。過去の観測をもとに計算した予測の潮位です（気象庁の用語）。単位はメートル（unitCode は MTR）で、verticalDatum の基準面で表します。気象庁の潮位表は潮位表基準面からのセンチメートルなので、換算して書きます（tideTableDatumElevation を参照）。dateObserved の日時についての予測で、observedAt も同じ日時です。tideLevel とそのまま比べられます。"
+    en: "Astronomical tide (天文潮位, 推算潮位): the tide predicted from past observations at the station (JMA), in metres (unitCode MTR) on verticalDatum. JMA's tide tables give it in centimetres on the tide table datum: convert before writing (see tideTableDatumElevation). It is the prediction for the time in dateObserved, which is also its observedAt, so it can be compared with tideLevel"
+  astronomicalTideStation:
+    ja: "この観測所の潮位と比べる天文潮位を持つ潮位観測所（TideGauge）。ふつうは近くの気象庁の検潮所です。自分の天文潮位が無い観測所で使います。"
+    en: "The tide gauge (TideGauge) whose astronomicalTideLevel this gauge is compared with, usually the nearest JMA tide station, when the gauge has no astronomical tide of its own"
+  dateObserved:
+    ja: "測った値の日時（Smart Data Models の dateObserved）。observedAt の無い key-values で読む利用者のための属性です。NGSI-LD では測った値に observedAt を付けます。観測所の変わらない情報をエンティティに、測った値を Temporal API だけに書く場合は、この属性は要りません。"
+    en: "Time of the measured value, for clients that read key-values without observedAt (Smart Data Models' dateObserved). In NGSI-LD, the measured values carry observedAt instead, and a broker that keeps the gauge's static attributes in the entity and the measurements only in the temporal API does not need the dateObserved attribute"
+  source:
+    ja: "管理者がこの観測所のデータを公表しているページの URL（Smart Data Models の source）"
+    en: "URL of the page where the operator publishes the gauge's data (Smart Data Models' source)"

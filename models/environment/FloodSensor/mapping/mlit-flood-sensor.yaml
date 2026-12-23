@@ -1,0 +1,39 @@
+# Correspondence between FloodSensor and MLIT's common specification for flood
+# sensors in the one-coin flood sensor trial (draft, as of March 2026).
+standard:
+  name:
+    ja: 「ワンコイン浸水センサ実証実験」における浸水センサ等共通仕様（案）【令和8年3月時点版】（国土交通省 水管理・国土保全局）
+    en: "Common specification for flood sensors in the one-coin flood sensor trial (浸水センサ等共通仕様（案）), draft as of March 2026 (MLIT Water and Disaster Management Bureau)"
+  url: https://www.mlit.go.jp/river/gijutsu/wankoinsensa/pdf/sensor_kyoutsu_202603.pdf
+  license:
+    ja: "国土交通省ウェブサイトの利用条件による公共データ利用規約（第1.0版）（PDL1.0、CC BY 4.0 と互換）"
+    en: "Public Data License (Version 1.0) (PDL1.0) under the MLIT website terms of use, compatible with CC BY 4.0"
+  note:
+    ja: "対応しているのは、4.「収集サーバ～共有サーバの共通事項」の送信内容（観測データ）と、1.(2) の浸水検知方法の浸水判定高さです。仕様は共有サーバへ送る JSON の項目名を定めていないので、対応は項目の意味によるものです。観測日付・時刻、浸水状況、機器状態コードは、観測のたびに変わる値として、observedAt 付きで履歴に書きます。センサ固有状態コードとバッテリー情報は形式が決まっていないので、本モデルに属性がありません。"
+    en: "This covers the observation data of 4. (collection server to shared server) and the detection height (浸水判定高さ) of 1.(2). The specification does not name the JSON fields sent to the shared server, so the correspondence is by meaning. The observation date and time, flood status and device status code change with each observation and are written over time with observedAt. The sensor-specific status code and battery information have no fixed format, so this model has no attribute for them."
+fields:
+  sensorManagerCode: { to: センサ管理者コード(5桁) }
+  sensorId: { to: センサID }
+  manufacturerCode: { to: センサメーカーコード(3桁） }
+  dateObserved: { to: 観測日付、時刻（浸水が開始した時刻、浸水検知時刻） }
+  floodStatus:
+    to: 浸水状況「0:浸水なし，1:浸水あり」
+    note:
+      ja: "値も同じ（0、1）"
+      en: "the same values (0, 1)"
+  deviceStatus:
+    to: センサステータス：機器状態コード
+    note:
+      ja: "仕様は「0:正常,1:センサ異常」等を例として示す。本モデルでは文字列"
+      en: "the specification gives 0 normal, 1 sensor failure and so on as examples; a string in this model"
+  floodDetectionHeight:
+    to: 浸水判定高さ（1.(2) 浸水検知方法）
+    note:
+      ja: "仕様に単位の定めが無い。本モデルはメートル"
+      en: "no unit in the specification; this model uses metres"
+  name: { to: null }
+  nameKana: { to: null }
+  location: { to: null }
+  address: { to: null }
+  localGovernmentCode: { to: null }
+  source: { to: null }

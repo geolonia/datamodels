@@ -1,0 +1,288 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://datamodels.jp/schema/environment/WaterLevelGauge/v1.0.0.json",
+  "title": "WaterLevelGauge",
+  "description": "One water level gauge on a river or channel. Both standard gauges and crisis-management gauges, which measure only during floods, are this type; gaugeType tells them apart. The name, position, river and reference levels (水防団待機水位, 氾濫注意水位, 避難判断水位, 氾濫危険水位, and for crisis-management gauges the observation start and flood start levels) stay on the entity; the measured water level (waterLevel) is written over time with its observation time. Corresponds to EEI's river water level item (河川水位および危険度情報).",
+  "x-version": "1.0.0",
+  "x-license-url": "https://datamodels.jp/LICENSE-CONTENT",
+  "x-model-tags": "environment, flood, disaster-response, Japan",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uri",
+      "description": "Entity id (URN)"
+    },
+    "type": {
+      "type": "string",
+      "const": "WaterLevelGauge",
+      "description": "Entity type"
+    },
+    "@context": {
+      "description": "JSON-LD context of the entity, optional: a context URL or a list of context URLs",
+      "oneOf": [
+        {
+          "type": "string",
+          "format": "uri"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          },
+          "minItems": 1
+        }
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Name of the water level gauge as its operator publishes it",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://uri.etsi.org/ngsi-ld/name"
+    },
+    "nameKana": {
+      "type": "string",
+      "description": "Reading of the water level gauge's name in kana (ふりがな)",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://datamodels.jp/ns/disaster/nameKana"
+    },
+    "location": {
+      "$ref": "https://datamodels.jp/schema/common/Geometry/v1.0.0.json",
+      "properties": {
+        "type": {
+          "const": "Point"
+        }
+      },
+      "description": "Where the water level gauge is, as a point",
+      "x-ngsi": {
+        "type": "GeoProperty",
+        "model": "https://datamodels.jp/ns/common/Geometry"
+      },
+      "x-iri": "https://uri.etsi.org/ngsi-ld/location"
+    },
+    "address": {
+      "$ref": "https://datamodels.jp/schema/common/JapaneseAddress/v1.0.0.json",
+      "description": "Address of the water level gauge (所在地), as a JapaneseAddress value (common subject)",
+      "x-ngsi": {
+        "type": "Property",
+        "model": "https://datamodels.jp/ns/common/JapaneseAddress"
+      },
+      "x-iri": "https://schema.org/address"
+    },
+    "localGovernmentCode": {
+      "type": "string",
+      "pattern": "^\\d{6}$",
+      "description": "Local government code (全国地方公共団体コード, 6 digits) of the municipality where the gauge is",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://datamodels.jp/ns/common/localGovernmentCode"
+    },
+    "stationCode": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Code of the station in MLIT's hydrology database (水文水質データベース, 観測所記号). Leave it out for a gauge that is not in the database, such as a municipal channel gauge",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://datamodels.jp/ns/environment/stationCode"
+    },
+    "riverSystemName": {
+      "type": "string",
+      "description": "Name of the river system (水系名), for example 土器川水系. Its code is the first 6 digits of riverCode",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://datamodels.jp/ns/environment/riverSystemName"
+    },
+    "riverName": {
+      "type": "string",
+      "description": "Name of the river or channel the gauge measures (河川名). A municipal drainage channel has its own name here",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://datamodels.jp/ns/environment/riverName"
+    },
+    "riverCode": {
+      "type": "string",
+      "pattern": "^\\d{10}$",
+      "description": "National river code (河川コード, 10 digits) of MLIT's 河川コード仕様書: region number (2), river system number (4) and river number (4), so the first 6 digits identify the river system. One river has one code, and a code is never changed. MLIT's river data (国土数値情報 W05) uses the same codes. Leave it out for a channel without a code",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://datamodels.jp/ns/environment/riverCode"
+    },
+    "kilometerPost": {
+      "type": "number",
+      "description": "Kilometre post of the gauge (キロポスト): distance along the river from its mouth or from the river administrator's origin, in kilometres",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://datamodels.jp/ns/environment/kilometerPost"
+    },
+    "gaugeType": {
+      "type": "string",
+      "enum": [
+        "standard",
+        "crisisManagement"
+      ],
+      "description": "Kind of gauge: standard (通常型水位計, measures all the time; its reference levels are the four of the Flood Fighting Act and MLIT) or crisisManagement (危機管理型水位計, measures only during floods: MLIT, 危機管理型水位計の観測基準・仕様, 2018-01-23; its reference levels are observationStartLevel, floodStartLevel and, where set, crisisGaugeDangerLevel)",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://datamodels.jp/ns/environment/gaugeType"
+    },
+    "waterLevelReference": {
+      "type": "string",
+      "enum": [
+        "zeroPoint",
+        "elevation",
+        "floodStartHeight"
+      ],
+      "description": "What 0 m of waterLevel and of the reference levels is: zeroPoint (the gauge's zero point, 零点高; see zeroPointElevation), elevation (an elevation on verticalDatum) or floodStartHeight (the height where flooding starts, such as the top of the bank, is 0 and values below it are negative, as MLIT allows for crisis-management gauges)",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://datamodels.jp/ns/environment/waterLevelReference"
+    },
+    "zeroPointElevation": {
+      "type": "number",
+      "description": "Elevation of the gauge's zero point (零点高) on verticalDatum, in metres. River offices publish it with the reference levels",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://datamodels.jp/ns/environment/zeroPointElevation"
+    },
+    "floodStartHeightElevation": {
+      "type": "number",
+      "description": "Elevation of the reference height (基準高: the height where flooding starts, 氾濫開始高さ, such as the top of the bank) on verticalDatum, in metres. With waterLevelReference floodStartHeight, adding it to a value gives an elevation that can be compared with other gauges",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://datamodels.jp/ns/environment/floodStartHeightElevation"
+    },
+    "verticalDatum": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The datum zeroPointElevation and floodStartHeightElevation (or, with waterLevelReference elevation, the values) are measured from, as the operator writes it, for example T.P. (Tokyo Bay mean sea level), A.P. or O.P.",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://datamodels.jp/ns/environment/verticalDatum"
+    },
+    "floodFightingStandbyLevel": {
+      "type": "number",
+      "description": "水防団待機水位 (flood fighting standby level, level 1): the 通報水位 of Art. 12(1) of the Flood Fighting Act; above it the gauge manager reports the water level. In metres, on the same reference as the measured values",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://datamodels.jp/ns/environment/floodFightingStandbyLevel"
+    },
+    "floodWarningLevel": {
+      "type": "number",
+      "description": "氾濫注意水位 (flood warning level, level 2): the 警戒水位 of Art. 12(2) of the Flood Fighting Act; above it the water level is published. In metres, on the same reference as the measured values",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://datamodels.jp/ns/environment/floodWarningLevel"
+    },
+    "evacuationJudgmentLevel": {
+      "type": "number",
+      "description": "避難判断水位 (evacuation judgment level, level 3): the guide for municipalities to issue 高齢者等避難. In metres, on the same reference as the measured values",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://datamodels.jp/ns/environment/evacuationJudgmentLevel"
+    },
+    "floodDangerLevel": {
+      "type": "number",
+      "description": "氾濫危険水位 (flood danger level, level 4; formerly 危険水位): the guide for municipalities to issue 避難指示. In metres, on the same reference as the measured values",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://datamodels.jp/ns/environment/floodDangerLevel"
+    },
+    "plannedHighWaterLevel": {
+      "type": "number",
+      "description": "計画高水位 (planned high water level) of the river improvement plan. In metres, on the same reference as the measured values",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://datamodels.jp/ns/environment/plannedHighWaterLevel"
+    },
+    "observationStartLevel": {
+      "type": "number",
+      "description": "観測開始水位 of a crisis-management gauge: above it the gauge starts measuring and sending values. In metres, on the same reference as the measured values",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://datamodels.jp/ns/environment/observationStartLevel"
+    },
+    "observationStopLevel": {
+      "type": "number",
+      "description": "観測停止水位 of a crisis-management gauge: below it the gauge stops measuring. In metres, on the same reference as the measured values",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://datamodels.jp/ns/environment/observationStopLevel"
+    },
+    "floodStartLevel": {
+      "type": "number",
+      "description": "氾濫開始水位 of a crisis-management gauge: the level where flooding starts near the gauge, the lower of the bank heights on both sides (MLIT: 氾濫開始高さ). With waterLevelReference floodStartHeight it is 0. In metres, on the same reference as the measured values",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://datamodels.jp/ns/environment/floodStartLevel"
+    },
+    "crisisGaugeDangerLevel": {
+      "type": "number",
+      "description": "危険水位 of a crisis-management gauge: a level below floodStartLevel set with a lead time for evacuation (about 30 minutes in Kagawa Prefecture). Not every gauge has one; the national specification does not define it. In metres, on the same reference as the measured values",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://datamodels.jp/ns/environment/crisisGaugeDangerLevel"
+    },
+    "waterLevel": {
+      "type": "number",
+      "description": "Measured water level, in metres (unitCode MTR), on the reference given by waterLevelReference (Smart Data Models' waterLevel of WaterObserved). It changes with every measurement: in NGSI-LD give its time in observedAt, and keep its history in the temporal API",
+      "x-ngsi": {
+        "type": "Property",
+        "observedAt": "dateObserved",
+        "unitCode": "MTR"
+      },
+      "x-iri": "https://smartdatamodels.org/dataModel.Environment/waterLevel"
+    },
+    "dateObserved": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Time of the measured value, for clients that read key-values without observedAt (Smart Data Models' dateObserved). In NGSI-LD, the measured values carry observedAt instead, and a broker that keeps the gauge's static attributes in the entity and the measurements only in the temporal API does not need the dateObserved attribute",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://smartdatamodels.org/dateObserved"
+    },
+    "source": {
+      "type": "string",
+      "format": "uri",
+      "description": "URL of the page where the operator publishes the gauge's data (Smart Data Models' source)",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://smartdatamodels.org/source"
+    }
+  },
+  "required": [
+    "id",
+    "type",
+    "name",
+    "location",
+    "gaugeType"
+  ],
+  "additionalProperties": false
+}
