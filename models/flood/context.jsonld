@@ -32,6 +32,7 @@
       "observationStopLevel": "flood:observationStopLevel",
       "plannedHighWaterLevel": "flood:plannedHighWaterLevel",
       "portName": "flood:portName",
+      "riverCode": "flood:riverCode",
       "riverName": "flood:riverName",
       "riverSystemName": "flood:riverSystemName",
       "sensorId": "flood:sensorId",

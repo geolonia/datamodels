@@ -356,6 +356,19 @@
       "seeAlso": "https://datamodels.jp/models/flood/TideGauge/#portName"
     },
     {
+      "@id": "https://datamodels.jp/ns/flood/riverCode",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "riverCode"
+      },
+      "comment": {
+        "ja": "河川コード（国土交通省「河川コード仕様書」、10 桁）。地域番号 2 桁、水系番号 4 桁、河川番号 4 桁で、先頭の 6 桁が水系を表します。1 つの河川に 1 つのコードで、一度付いたコードは変わりません。国土数値情報の河川データ（W05）も同じコードを使います。コードの無い水路では省きます。",
+        "en": "National river code (河川コード, 10 digits) of MLIT's 河川コード仕様書: region number (2), river system number (4) and river number (4), so the first 6 digits identify the river system. One river has one code, and a code is never changed. MLIT's river data (国土数値情報 W05) uses the same codes. Leave it out for a channel without a code"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/flood/",
+      "seeAlso": "https://datamodels.jp/models/flood/WaterLevelGauge/#riverCode"
+    },
+    {
       "@id": "https://datamodels.jp/ns/flood/riverName",
       "@type": "rdf:Property",
       "label": {
@@ -375,8 +388,8 @@
         "en": "riverSystemName"
       },
       "comment": {
-        "ja": "水系名（例：土器川水系）",
-        "en": "Name of the river system (水系名), for example 土器川水系"
+        "ja": "水系名（例：土器川水系）。水系のコードは、riverCode の先頭の 6 桁です。",
+        "en": "Name of the river system (水系名), for example 土器川水系. Its code is the first 6 digits of riverCode"
       },
       "isDefinedBy": "https://datamodels.jp/ns/flood/",
       "seeAlso": "https://datamodels.jp/models/flood/WaterLevelGauge/#riverSystemName"

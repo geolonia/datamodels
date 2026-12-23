@@ -86,7 +86,7 @@
     },
     "riverSystemName": {
       "type": "string",
-      "description": "Name of the river system (水系名), for example 土器川水系",
+      "description": "Name of the river system (水系名), for example 土器川水系. Its code is the first 6 digits of riverCode",
       "x-ngsi": {
         "type": "Property"
       },
@@ -99,6 +99,15 @@
         "type": "Property"
       },
       "x-iri": "https://datamodels.jp/ns/flood/riverName"
+    },
+    "riverCode": {
+      "type": "string",
+      "pattern": "^\\d{10}$",
+      "description": "National river code (河川コード, 10 digits) of MLIT's 河川コード仕様書: region number (2), river system number (4) and river number (4), so the first 6 digits identify the river system. One river has one code, and a code is never changed. MLIT's river data (国土数値情報 W05) uses the same codes. Leave it out for a channel without a code",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://datamodels.jp/ns/flood/riverCode"
     },
     "kilometerPost": {
       "type": "number",

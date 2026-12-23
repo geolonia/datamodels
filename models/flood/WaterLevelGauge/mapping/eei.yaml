@@ -34,6 +34,7 @@ fields:
   nameKana: { to: null }
   localGovernmentCode: { to: null }
   riverSystemName: { to: null }
+  riverCode: { to: null }
   gaugeType: { to: null }
   waterLevelReference: { to: null }
   zeroPointElevation: { to: null }
