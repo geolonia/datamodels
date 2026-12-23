@@ -38,6 +38,7 @@ fields:
   gaugeType: { to: null }
   waterLevelReference: { to: null }
   zeroPointElevation: { to: null }
+  floodStartHeightElevation: { to: null }
   verticalDatum: { to: null }
   plannedHighWaterLevel: { to: null }
   observationStartLevel: { to: null }

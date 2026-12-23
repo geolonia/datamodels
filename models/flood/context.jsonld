@@ -19,6 +19,7 @@
       "floodDangerLevel": "flood:floodDangerLevel",
       "floodDetectionHeight": "flood:floodDetectionHeight",
       "floodFightingStandbyLevel": "flood:floodFightingStandbyLevel",
+      "floodStartHeightElevation": "flood:floodStartHeightElevation",
       "floodStartLevel": "flood:floodStartLevel",
       "floodStatus": "flood:floodStatus",
       "floodWarningLevel": "flood:floodWarningLevel",

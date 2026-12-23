@@ -150,10 +150,18 @@
       },
       "x-iri": "https://datamodels.jp/ns/flood/zeroPointElevation"
     },
+    "floodStartHeightElevation": {
+      "type": "number",
+      "description": "Elevation of the reference height (基準高: the height where flooding starts, 氾濫開始高さ, such as the top of the bank) on verticalDatum, in metres. With waterLevelReference floodStartHeight, adding it to a value gives an elevation that can be compared with other gauges",
+      "x-ngsi": {
+        "type": "Property"
+      },
+      "x-iri": "https://datamodels.jp/ns/flood/floodStartHeightElevation"
+    },
     "verticalDatum": {
       "type": "string",
       "minLength": 1,
-      "description": "The datum zeroPointElevation (or, with waterLevelReference elevation, the values) is measured from, as the operator writes it, for example T.P. (Tokyo Bay mean sea level), A.P. or O.P.",
+      "description": "The datum zeroPointElevation and floodStartHeightElevation (or, with waterLevelReference elevation, the values) are measured from, as the operator writes it, for example T.P. (Tokyo Bay mean sea level), A.P. or O.P.",
       "x-ngsi": {
         "type": "Property"
       },

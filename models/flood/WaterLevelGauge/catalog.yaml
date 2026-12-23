@@ -46,9 +46,12 @@ attributes:
   zeroPointElevation:
     ja: "観測所の零点高。verticalDatum の基準面からの高さで、単位はメートルです。河川事務所は基準水位と一緒に公表しています。"
     en: "Elevation of the gauge's zero point (零点高) on verticalDatum, in metres. River offices publish it with the reference levels"
+  floodStartHeightElevation:
+    ja: "基準高（氾濫開始高さ。堤防高や河岸肩など）の標高。verticalDatum からの高さで、単位はメートルです。waterLevelReference が floodStartHeight のとき、この値を足すと水位を標高にでき、ほかの観測所と比べられます。"
+    en: "Elevation of the reference height (基準高: the height where flooding starts, 氾濫開始高さ, such as the top of the bank) on verticalDatum, in metres. With waterLevelReference floodStartHeight, adding it to a value gives an elevation that can be compared with other gauges"
   verticalDatum:
-    ja: "zeroPointElevation（waterLevelReference が elevation なら値そのもの）の基準面。管理者の書き方のまま書きます（例：T.P.（東京湾平均海面）、A.P.、O.P.）。"
-    en: "The datum zeroPointElevation (or, with waterLevelReference elevation, the values) is measured from, as the operator writes it, for example T.P. (Tokyo Bay mean sea level), A.P. or O.P."
+    ja: "zeroPointElevation と floodStartHeightElevation（waterLevelReference が elevation なら値そのもの）の基準面。管理者の書き方のまま書きます（例：T.P.（東京湾平均海面）、A.P.、O.P.）。"
+    en: "The datum zeroPointElevation and floodStartHeightElevation (or, with waterLevelReference elevation, the values) are measured from, as the operator writes it, for example T.P. (Tokyo Bay mean sea level), A.P. or O.P."
   floodFightingStandbyLevel:
     ja: "水防団待機水位（レベル 1 水位）。水防法第 12 条第 1 項の通報水位で、超えると量水標管理者が水位を関係者に通報します。単位はメートルで、測った値と同じ基準で表します。"
     en: "水防団待機水位 (flood fighting standby level, level 1): the 通報水位 of Art. 12(1) of the Flood Fighting Act; above it the gauge manager reports the water level. In metres, on the same reference as the measured values"

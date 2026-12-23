@@ -213,6 +213,19 @@
       "seeAlso": "https://datamodels.jp/models/flood/WaterLevelGauge/#floodFightingStandbyLevel"
     },
     {
+      "@id": "https://datamodels.jp/ns/flood/floodStartHeightElevation",
+      "@type": "rdf:Property",
+      "label": {
+        "en": "floodStartHeightElevation"
+      },
+      "comment": {
+        "ja": "基準高（氾濫開始高さ。堤防高や河岸肩など）の標高。verticalDatum からの高さで、単位はメートルです。waterLevelReference が floodStartHeight のとき、この値を足すと水位を標高にでき、ほかの観測所と比べられます。",
+        "en": "Elevation of the reference height (基準高: the height where flooding starts, 氾濫開始高さ, such as the top of the bank) on verticalDatum, in metres. With waterLevelReference floodStartHeight, adding it to a value gives an elevation that can be compared with other gauges"
+      },
+      "isDefinedBy": "https://datamodels.jp/ns/flood/",
+      "seeAlso": "https://datamodels.jp/models/flood/WaterLevelGauge/#floodStartHeightElevation"
+    },
+    {
       "@id": "https://datamodels.jp/ns/flood/floodStartLevel",
       "@type": "rdf:Property",
       "label": {
