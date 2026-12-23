@@ -72,7 +72,7 @@ frictionless validate sites.csv \
 [datamodels-toolkit](https://github.com/geolonia/datamodels-toolkit) の `datamodels convert` は、各行をエンティティにして、モデルの JSON Schema で検証します。
 
 ```bash
-npx @geolonia/datamodels@0.4.6 convert \
+npx @geolonia/datamodels@0.4.7 convert \
   disaster/DesignatedEmergencyEvacuationSite csv-template sites.csv --out entities.json
 ```
 

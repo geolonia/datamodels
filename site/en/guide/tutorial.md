@@ -43,7 +43,7 @@ Open it in a spreadsheet if you like. Each row is one site, with columns such as
 Converting turns each row of the CSV into one entity that follows the model. The catalog's model for these sites is [DesignatedEmergencyEvacuationSite](/en/models/disaster/DesignatedEmergencyEvacuationSite/), and it comes with a **mapping file** (`jichitai-opendata-site`) that says which column becomes which attribute. So the converter needs no code from you:
 
 ```bash
-npx @geolonia/datamodels@0.4.6 convert \
+npx @geolonia/datamodels@0.4.7 convert \
   disaster/DesignatedEmergencyEvacuationSite jichitai-opendata-site sites.csv \
   --out sites.json
 ```
@@ -100,7 +100,7 @@ geonic auth login --tenant "<your-tenant>"
 First convert the data once more, into the form a broker takes:
 
 ```bash
-npx @geolonia/datamodels@0.4.6 convert \
+npx @geolonia/datamodels@0.4.7 convert \
   disaster/DesignatedEmergencyEvacuationSite jichitai-opendata-site sites.csv \
   --normalized --out sites.jsonld
 ```

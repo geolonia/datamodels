@@ -131,7 +131,8 @@
       "type": "integer",
       "description": "Current delay of the trip in seconds (delay, experimental in GTFS Realtime; used by Google); negative when early. Given in addition to stopTimeUpdates, which take precedence",
       "x-ngsi": {
-        "type": "Property"
+        "type": "Property",
+        "observedAt": "timestamp"
       },
       "x-iri": "https://datamodels.jp/ns/transit/delay"
     },
@@ -297,7 +298,8 @@
       },
       "description": "Predicted and actual times at the trip's stops (stop_time_update), sorted by stopSequence: the current stop is required, later stops when predicted, earlier stops recommended; every stop for NEW and REPLACEMENT trips, none for CANCELED and DELETED ones",
       "x-ngsi": {
-        "type": "Property"
+        "type": "Property",
+        "observedAt": "timestamp"
       },
       "x-iri": "https://datamodels.jp/ns/transit/stopTimeUpdates"
     }
