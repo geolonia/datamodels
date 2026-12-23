@@ -114,7 +114,7 @@
         "standard",
         "crisisManagement"
       ],
-      "description": "Kind of gauge: standard (通常型水位計, measures all the time; its reference levels are the four of the Flood Fighting Act and MLIT) or crisisManagement (危機管理型水位計, measures only during floods: MLIT, 危機管理型水位計の観測基準・仕様, 2018-01-23; its reference levels are observationStartLevel, floodStartLevel and, where set, dangerLevel)",
+      "description": "Kind of gauge: standard (通常型水位計, measures all the time; its reference levels are the four of the Flood Fighting Act and MLIT) or crisisManagement (危機管理型水位計, measures only during floods: MLIT, 危機管理型水位計の観測基準・仕様, 2018-01-23; its reference levels are observationStartLevel, floodStartLevel and, where set, crisisGaugeDangerLevel)",
       "x-ngsi": {
         "type": "Property"
       },
@@ -214,13 +214,13 @@
       },
       "x-iri": "https://datamodels.jp/ns/flood/floodStartLevel"
     },
-    "dangerLevel": {
+    "crisisGaugeDangerLevel": {
       "type": "number",
       "description": "危険水位 of a crisis-management gauge: a level below floodStartLevel set with a lead time for evacuation (about 30 minutes in Kagawa Prefecture). Not every gauge has one; the national specification does not define it. In metres, on the same reference as the measured values",
       "x-ngsi": {
         "type": "Property"
       },
-      "x-iri": "https://datamodels.jp/ns/flood/dangerLevel"
+      "x-iri": "https://datamodels.jp/ns/flood/crisisGaugeDangerLevel"
     },
     "waterLevel": {
       "type": "number",

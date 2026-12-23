@@ -12,7 +12,7 @@
       "astronomicalTideLevel": "flood:astronomicalTideLevel",
       "astronomicalTideStation": "flood:astronomicalTideStation",
       "cautionTideLevel": "flood:cautionTideLevel",
-      "dangerLevel": "flood:dangerLevel",
+      "crisisGaugeDangerLevel": "flood:crisisGaugeDangerLevel",
       "dateObserved": "sdm:dateObserved",
       "deviceStatus": "flood:deviceStatus",
       "evacuationJudgmentLevel": "flood:evacuationJudgmentLevel",

@@ -42,5 +42,5 @@ fields:
   observationStartLevel: { to: null }
   observationStopLevel: { to: null }
   floodStartLevel: { to: null }
-  dangerLevel: { to: null }
+  crisisGaugeDangerLevel: { to: null }
   source: { to: null }

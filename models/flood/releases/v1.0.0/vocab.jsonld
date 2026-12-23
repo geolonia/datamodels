@@ -135,17 +135,17 @@
       "seeAlso": "https://datamodels.jp/models/flood/TideGauge/#cautionTideLevel"
     },
     {
-      "@id": "https://datamodels.jp/ns/flood/dangerLevel",
+      "@id": "https://datamodels.jp/ns/flood/crisisGaugeDangerLevel",
       "@type": "rdf:Property",
       "label": {
-        "en": "dangerLevel"
+        "en": "crisisGaugeDangerLevel"
       },
       "comment": {
         "ja": "危険水位（危機管理型水位計）。避難に要する時間（香川県では 30 分程度）を見込んで、氾濫開始水位より低く設定する水位です。設定の無い観測所もあります。国の仕様には無く、都道府県が設定します。単位はメートルで、測った値と同じ基準で表します。",
         "en": "危険水位 of a crisis-management gauge: a level below floodStartLevel set with a lead time for evacuation (about 30 minutes in Kagawa Prefecture). Not every gauge has one; the national specification does not define it. In metres, on the same reference as the measured values"
       },
       "isDefinedBy": "https://datamodels.jp/ns/flood/",
-      "seeAlso": "https://datamodels.jp/models/flood/WaterLevelGauge/#dangerLevel"
+      "seeAlso": "https://datamodels.jp/models/flood/WaterLevelGauge/#crisisGaugeDangerLevel"
     },
     {
       "@id": "https://datamodels.jp/ns/flood/deviceStatus",
@@ -259,7 +259,7 @@
       },
       "comment": {
         "ja": "水位計の種類。standard は通常型水位計で、常に観測し、基準水位は水防法と国土交通省の 4 つ（水防団待機水位など）です。crisisManagement は危機管理型水位計で、洪水時だけ観測します（国土交通省「危機管理型水位計の観測基準・仕様」平成 30 年 1 月 23 日）。基準は観測開始水位、氾濫開始水位と、設定されていれば危険水位です。",
-        "en": "Kind of gauge: standard (通常型水位計, measures all the time; its reference levels are the four of the Flood Fighting Act and MLIT) or crisisManagement (危機管理型水位計, measures only during floods: MLIT, 危機管理型水位計の観測基準・仕様, 2018-01-23; its reference levels are observationStartLevel, floodStartLevel and, where set, dangerLevel)"
+        "en": "Kind of gauge: standard (通常型水位計, measures all the time; its reference levels are the four of the Flood Fighting Act and MLIT) or crisisManagement (危機管理型水位計, measures only during floods: MLIT, 危機管理型水位計の観測基準・仕様, 2018-01-23; its reference levels are observationStartLevel, floodStartLevel and, where set, crisisGaugeDangerLevel)"
       },
       "isDefinedBy": "https://datamodels.jp/ns/flood/",
       "seeAlso": "https://datamodels.jp/models/flood/WaterLevelGauge/#gaugeType"
