@@ -261,7 +261,7 @@
     "dateObserved": {
       "type": "string",
       "format": "date-time",
-      "description": "Time of the measured value, for clients that read key-values without observedAt (Smart Data Models' dateObserved). In NGSI-LD, the measured values carry observedAt instead, and a broker that keeps the gauge's static attributes in the entity and the measurements only in the temporal API needs neither",
+      "description": "Time of the measured value, for clients that read key-values without observedAt (Smart Data Models' dateObserved). In NGSI-LD, the measured values carry observedAt instead, and a broker that keeps the gauge's static attributes in the entity and the measurements only in the temporal API does not need the dateObserved attribute",
       "x-ngsi": {
         "type": "Property"
       },
