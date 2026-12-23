@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://datamodels.jp/schema/flood/FloodSensor/v1.0.0.json",
+  "$id": "https://datamodels.jp/schema/environment/FloodSensor/v1.0.0.json",
   "title": "FloodSensor",
   "description": "One sensor placed on a road or in low-lying land that reports whether there is flooding. Based on MLIT's common specification for flood sensors (浸水センサ共通仕様, the one-coin flood sensor trial, March 2026). The name, position, sensor ID and detection height stay on the entity; the flood status (floodStatus) and the device status (deviceStatus) are written over time with their observation time.",
   "x-version": "1.0.0",
   "x-license-url": "https://datamodels.jp/LICENSE-CONTENT",
-  "x-model-tags": "flood, disaster-response, Japan",
+  "x-model-tags": "environment, flood, disaster-response, Japan",
   "type": "object",
   "properties": {
     "id": {
@@ -91,7 +91,7 @@
       "x-ngsi": {
         "type": "Property"
       },
-      "x-iri": "https://datamodels.jp/ns/flood/sensorManagerCode"
+      "x-iri": "https://datamodels.jp/ns/environment/sensorManagerCode"
     },
     "sensorId": {
       "type": "string",
@@ -100,7 +100,7 @@
       "x-ngsi": {
         "type": "Property"
       },
-      "x-iri": "https://datamodels.jp/ns/flood/sensorId"
+      "x-iri": "https://datamodels.jp/ns/environment/sensorId"
     },
     "manufacturerCode": {
       "type": "string",
@@ -109,7 +109,7 @@
       "x-ngsi": {
         "type": "Property"
       },
-      "x-iri": "https://datamodels.jp/ns/flood/manufacturerCode"
+      "x-iri": "https://datamodels.jp/ns/environment/manufacturerCode"
     },
     "floodDetectionHeight": {
       "type": "number",
@@ -118,7 +118,7 @@
       "x-ngsi": {
         "type": "Property"
       },
-      "x-iri": "https://datamodels.jp/ns/flood/floodDetectionHeight"
+      "x-iri": "https://datamodels.jp/ns/environment/floodDetectionHeight"
     },
     "floodStatus": {
       "type": "integer",
@@ -131,7 +131,7 @@
         "type": "Property",
         "observedAt": "dateObserved"
       },
-      "x-iri": "https://datamodels.jp/ns/flood/floodStatus"
+      "x-iri": "https://datamodels.jp/ns/environment/floodStatus"
     },
     "deviceStatus": {
       "type": "string",
@@ -141,7 +141,7 @@
         "type": "Property",
         "observedAt": "dateObserved"
       },
-      "x-iri": "https://datamodels.jp/ns/flood/deviceStatus"
+      "x-iri": "https://datamodels.jp/ns/environment/deviceStatus"
     },
     "dateObserved": {
       "type": "string",

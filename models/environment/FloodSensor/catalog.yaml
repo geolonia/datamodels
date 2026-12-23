@@ -6,6 +6,7 @@ description:
   en: "One sensor placed on a road or in low-lying land that reports whether there is flooding. Based on MLIT's common specification for flood sensors (浸水センサ共通仕様, the one-coin flood sensor trial, March 2026). The name, position, sensor ID and detection height stay on the entity; the flood status (floodStatus) and the device status (deviceStatus) are written over time with their observation time."
 status: draft
 tags:
+  - environment
   - flood
   - disaster-response
   - municipality

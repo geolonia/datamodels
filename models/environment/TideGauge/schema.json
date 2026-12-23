@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://datamodels.jp/schema/flood/TideGauge/v1.0.0.json",
+  "$id": "https://datamodels.jp/schema/environment/TideGauge/v1.0.0.json",
   "title": "TideGauge",
   "description": "One tide gauge at a port or on a coast. The name, position, datum and reference tide levels (通報潮位, 警戒潮位, 高潮特別警戒水位) stay on the entity; the measured tide level (tideLevel) and the astronomical tide (astronomicalTideLevel) are written over time with their time. A JMA tide station that only provides the astronomical tide is this type too.",
   "x-version": "1.0.0",
   "x-license-url": "https://datamodels.jp/LICENSE-CONTENT",
-  "x-model-tags": "flood, disaster-response, Japan",
+  "x-model-tags": "environment, flood, disaster-response, Japan",
   "type": "object",
   "properties": {
     "id": {
@@ -90,7 +90,7 @@
       "x-ngsi": {
         "type": "Property"
       },
-      "x-iri": "https://datamodels.jp/ns/flood/portName"
+      "x-iri": "https://datamodels.jp/ns/environment/portName"
     },
     "jmaStationCode": {
       "type": "string",
@@ -99,7 +99,7 @@
       "x-ngsi": {
         "type": "Property"
       },
-      "x-iri": "https://datamodels.jp/ns/flood/jmaStationCode"
+      "x-iri": "https://datamodels.jp/ns/environment/jmaStationCode"
     },
     "verticalDatum": {
       "type": "string",
@@ -108,7 +108,7 @@
       "x-ngsi": {
         "type": "Property"
       },
-      "x-iri": "https://datamodels.jp/ns/flood/verticalDatum"
+      "x-iri": "https://datamodels.jp/ns/environment/verticalDatum"
     },
     "tideTableDatumElevation": {
       "type": "number",
@@ -116,7 +116,7 @@
       "x-ngsi": {
         "type": "Property"
       },
-      "x-iri": "https://datamodels.jp/ns/flood/tideTableDatumElevation"
+      "x-iri": "https://datamodels.jp/ns/environment/tideTableDatumElevation"
     },
     "cautionTideLevel": {
       "type": "number",
@@ -124,7 +124,7 @@
       "x-ngsi": {
         "type": "Property"
       },
-      "x-iri": "https://datamodels.jp/ns/flood/cautionTideLevel"
+      "x-iri": "https://datamodels.jp/ns/environment/cautionTideLevel"
     },
     "alertTideLevel": {
       "type": "number",
@@ -132,7 +132,7 @@
       "x-ngsi": {
         "type": "Property"
       },
-      "x-iri": "https://datamodels.jp/ns/flood/alertTideLevel"
+      "x-iri": "https://datamodels.jp/ns/environment/alertTideLevel"
     },
     "stormSurgeSpecialWarningLevel": {
       "type": "number",
@@ -140,7 +140,7 @@
       "x-ngsi": {
         "type": "Property"
       },
-      "x-iri": "https://datamodels.jp/ns/flood/stormSurgeSpecialWarningLevel"
+      "x-iri": "https://datamodels.jp/ns/environment/stormSurgeSpecialWarningLevel"
     },
     "tideLevel": {
       "type": "number",
@@ -150,7 +150,7 @@
         "observedAt": "dateObserved",
         "unitCode": "MTR"
       },
-      "x-iri": "https://datamodels.jp/ns/flood/tideLevel"
+      "x-iri": "https://datamodels.jp/ns/environment/tideLevel"
     },
     "astronomicalTideLevel": {
       "type": "number",
@@ -160,7 +160,7 @@
         "observedAt": "dateObserved",
         "unitCode": "MTR"
       },
-      "x-iri": "https://datamodels.jp/ns/flood/astronomicalTideLevel"
+      "x-iri": "https://datamodels.jp/ns/environment/astronomicalTideLevel"
     },
     "astronomicalTideStation": {
       "type": "string",
@@ -168,9 +168,9 @@
       "description": "The tide gauge (TideGauge) whose astronomicalTideLevel this gauge is compared with, usually the nearest JMA tide station, when the gauge has no astronomical tide of its own",
       "x-ngsi": {
         "type": "Relationship",
-        "target": "https://datamodels.jp/ns/flood/TideGauge"
+        "target": "https://datamodels.jp/ns/environment/TideGauge"
       },
-      "x-iri": "https://datamodels.jp/ns/flood/astronomicalTideStation"
+      "x-iri": "https://datamodels.jp/ns/environment/astronomicalTideStation"
     },
     "dateObserved": {
       "type": "string",

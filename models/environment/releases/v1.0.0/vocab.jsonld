@@ -27,7 +27,7 @@
   },
   "@graph": [
     {
-      "@id": "https://datamodels.jp/ns/flood/",
+      "@id": "https://datamodels.jp/ns/environment/",
       "@type": "owl:Ontology",
       "label": {
         "ja": "水防",
@@ -38,10 +38,10 @@
         "en": "Observation kept for floods, storm surges and inundation, as three types: water level gauges, tide gauges and flood sensors. The attributes hold what stays the same, such as the name, the position and the reference levels (水防団待機水位, 氾濫注意水位, 避難判断水位, 氾濫危険水位 and others); measured values (water level, tide level, astronomical tide, flood status) are written over time with their observation time (observedAt). Flood sensors follow MLIT's common specification for flood sensors. It corresponds to the river water level item (河川水位および危険度情報) of the Cabinet Office's Essential Elements of Information (EEI)."
       },
       "versionInfo": "1.0.0",
-      "seeAlso": "https://datamodels.jp/context/flood/v1.0.0.jsonld"
+      "seeAlso": "https://datamodels.jp/context/environment/v1.0.0.jsonld"
     },
     {
-      "@id": "https://datamodels.jp/ns/flood/FloodSensor",
+      "@id": "https://datamodels.jp/ns/environment/FloodSensor",
       "@type": "rdfs:Class",
       "label": {
         "ja": "浸水センサ",
@@ -51,11 +51,11 @@
         "ja": "道路や低い土地に置き、浸水しているかどうかを知らせるセンサ 1 台のデータです。国土交通省の「浸水センサ共通仕様（改定案）」（ワンコイン浸水センサ実証実験、令和 8 年 3 月）に基づきます。名前、位置、センサID、浸水判定高さは、変わらない情報としてエンティティに持ちます。浸水状況（floodStatus）と機器状態（deviceStatus）は、観測日時付きの値として履歴に書きます。",
         "en": "One sensor placed on a road or in low-lying land that reports whether there is flooding. Based on MLIT's common specification for flood sensors (浸水センサ共通仕様, the one-coin flood sensor trial, March 2026). The name, position, sensor ID and detection height stay on the entity; the flood status (floodStatus) and the device status (deviceStatus) are written over time with their observation time."
       },
-      "isDefinedBy": "https://datamodels.jp/ns/flood/",
-      "seeAlso": "https://datamodels.jp/models/flood/FloodSensor/"
+      "isDefinedBy": "https://datamodels.jp/ns/environment/",
+      "seeAlso": "https://datamodels.jp/models/environment/FloodSensor/"
     },
     {
-      "@id": "https://datamodels.jp/ns/flood/TideGauge",
+      "@id": "https://datamodels.jp/ns/environment/TideGauge",
       "@type": "rdfs:Class",
       "label": {
         "ja": "潮位観測所",
@@ -65,11 +65,11 @@
         "ja": "港や海岸の潮位観測所 1 か所のデータです。名前、位置、基準面、基準潮位（通報潮位、警戒潮位、高潮特別警戒水位）は、変わらない情報としてエンティティに持ちます。測った潮位（tideLevel）と天文潮位（astronomicalTideLevel）は、日時付きの値として履歴に書きます。気象庁の検潮所も、天文潮位だけを持つこの型で表せます。",
         "en": "One tide gauge at a port or on a coast. The name, position, datum and reference tide levels (通報潮位, 警戒潮位, 高潮特別警戒水位) stay on the entity; the measured tide level (tideLevel) and the astronomical tide (astronomicalTideLevel) are written over time with their time. A JMA tide station that only provides the astronomical tide is this type too."
       },
-      "isDefinedBy": "https://datamodels.jp/ns/flood/",
-      "seeAlso": "https://datamodels.jp/models/flood/TideGauge/"
+      "isDefinedBy": "https://datamodels.jp/ns/environment/",
+      "seeAlso": "https://datamodels.jp/models/environment/TideGauge/"
     },
     {
-      "@id": "https://datamodels.jp/ns/flood/WaterLevelGauge",
+      "@id": "https://datamodels.jp/ns/environment/WaterLevelGauge",
       "@type": "rdfs:Class",
       "label": {
         "ja": "水位観測所",
@@ -79,11 +79,11 @@
         "ja": "河川や水路の水位観測所 1 か所のデータです。通常型の水位計と、洪水時だけ観測する危機管理型の水位計の両方を表し、gaugeType で区別します。名前、位置、河川名、基準水位（水防団待機水位、氾濫注意水位、避難判断水位、氾濫危険水位、危機管理型の観測開始水位、氾濫開始水位など）は、変わらない情報としてエンティティに持ちます。測った水位（waterLevel）は、観測日時付きの値として履歴に書きます。内閣府の災害対応基本共有情報（EEI）の「河川水位および危険度情報」に対応しています。",
         "en": "One water level gauge on a river or channel. Both standard gauges and crisis-management gauges, which measure only during floods, are this type; gaugeType tells them apart. The name, position, river and reference levels (水防団待機水位, 氾濫注意水位, 避難判断水位, 氾濫危険水位, and for crisis-management gauges the observation start and flood start levels) stay on the entity; the measured water level (waterLevel) is written over time with its observation time. Corresponds to EEI's river water level item (河川水位および危険度情報)."
       },
-      "isDefinedBy": "https://datamodels.jp/ns/flood/",
-      "seeAlso": "https://datamodels.jp/models/flood/WaterLevelGauge/"
+      "isDefinedBy": "https://datamodels.jp/ns/environment/",
+      "seeAlso": "https://datamodels.jp/models/environment/WaterLevelGauge/"
     },
     {
-      "@id": "https://datamodels.jp/ns/flood/alertTideLevel",
+      "@id": "https://datamodels.jp/ns/environment/alertTideLevel",
       "@type": "rdf:Property",
       "label": {
         "en": "alertTideLevel"
@@ -92,11 +92,11 @@
         "ja": "警戒潮位（高潮警報基準潮位）。潮位観測所での水防法第 12 条第 2 項の警戒水位で、市町村が避難指示の発令で参考にする潮位です。単位はメートルで、測った値と同じ基準で表します。",
         "en": "警戒潮位 (高潮警報基準潮位): the 警戒水位 of Art. 12(2) of the Flood Fighting Act for a tide gauge; a tide municipalities refer to when issuing 避難指示. In metres, on the same reference as the measured values"
       },
-      "isDefinedBy": "https://datamodels.jp/ns/flood/",
-      "seeAlso": "https://datamodels.jp/models/flood/TideGauge/#alertTideLevel"
+      "isDefinedBy": "https://datamodels.jp/ns/environment/",
+      "seeAlso": "https://datamodels.jp/models/environment/TideGauge/#alertTideLevel"
     },
     {
-      "@id": "https://datamodels.jp/ns/flood/astronomicalTideLevel",
+      "@id": "https://datamodels.jp/ns/environment/astronomicalTideLevel",
       "@type": "rdf:Property",
       "label": {
         "en": "astronomicalTideLevel"
@@ -105,11 +105,11 @@
         "ja": "天文潮位（推算潮位）。過去の観測をもとに計算した予測の潮位です（気象庁の用語）。単位はメートル（unitCode は MTR）で、verticalDatum の基準面で表します。気象庁の潮位表は潮位表基準面からのセンチメートルなので、換算して書きます（tideTableDatumElevation を参照）。dateObserved の日時についての予測で、observedAt も同じ日時です。tideLevel とそのまま比べられます。",
         "en": "Astronomical tide (天文潮位, 推算潮位): the tide predicted from past observations at the station (JMA), in metres (unitCode MTR) on verticalDatum. JMA's tide tables give it in centimetres on the tide table datum: convert before writing (see tideTableDatumElevation). It is the prediction for the time in dateObserved, which is also its observedAt, so it can be compared with tideLevel"
       },
-      "isDefinedBy": "https://datamodels.jp/ns/flood/",
-      "seeAlso": "https://datamodels.jp/models/flood/TideGauge/#astronomicalTideLevel"
+      "isDefinedBy": "https://datamodels.jp/ns/environment/",
+      "seeAlso": "https://datamodels.jp/models/environment/TideGauge/#astronomicalTideLevel"
     },
     {
-      "@id": "https://datamodels.jp/ns/flood/astronomicalTideStation",
+      "@id": "https://datamodels.jp/ns/environment/astronomicalTideStation",
       "@type": "rdf:Property",
       "label": {
         "en": "astronomicalTideStation"
@@ -118,11 +118,11 @@
         "ja": "この観測所の潮位と比べる天文潮位を持つ潮位観測所（TideGauge）。ふつうは近くの気象庁の検潮所です。自分の天文潮位が無い観測所で使います。",
         "en": "The tide gauge (TideGauge) whose astronomicalTideLevel this gauge is compared with, usually the nearest JMA tide station, when the gauge has no astronomical tide of its own"
       },
-      "isDefinedBy": "https://datamodels.jp/ns/flood/",
-      "seeAlso": "https://datamodels.jp/models/flood/TideGauge/#astronomicalTideStation"
+      "isDefinedBy": "https://datamodels.jp/ns/environment/",
+      "seeAlso": "https://datamodels.jp/models/environment/TideGauge/#astronomicalTideStation"
     },
     {
-      "@id": "https://datamodels.jp/ns/flood/cautionTideLevel",
+      "@id": "https://datamodels.jp/ns/environment/cautionTideLevel",
       "@type": "rdf:Property",
       "label": {
         "en": "cautionTideLevel"
@@ -131,11 +131,11 @@
         "ja": "通報潮位（高潮注意報基準潮位）。潮位観測所での水防法第 12 条第 1 項の通報水位で、道路冠水などの浸水被害が始まる潮位として、都道府県の水防計画が定めます。単位はメートルで、測った値と同じ基準で表します。",
         "en": "通報潮位 (高潮注意報基準潮位): the 通報水位 of Art. 12(1) of the Flood Fighting Act for a tide gauge; the tide where flooding of roads begins, set in the prefectural flood fighting plan. In metres, on the same reference as the measured values"
       },
-      "isDefinedBy": "https://datamodels.jp/ns/flood/",
-      "seeAlso": "https://datamodels.jp/models/flood/TideGauge/#cautionTideLevel"
+      "isDefinedBy": "https://datamodels.jp/ns/environment/",
+      "seeAlso": "https://datamodels.jp/models/environment/TideGauge/#cautionTideLevel"
     },
     {
-      "@id": "https://datamodels.jp/ns/flood/crisisGaugeDangerLevel",
+      "@id": "https://datamodels.jp/ns/environment/crisisGaugeDangerLevel",
       "@type": "rdf:Property",
       "label": {
         "en": "crisisGaugeDangerLevel"
@@ -144,11 +144,11 @@
         "ja": "危険水位（危機管理型水位計）。避難に要する時間（香川県では 30 分程度）を見込んで、氾濫開始水位より低く設定する水位です。設定の無い観測所もあります。国の仕様には無く、都道府県が設定します。単位はメートルで、測った値と同じ基準で表します。",
         "en": "危険水位 of a crisis-management gauge: a level below floodStartLevel set with a lead time for evacuation (about 30 minutes in Kagawa Prefecture). Not every gauge has one; the national specification does not define it. In metres, on the same reference as the measured values"
       },
-      "isDefinedBy": "https://datamodels.jp/ns/flood/",
-      "seeAlso": "https://datamodels.jp/models/flood/WaterLevelGauge/#crisisGaugeDangerLevel"
+      "isDefinedBy": "https://datamodels.jp/ns/environment/",
+      "seeAlso": "https://datamodels.jp/models/environment/WaterLevelGauge/#crisisGaugeDangerLevel"
     },
     {
-      "@id": "https://datamodels.jp/ns/flood/deviceStatus",
+      "@id": "https://datamodels.jp/ns/environment/deviceStatus",
       "@type": "rdf:Property",
       "label": {
         "en": "deviceStatus"
@@ -157,11 +157,11 @@
         "ja": "機器状態コード。観測データと一緒に送る値で、文字列で書きます。例えば 0 は正常、1 はセンサ異常です。仕様はこれを例として示し、詳しくはセンサ固有状態コードで確かめるとしています（国土交通省「浸水センサ共通仕様（改定案）」4.）。floodStatus と同じく履歴に書きます。",
         "en": "Device status code (機器状態コード) sent with each observation, as a string, for example 0 normal (正常) and 1 sensor failure (センサ異常); the specification gives these as examples, and the details are in the sensor's own status code (MLIT, 浸水センサ共通仕様, 4.). Written over time like floodStatus"
       },
-      "isDefinedBy": "https://datamodels.jp/ns/flood/",
-      "seeAlso": "https://datamodels.jp/models/flood/FloodSensor/#deviceStatus"
+      "isDefinedBy": "https://datamodels.jp/ns/environment/",
+      "seeAlso": "https://datamodels.jp/models/environment/FloodSensor/#deviceStatus"
     },
     {
-      "@id": "https://datamodels.jp/ns/flood/evacuationJudgmentLevel",
+      "@id": "https://datamodels.jp/ns/environment/evacuationJudgmentLevel",
       "@type": "rdf:Property",
       "label": {
         "en": "evacuationJudgmentLevel"
@@ -170,11 +170,11 @@
         "ja": "避難判断水位（レベル 3 水位）。市町村長が高齢者等避難を発令する目安です。単位はメートルで、測った値と同じ基準で表します。",
         "en": "避難判断水位 (evacuation judgment level, level 3): the guide for municipalities to issue 高齢者等避難. In metres, on the same reference as the measured values"
       },
-      "isDefinedBy": "https://datamodels.jp/ns/flood/",
-      "seeAlso": "https://datamodels.jp/models/flood/WaterLevelGauge/#evacuationJudgmentLevel"
+      "isDefinedBy": "https://datamodels.jp/ns/environment/",
+      "seeAlso": "https://datamodels.jp/models/environment/WaterLevelGauge/#evacuationJudgmentLevel"
     },
     {
-      "@id": "https://datamodels.jp/ns/flood/floodDangerLevel",
+      "@id": "https://datamodels.jp/ns/environment/floodDangerLevel",
       "@type": "rdf:Property",
       "label": {
         "en": "floodDangerLevel"
@@ -183,11 +183,11 @@
         "ja": "氾濫危険水位（レベル 4 水位。以前の危険水位）。市町村長が避難指示を発令する目安です。単位はメートルで、測った値と同じ基準で表します。",
         "en": "氾濫危険水位 (flood danger level, level 4; formerly 危険水位): the guide for municipalities to issue 避難指示. In metres, on the same reference as the measured values"
       },
-      "isDefinedBy": "https://datamodels.jp/ns/flood/",
-      "seeAlso": "https://datamodels.jp/models/flood/WaterLevelGauge/#floodDangerLevel"
+      "isDefinedBy": "https://datamodels.jp/ns/environment/",
+      "seeAlso": "https://datamodels.jp/models/environment/WaterLevelGauge/#floodDangerLevel"
     },
     {
-      "@id": "https://datamodels.jp/ns/flood/floodDetectionHeight",
+      "@id": "https://datamodels.jp/ns/environment/floodDetectionHeight",
       "@type": "rdf:Property",
       "label": {
         "en": "floodDetectionHeight"
@@ -196,11 +196,11 @@
         "ja": "浸水判定高さ。センサの位置の地面から、浸水と判定する水の高さで、単位はメートルです。これを超えるとセンサは floodStatus を 1 で送り、下回ると 0 を送ります（国土交通省「浸水センサ共通仕様（改定案）」1.(2)）。仕様は単位を定めていないので、このモデルではメートルにしています。",
         "en": "浸水判定高さ: the height of water above the ground at the sensor at which it judges that flooding has occurred, in metres. Above it the sensor sends floodStatus 1, and 0 once the water is below it again (MLIT, 浸水センサ共通仕様, 1.(2)). The specification does not fix the unit; this model uses metres"
       },
-      "isDefinedBy": "https://datamodels.jp/ns/flood/",
-      "seeAlso": "https://datamodels.jp/models/flood/FloodSensor/#floodDetectionHeight"
+      "isDefinedBy": "https://datamodels.jp/ns/environment/",
+      "seeAlso": "https://datamodels.jp/models/environment/FloodSensor/#floodDetectionHeight"
     },
     {
-      "@id": "https://datamodels.jp/ns/flood/floodFightingStandbyLevel",
+      "@id": "https://datamodels.jp/ns/environment/floodFightingStandbyLevel",
       "@type": "rdf:Property",
       "label": {
         "en": "floodFightingStandbyLevel"
@@ -209,11 +209,11 @@
         "ja": "水防団待機水位（レベル 1 水位）。水防法第 12 条第 1 項の通報水位で、超えると量水標管理者が水位を関係者に通報します。単位はメートルで、測った値と同じ基準で表します。",
         "en": "水防団待機水位 (flood fighting standby level, level 1): the 通報水位 of Art. 12(1) of the Flood Fighting Act; above it the gauge manager reports the water level. In metres, on the same reference as the measured values"
       },
-      "isDefinedBy": "https://datamodels.jp/ns/flood/",
-      "seeAlso": "https://datamodels.jp/models/flood/WaterLevelGauge/#floodFightingStandbyLevel"
+      "isDefinedBy": "https://datamodels.jp/ns/environment/",
+      "seeAlso": "https://datamodels.jp/models/environment/WaterLevelGauge/#floodFightingStandbyLevel"
     },
     {
-      "@id": "https://datamodels.jp/ns/flood/floodStartHeightElevation",
+      "@id": "https://datamodels.jp/ns/environment/floodStartHeightElevation",
       "@type": "rdf:Property",
       "label": {
         "en": "floodStartHeightElevation"
@@ -222,11 +222,11 @@
         "ja": "基準高（氾濫開始高さ。堤防高や河岸肩など）の標高。verticalDatum からの高さで、単位はメートルです。waterLevelReference が floodStartHeight のとき、この値を足すと水位を標高にでき、ほかの観測所と比べられます。",
         "en": "Elevation of the reference height (基準高: the height where flooding starts, 氾濫開始高さ, such as the top of the bank) on verticalDatum, in metres. With waterLevelReference floodStartHeight, adding it to a value gives an elevation that can be compared with other gauges"
       },
-      "isDefinedBy": "https://datamodels.jp/ns/flood/",
-      "seeAlso": "https://datamodels.jp/models/flood/WaterLevelGauge/#floodStartHeightElevation"
+      "isDefinedBy": "https://datamodels.jp/ns/environment/",
+      "seeAlso": "https://datamodels.jp/models/environment/WaterLevelGauge/#floodStartHeightElevation"
     },
     {
-      "@id": "https://datamodels.jp/ns/flood/floodStartLevel",
+      "@id": "https://datamodels.jp/ns/environment/floodStartLevel",
       "@type": "rdf:Property",
       "label": {
         "en": "floodStartLevel"
@@ -235,11 +235,11 @@
         "ja": "氾濫開始水位（危機管理型水位計）。水位計の近くで氾濫が始まる水位で、左右岸の堤防高や河岸の高さの低い方です（国土交通省の「氾濫開始高さ」）。waterLevelReference が floodStartHeight なら 0 です。単位はメートルで、測った値と同じ基準で表します。",
         "en": "氾濫開始水位 of a crisis-management gauge: the level where flooding starts near the gauge, the lower of the bank heights on both sides (MLIT: 氾濫開始高さ). With waterLevelReference floodStartHeight it is 0. In metres, on the same reference as the measured values"
       },
-      "isDefinedBy": "https://datamodels.jp/ns/flood/",
-      "seeAlso": "https://datamodels.jp/models/flood/WaterLevelGauge/#floodStartLevel"
+      "isDefinedBy": "https://datamodels.jp/ns/environment/",
+      "seeAlso": "https://datamodels.jp/models/environment/WaterLevelGauge/#floodStartLevel"
     },
     {
-      "@id": "https://datamodels.jp/ns/flood/floodStatus",
+      "@id": "https://datamodels.jp/ns/environment/floodStatus",
       "@type": "rdf:Property",
       "label": {
         "en": "floodStatus"
@@ -248,11 +248,11 @@
         "ja": "浸水状況。0 は浸水なし、1 は浸水ありで、国土交通省「浸水センサ共通仕様（改定案）」（4. 送信内容）の値です。観測のたびに変わる値です。NGSI-LD では observedAt に日時を書き、履歴は Temporal API に残します。",
         "en": "Whether the sensor detects flooding (浸水状況): 0 no flooding (浸水なし), 1 flooding (浸水あり), the codes of MLIT's 浸水センサ共通仕様 (4. 送信内容). It changes with every observation: in NGSI-LD give its time in observedAt, and keep its history in the temporal API"
       },
-      "isDefinedBy": "https://datamodels.jp/ns/flood/",
-      "seeAlso": "https://datamodels.jp/models/flood/FloodSensor/#floodStatus"
+      "isDefinedBy": "https://datamodels.jp/ns/environment/",
+      "seeAlso": "https://datamodels.jp/models/environment/FloodSensor/#floodStatus"
     },
     {
-      "@id": "https://datamodels.jp/ns/flood/floodWarningLevel",
+      "@id": "https://datamodels.jp/ns/environment/floodWarningLevel",
       "@type": "rdf:Property",
       "label": {
         "en": "floodWarningLevel"
@@ -261,11 +261,11 @@
         "ja": "氾濫注意水位（レベル 2 水位）。水防法第 12 条第 2 項の警戒水位で、超えると水位を公表します。単位はメートルで、測った値と同じ基準で表します。",
         "en": "氾濫注意水位 (flood warning level, level 2): the 警戒水位 of Art. 12(2) of the Flood Fighting Act; above it the water level is published. In metres, on the same reference as the measured values"
       },
-      "isDefinedBy": "https://datamodels.jp/ns/flood/",
-      "seeAlso": "https://datamodels.jp/models/flood/WaterLevelGauge/#floodWarningLevel"
+      "isDefinedBy": "https://datamodels.jp/ns/environment/",
+      "seeAlso": "https://datamodels.jp/models/environment/WaterLevelGauge/#floodWarningLevel"
     },
     {
-      "@id": "https://datamodels.jp/ns/flood/gaugeType",
+      "@id": "https://datamodels.jp/ns/environment/gaugeType",
       "@type": "rdf:Property",
       "label": {
         "en": "gaugeType"
@@ -274,11 +274,11 @@
         "ja": "水位計の種類。standard は通常型水位計で、常に観測し、基準水位は水防法と国土交通省の 4 つ（水防団待機水位など）です。crisisManagement は危機管理型水位計で、洪水時だけ観測します（国土交通省「危機管理型水位計の観測基準・仕様」平成 30 年 1 月 23 日）。基準は観測開始水位、氾濫開始水位と、設定されていれば危険水位です。",
         "en": "Kind of gauge: standard (通常型水位計, measures all the time; its reference levels are the four of the Flood Fighting Act and MLIT) or crisisManagement (危機管理型水位計, measures only during floods: MLIT, 危機管理型水位計の観測基準・仕様, 2018-01-23; its reference levels are observationStartLevel, floodStartLevel and, where set, crisisGaugeDangerLevel)"
       },
-      "isDefinedBy": "https://datamodels.jp/ns/flood/",
-      "seeAlso": "https://datamodels.jp/models/flood/WaterLevelGauge/#gaugeType"
+      "isDefinedBy": "https://datamodels.jp/ns/environment/",
+      "seeAlso": "https://datamodels.jp/models/environment/WaterLevelGauge/#gaugeType"
     },
     {
-      "@id": "https://datamodels.jp/ns/flood/jmaStationCode",
+      "@id": "https://datamodels.jp/ns/environment/jmaStationCode",
       "@type": "rdf:Property",
       "label": {
         "en": "jmaStationCode"
@@ -287,11 +287,11 @@
         "ja": "気象庁の検潮所の 2 文字の地点記号（気象庁の潮位表の stn。例：東京は TK、高松は TA）。気象庁の検潮所であるか、天文潮位を気象庁の検潮所から取るときに書きます。",
         "en": "Two-character code of the Japan Meteorological Agency tide station (the stn parameter of JMA's tide tables, for example TK for 東京, TA for 高松), when the gauge is one of JMA's or its astronomical tide comes from one"
       },
-      "isDefinedBy": "https://datamodels.jp/ns/flood/",
-      "seeAlso": "https://datamodels.jp/models/flood/TideGauge/#jmaStationCode"
+      "isDefinedBy": "https://datamodels.jp/ns/environment/",
+      "seeAlso": "https://datamodels.jp/models/environment/TideGauge/#jmaStationCode"
     },
     {
-      "@id": "https://datamodels.jp/ns/flood/kilometerPost",
+      "@id": "https://datamodels.jp/ns/environment/kilometerPost",
       "@type": "rdf:Property",
       "label": {
         "en": "kilometerPost"
@@ -300,11 +300,11 @@
         "ja": "観測所のキロポスト。河口（または河川管理者が定める起点）からの川沿いの距離で、単位はキロメートルです。",
         "en": "Kilometre post of the gauge (キロポスト): distance along the river from its mouth or from the river administrator's origin, in kilometres"
       },
-      "isDefinedBy": "https://datamodels.jp/ns/flood/",
-      "seeAlso": "https://datamodels.jp/models/flood/WaterLevelGauge/#kilometerPost"
+      "isDefinedBy": "https://datamodels.jp/ns/environment/",
+      "seeAlso": "https://datamodels.jp/models/environment/WaterLevelGauge/#kilometerPost"
     },
     {
-      "@id": "https://datamodels.jp/ns/flood/manufacturerCode",
+      "@id": "https://datamodels.jp/ns/environment/manufacturerCode",
       "@type": "rdf:Property",
       "label": {
         "en": "manufacturerCode"
@@ -313,11 +313,11 @@
         "ja": "センサメーカーコード（3 桁）。共有サーバに送る観測データの項目です（国土交通省「浸水センサ共通仕様（改定案）」4.）。",
         "en": "Three-digit code of the sensor's manufacturer (センサメーカーコード) in the data it sends (MLIT, 浸水センサ共通仕様, 4.)"
       },
-      "isDefinedBy": "https://datamodels.jp/ns/flood/",
-      "seeAlso": "https://datamodels.jp/models/flood/FloodSensor/#manufacturerCode"
+      "isDefinedBy": "https://datamodels.jp/ns/environment/",
+      "seeAlso": "https://datamodels.jp/models/environment/FloodSensor/#manufacturerCode"
     },
     {
-      "@id": "https://datamodels.jp/ns/flood/observationStartLevel",
+      "@id": "https://datamodels.jp/ns/environment/observationStartLevel",
       "@type": "rdf:Property",
       "label": {
         "en": "observationStartLevel"
@@ -326,11 +326,11 @@
         "ja": "観測開始水位（危機管理型水位計）。これを超えると、水位計が観測と送信を始めます。単位はメートルで、測った値と同じ基準で表します。",
         "en": "観測開始水位 of a crisis-management gauge: above it the gauge starts measuring and sending values. In metres, on the same reference as the measured values"
       },
-      "isDefinedBy": "https://datamodels.jp/ns/flood/",
-      "seeAlso": "https://datamodels.jp/models/flood/WaterLevelGauge/#observationStartLevel"
+      "isDefinedBy": "https://datamodels.jp/ns/environment/",
+      "seeAlso": "https://datamodels.jp/models/environment/WaterLevelGauge/#observationStartLevel"
     },
     {
-      "@id": "https://datamodels.jp/ns/flood/observationStopLevel",
+      "@id": "https://datamodels.jp/ns/environment/observationStopLevel",
       "@type": "rdf:Property",
       "label": {
         "en": "observationStopLevel"
@@ -339,11 +339,11 @@
         "ja": "観測停止水位（危機管理型水位計）。これを下回ると、水位計が観測をやめます。単位はメートルで、測った値と同じ基準で表します。",
         "en": "観測停止水位 of a crisis-management gauge: below it the gauge stops measuring. In metres, on the same reference as the measured values"
       },
-      "isDefinedBy": "https://datamodels.jp/ns/flood/",
-      "seeAlso": "https://datamodels.jp/models/flood/WaterLevelGauge/#observationStopLevel"
+      "isDefinedBy": "https://datamodels.jp/ns/environment/",
+      "seeAlso": "https://datamodels.jp/models/environment/WaterLevelGauge/#observationStopLevel"
     },
     {
-      "@id": "https://datamodels.jp/ns/flood/plannedHighWaterLevel",
+      "@id": "https://datamodels.jp/ns/environment/plannedHighWaterLevel",
       "@type": "rdf:Property",
       "label": {
         "en": "plannedHighWaterLevel"
@@ -352,11 +352,11 @@
         "ja": "計画高水位。単位はメートルで、測った値と同じ基準で表します。",
         "en": "計画高水位 (planned high water level) of the river improvement plan. In metres, on the same reference as the measured values"
       },
-      "isDefinedBy": "https://datamodels.jp/ns/flood/",
-      "seeAlso": "https://datamodels.jp/models/flood/WaterLevelGauge/#plannedHighWaterLevel"
+      "isDefinedBy": "https://datamodels.jp/ns/environment/",
+      "seeAlso": "https://datamodels.jp/models/environment/WaterLevelGauge/#plannedHighWaterLevel"
     },
     {
-      "@id": "https://datamodels.jp/ns/flood/portName",
+      "@id": "https://datamodels.jp/ns/environment/portName",
       "@type": "rdf:Property",
       "label": {
         "en": "portName"
@@ -365,11 +365,11 @@
         "ja": "観測所がある港湾の名前（港湾名）。都道府県の水防計画の書き方です。",
         "en": "Name of the port the gauge is in (港湾名), as in the prefectural flood fighting plan"
       },
-      "isDefinedBy": "https://datamodels.jp/ns/flood/",
-      "seeAlso": "https://datamodels.jp/models/flood/TideGauge/#portName"
+      "isDefinedBy": "https://datamodels.jp/ns/environment/",
+      "seeAlso": "https://datamodels.jp/models/environment/TideGauge/#portName"
     },
     {
-      "@id": "https://datamodels.jp/ns/flood/riverCode",
+      "@id": "https://datamodels.jp/ns/environment/riverCode",
       "@type": "rdf:Property",
       "label": {
         "en": "riverCode"
@@ -378,11 +378,11 @@
         "ja": "河川コード（国土交通省「河川コード仕様書」、10 桁）。地域番号 2 桁、水系番号 4 桁、河川番号 4 桁で、先頭の 6 桁が水系を表します。1 つの河川に 1 つのコードで、一度付いたコードは変わりません。国土数値情報の河川データ（W05）も同じコードを使います。コードの無い水路では省きます。",
         "en": "National river code (河川コード, 10 digits) of MLIT's 河川コード仕様書: region number (2), river system number (4) and river number (4), so the first 6 digits identify the river system. One river has one code, and a code is never changed. MLIT's river data (国土数値情報 W05) uses the same codes. Leave it out for a channel without a code"
       },
-      "isDefinedBy": "https://datamodels.jp/ns/flood/",
-      "seeAlso": "https://datamodels.jp/models/flood/WaterLevelGauge/#riverCode"
+      "isDefinedBy": "https://datamodels.jp/ns/environment/",
+      "seeAlso": "https://datamodels.jp/models/environment/WaterLevelGauge/#riverCode"
     },
     {
-      "@id": "https://datamodels.jp/ns/flood/riverName",
+      "@id": "https://datamodels.jp/ns/environment/riverName",
       "@type": "rdf:Property",
       "label": {
         "en": "riverName"
@@ -391,11 +391,11 @@
         "ja": "観測する河川の名前（河川名）。市町村の水路なら、その水路の名前です。",
         "en": "Name of the river or channel the gauge measures (河川名). A municipal drainage channel has its own name here"
       },
-      "isDefinedBy": "https://datamodels.jp/ns/flood/",
-      "seeAlso": "https://datamodels.jp/models/flood/WaterLevelGauge/#riverName"
+      "isDefinedBy": "https://datamodels.jp/ns/environment/",
+      "seeAlso": "https://datamodels.jp/models/environment/WaterLevelGauge/#riverName"
     },
     {
-      "@id": "https://datamodels.jp/ns/flood/riverSystemName",
+      "@id": "https://datamodels.jp/ns/environment/riverSystemName",
       "@type": "rdf:Property",
       "label": {
         "en": "riverSystemName"
@@ -404,11 +404,11 @@
         "ja": "水系名（例：土器川水系）。水系のコードは、riverCode の先頭の 6 桁です。",
         "en": "Name of the river system (水系名), for example 土器川水系. Its code is the first 6 digits of riverCode"
       },
-      "isDefinedBy": "https://datamodels.jp/ns/flood/",
-      "seeAlso": "https://datamodels.jp/models/flood/WaterLevelGauge/#riverSystemName"
+      "isDefinedBy": "https://datamodels.jp/ns/environment/",
+      "seeAlso": "https://datamodels.jp/models/environment/WaterLevelGauge/#riverSystemName"
     },
     {
-      "@id": "https://datamodels.jp/ns/flood/sensorId",
+      "@id": "https://datamodels.jp/ns/environment/sensorId",
       "@type": "rdf:Property",
       "label": {
         "en": "sensorId"
@@ -417,11 +417,11 @@
         "ja": "センサID。共有サーバに送る観測データの項目で、機器のラベルにも書きます（国土交通省「浸水センサ共通仕様（改定案）」1. と 4.）。",
         "en": "ID of the sensor (センサID) in the data it sends, also written on the label of the device (MLIT, 浸水センサ共通仕様, 1. and 4.)"
       },
-      "isDefinedBy": "https://datamodels.jp/ns/flood/",
-      "seeAlso": "https://datamodels.jp/models/flood/FloodSensor/#sensorId"
+      "isDefinedBy": "https://datamodels.jp/ns/environment/",
+      "seeAlso": "https://datamodels.jp/models/environment/FloodSensor/#sensorId"
     },
     {
-      "@id": "https://datamodels.jp/ns/flood/sensorManagerCode",
+      "@id": "https://datamodels.jp/ns/environment/sensorManagerCode",
       "@type": "rdf:Property",
       "label": {
         "en": "sensorManagerCode"
@@ -430,11 +430,11 @@
         "ja": "センサ管理者コード（5 桁）。浸水センサが共有サーバに送る観測データの項目です（国土交通省「浸水センサ共通仕様（改定案）」令和 8 年 3 月、4. 送信内容）。",
         "en": "Five-digit code of the sensor's manager (センサ管理者コード) in the data a sensor sends to the shared server (MLIT, 浸水センサ共通仕様, March 2026, 4. 送信内容)"
       },
-      "isDefinedBy": "https://datamodels.jp/ns/flood/",
-      "seeAlso": "https://datamodels.jp/models/flood/FloodSensor/#sensorManagerCode"
+      "isDefinedBy": "https://datamodels.jp/ns/environment/",
+      "seeAlso": "https://datamodels.jp/models/environment/FloodSensor/#sensorManagerCode"
     },
     {
-      "@id": "https://datamodels.jp/ns/flood/stationCode",
+      "@id": "https://datamodels.jp/ns/environment/stationCode",
       "@type": "rdf:Property",
       "label": {
         "en": "stationCode"
@@ -443,11 +443,11 @@
         "ja": "国土交通省の水文水質データベースの観測所記号。データベースに無い観測所（市町村の水路の水位計など）では省きます。",
         "en": "Code of the station in MLIT's hydrology database (水文水質データベース, 観測所記号). Leave it out for a gauge that is not in the database, such as a municipal channel gauge"
       },
-      "isDefinedBy": "https://datamodels.jp/ns/flood/",
-      "seeAlso": "https://datamodels.jp/models/flood/WaterLevelGauge/#stationCode"
+      "isDefinedBy": "https://datamodels.jp/ns/environment/",
+      "seeAlso": "https://datamodels.jp/models/environment/WaterLevelGauge/#stationCode"
     },
     {
-      "@id": "https://datamodels.jp/ns/flood/stormSurgeSpecialWarningLevel",
+      "@id": "https://datamodels.jp/ns/environment/stormSurgeSpecialWarningLevel",
       "@type": "rdf:Property",
       "label": {
         "en": "stormSurgeSpecialWarningLevel"
@@ -456,11 +456,11 @@
         "ja": "高潮特別警戒水位。水防法に基づく水位周知海岸の基準潮位観測所に定めます。単位はメートルで、測った値と同じ基準で表します。",
         "en": "高潮特別警戒水位 (storm surge special warning level) of a coast designated for water level notification (水位周知海岸) under the Flood Fighting Act. In metres, on the same reference as the measured values"
       },
-      "isDefinedBy": "https://datamodels.jp/ns/flood/",
-      "seeAlso": "https://datamodels.jp/models/flood/TideGauge/#stormSurgeSpecialWarningLevel"
+      "isDefinedBy": "https://datamodels.jp/ns/environment/",
+      "seeAlso": "https://datamodels.jp/models/environment/TideGauge/#stormSurgeSpecialWarningLevel"
     },
     {
-      "@id": "https://datamodels.jp/ns/flood/tideLevel",
+      "@id": "https://datamodels.jp/ns/environment/tideLevel",
       "@type": "rdf:Property",
       "label": {
         "en": "tideLevel"
@@ -469,11 +469,11 @@
         "ja": "測った潮位。基準面から測った海面の高さで、波浪のような短い周期の変動を除いたものです（気象庁の用語）。単位はメートル（unitCode は MTR）です。測るたびに変わる値です。NGSI-LD では observedAt に日時を書き、履歴は Temporal API に残します。",
         "en": "Measured tide level (潮位): the height of the sea surface above verticalDatum with short-period variations such as waves smoothed out (JMA), in metres (unitCode MTR). It changes with every measurement: in NGSI-LD give its time in observedAt, and keep its history in the temporal API"
       },
-      "isDefinedBy": "https://datamodels.jp/ns/flood/",
-      "seeAlso": "https://datamodels.jp/models/flood/TideGauge/#tideLevel"
+      "isDefinedBy": "https://datamodels.jp/ns/environment/",
+      "seeAlso": "https://datamodels.jp/models/environment/TideGauge/#tideLevel"
     },
     {
-      "@id": "https://datamodels.jp/ns/flood/tideTableDatumElevation",
+      "@id": "https://datamodels.jp/ns/environment/tideTableDatumElevation",
       "@type": "rdf:Property",
       "label": {
         "en": "tideTableDatumElevation"
@@ -482,11 +482,11 @@
         "ja": "潮位表基準面の標高（気象庁「潮位表掲載地点一覧表」の値をメートルにしたもの）。潮位表の天文潮位（cm、潮位表基準面から）をメートルにしてこの値を足すと、標高（T.P.）の天文潮位になります。一覧表に標高の無い地点では省きます。",
         "en": "Elevation of the tide table datum (潮位表基準面の標高) from JMA's list of tide table stations, in metres. A tide table value (centimetres above that datum), turned into metres, plus this value is the astronomical tide as an elevation (T.P.). Leave it out where the list gives no elevation"
       },
-      "isDefinedBy": "https://datamodels.jp/ns/flood/",
-      "seeAlso": "https://datamodels.jp/models/flood/TideGauge/#tideTableDatumElevation"
+      "isDefinedBy": "https://datamodels.jp/ns/environment/",
+      "seeAlso": "https://datamodels.jp/models/environment/TideGauge/#tideTableDatumElevation"
     },
     {
-      "@id": "https://datamodels.jp/ns/flood/verticalDatum",
+      "@id": "https://datamodels.jp/ns/environment/verticalDatum",
       "@type": "rdf:Property",
       "label": {
         "en": "verticalDatum"
@@ -495,11 +495,11 @@
         "ja": "潮位と基準潮位の基準面。管理者の書き方のまま書きます。気象庁は、防災気象情報の潮位を東京湾平均海面（T.P.）からの標高で表します。検潮所ごとの観測基準面（DL）や潮位表基準面は別の基準面なので、換算しないと比べられません。",
         "en": "The datum the tide levels and reference levels are measured from, as the operator writes it. JMA gives tide levels for disaster information as elevations on T.P. (Tokyo Bay mean sea level); the observation datum (DL) of each station and the tide table datum are different datums, so values on them are not comparable without conversion"
       },
-      "isDefinedBy": "https://datamodels.jp/ns/flood/",
-      "seeAlso": "https://datamodels.jp/models/flood/TideGauge/#verticalDatum"
+      "isDefinedBy": "https://datamodels.jp/ns/environment/",
+      "seeAlso": "https://datamodels.jp/models/environment/TideGauge/#verticalDatum"
     },
     {
-      "@id": "https://datamodels.jp/ns/flood/waterLevelReference",
+      "@id": "https://datamodels.jp/ns/environment/waterLevelReference",
       "@type": "rdf:Property",
       "label": {
         "en": "waterLevelReference"
@@ -508,11 +508,11 @@
         "ja": "waterLevel と基準水位の 0 m が何か。zeroPoint は観測所の零点高（zeroPointElevation）、elevation は verticalDatum の基準面からの標高、floodStartHeight は氾濫が始まる高さ（堤防天端など）を 0 として、それより低い値を負で表すものです。国土交通省は、危機管理型水位計で基準高までの水深または水位で表示することを認めています。",
         "en": "What 0 m of waterLevel and of the reference levels is: zeroPoint (the gauge's zero point, 零点高; see zeroPointElevation), elevation (an elevation on verticalDatum) or floodStartHeight (the height where flooding starts, such as the top of the bank, is 0 and values below it are negative, as MLIT allows for crisis-management gauges)"
       },
-      "isDefinedBy": "https://datamodels.jp/ns/flood/",
-      "seeAlso": "https://datamodels.jp/models/flood/WaterLevelGauge/#waterLevelReference"
+      "isDefinedBy": "https://datamodels.jp/ns/environment/",
+      "seeAlso": "https://datamodels.jp/models/environment/WaterLevelGauge/#waterLevelReference"
     },
     {
-      "@id": "https://datamodels.jp/ns/flood/zeroPointElevation",
+      "@id": "https://datamodels.jp/ns/environment/zeroPointElevation",
       "@type": "rdf:Property",
       "label": {
         "en": "zeroPointElevation"
@@ -521,8 +521,8 @@
         "ja": "観測所の零点高。verticalDatum の基準面からの高さで、単位はメートルです。河川事務所は基準水位と一緒に公表しています。",
         "en": "Elevation of the gauge's zero point (零点高) on verticalDatum, in metres. River offices publish it with the reference levels"
       },
-      "isDefinedBy": "https://datamodels.jp/ns/flood/",
-      "seeAlso": "https://datamodels.jp/models/flood/WaterLevelGauge/#zeroPointElevation"
+      "isDefinedBy": "https://datamodels.jp/ns/environment/",
+      "seeAlso": "https://datamodels.jp/models/environment/WaterLevelGauge/#zeroPointElevation"
     }
   ]
 }

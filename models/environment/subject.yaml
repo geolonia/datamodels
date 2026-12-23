@@ -1,6 +1,6 @@
 # Subject metadata. One context per subject, versioned; the version below is the
 # version of context.jsonld and of every schema in this subject.
-name: flood
+name: environment
 version: 1.0.0
 title:
   ja: 水防

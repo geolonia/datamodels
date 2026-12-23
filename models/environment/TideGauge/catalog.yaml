@@ -6,6 +6,7 @@ description:
   en: "One tide gauge at a port or on a coast. The name, position, datum and reference tide levels (通報潮位, 警戒潮位, 高潮特別警戒水位) stay on the entity; the measured tide level (tideLevel) and the astronomical tide (astronomicalTideLevel) are written over time with their time. A JMA tide station that only provides the astronomical tide is this type too."
 status: draft
 tags:
+  - environment
   - flood
   - disaster-response
   - municipality

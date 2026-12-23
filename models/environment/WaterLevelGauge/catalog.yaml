@@ -6,6 +6,7 @@ description:
   en: "One water level gauge on a river or channel. Both standard gauges and crisis-management gauges, which measure only during floods, are this type; gaugeType tells them apart. The name, position, river and reference levels (水防団待機水位, 氾濫注意水位, 避難判断水位, 氾濫危険水位, and for crisis-management gauges the observation start and flood start levels) stay on the entity; the measured water level (waterLevel) is written over time with its observation time. Corresponds to EEI's river water level item (河川水位および危険度情報)."
 status: draft
 tags:
+  - environment
   - flood
   - disaster-response
   - municipality
